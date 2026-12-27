@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unstuck</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A capsule machine for designers who are out of ideas.">
+<meta name="theme-color" content="#ECEBEF">
+<script>
+/* ------------------------------------------------------------------
+   THE IDEAS: 90 of them, 6 for each mix of "stuck" and "brave".
+
+   stuck  blank | boring | many | same | hurt
+   brave  safe | weird | scare
+
+   {it}  becomes app, website, poster, logo, packaging or portfolio.
+   {one} is the same, but says "package" where "packaging" would
+         sound wrong ("every package").
+   Titles must be unique: they are how kept and seen ideas are stored.
+------------------------------------------------------------------- */
+const IDEAS = [
+  { stuck: "blank", brave: "safe", title: "Design the last moment",
+    idea: "Skip the opening. Design what people see right after your {it} has done its job, then work backwards.",
+    start: "Write the sentence you want someone to say as they walk away. Sketch only the thing that makes them say it.",
+    stranger: "Design the memory instead: how someone describes your {it} to a friend a week later, with half the details wrong. Make the wrong version.",
+    strangerStart: "Write that garbled description in one sentence, then sketch it exactly as told." },
+  { stuck: "blank", brave: "safe", title: "Borrow a receipt",
+    idea: "Take the nearest receipt and steal its skeleton: what sits on top, what gets itemised, what earns the big total. Pour your {it} into it.",
+    start: "Find a receipt. Trace its blocks as empty boxes, then label each box with something of yours.",
+    stranger: "Let your {it} actually be the receipt, charging people for what they get: one laugh, two good reasons, zero nonsense.",
+    strangerStart: "List five things your {it} gives people and put a price on each." },
+  { stuck: "blank", brave: "safe", title: "Write the museum label",
+    idea: "Write the small card a museum would hang beside your {it} in fifty years. Then make the thing the card describes.",
+    start: "Write it now: name, year, materials, and one sentence on why it mattered.",
+    stranger: "Write the label for the museum of failures instead, explaining gently what went wrong. Then design the version that avoids exactly that.",
+    strangerStart: "Finish this sentence: \"Visitors were confused by...\" Fix that one thing on paper." },
+  { stuck: "blank", brave: "safe", title: "Three boxes, one winner",
+    idea: "Draw three rectangles: one huge, one medium, one tiny. Decide what has earned the huge one before you decide what anything looks like.",
+    start: "Set a timer for two minutes and fill the boxes with words only. Swap two of them. Keep the better order.",
+    stranger: "Give the huge box to the thing you were going to put in the tiny one, and make it deserve the space.",
+    strangerStart: "Find the smallest, dullest detail in your brief and draw it filling the whole page." },
+  { stuck: "blank", brave: "safe", title: "Answer \"so what?\"",
+    idea: "Picture a tired stranger glancing at your {it} and saying \"so what?\" Make your answer the first thing they see.",
+    start: "Write five answers in under eight words each. Cross out any that could belong to someone else.",
+    stranger: "Put the \"so what?\" in the design itself, in their voice, and let the rest of your {it} win the argument.",
+    strangerStart: "Write the rude question at the top of a page and your calmest comeback directly under it." },
+  { stuck: "blank", brave: "safe", title: "Make the ugly one first",
+    idea: "Build the most obvious version of your {it} on purpose. It was going to follow you around all day anyway, and now you can argue with it.",
+    start: "Ten minutes, no undo. Then circle the one part that annoys you least and start again from there.",
+    stranger: "Build the obvious version, then hand it to an imaginary intern called Past You and leave notes. Be kind, but do not hold back.",
+    strangerStart: "Make the obvious one in five minutes and write three margin notes that begin with \"What if you just...\"" },
+  { stuck: "blank", brave: "weird", title: "Start from a smell",
+    idea: "Decide what your {it} would smell like, then choose every color and shape to match. Rain on concrete makes different decisions than burnt sugar.",
+    start: "Pick a smell. Write three colors, one texture and one typeface that belong to it.",
+    stranger: "Pick a smell nobody would put on a mood board, like a swimming pool changing room, and make it beautiful.",
+    strangerStart: "List five unglamorous smells. Take the one that made you wince and pull three colors out of it." },
+  { stuck: "blank", brave: "weird", title: "Give it a day job",
+    idea: "Imagine your {it} is a person with a job that has nothing to do with yours: a night baker, a lighthouse keeper, a piano tuner. Design it the way they would run things.",
+    start: "Choose the job. Write three rules that person lives by and turn one into a layout.",
+    stranger: "Your {it} was just fired from a night bakery, and today is its first day working for you. Let it be a bit too eager.",
+    strangerStart: "Write its first-day introduction, then design around the most awkward line." },
+  { stuck: "blank", brave: "weird", title: "Raid the kitchen drawer",
+    idea: "Pull one object from the messiest drawer you own and let its silhouette become the main shape in your {it}. A potato masher has better bones than most grids.",
+    start: "Go to the drawer. Trace the first thing you touch, fill it in solid, and try it at three sizes.",
+    stranger: "Take three objects from your messiest drawer and arrange them like a formal family portrait. That is your composition.",
+    strangerStart: "Line up three objects, photograph them from above, and trace the gaps between them." },
+  { stuck: "blank", brave: "weird", title: "Design for 4 a.m.",
+    idea: "Your {it} will only ever be seen at 4 a.m. by someone who cannot sleep. Decide what it should whisper, and what it should have the decency to leave out.",
+    start: "Dim your screen, write the one line that person needs, and set it as quietly as you can.",
+    stranger: "It is 4 a.m. and your {it} cannot sleep either. Show what it looks like when it thinks nobody is watching.",
+    strangerStart: "Draw your {it} off duty: what has it loosened, dropped or stopped pretending about?" },
+  { stuck: "blank", brave: "weird", title: "Start in the corner",
+    idea: "Leave the middle empty and begin in the bottom right corner, where nobody ever begins. Let the design grow until it has a reason to stop.",
+    start: "Put your most important element in that corner. Add one thing at a time, and only if it touches the last.",
+    stranger: "Fit the entire {it} into one corner, never leave it, and make the emptiness look expensive.",
+    strangerStart: "Draw a frame, mark off one ninth of it, and fit everything you have inside." },
+  { stuck: "blank", brave: "weird", title: "Translate a song",
+    idea: "Put on one song and draw it from left to right: loud parts big, quiet parts small, chorus repeated. That drawing is the structure of your {it}.",
+    start: "Play the song twice. Draw blocks on the first listen and name them on the second.",
+    stranger: "Use the hold music from the worst phone call of your life, and give it the dignity it never had.",
+    strangerStart: "Hum it. Draw the most irritating bit as a pattern and repeat it until it becomes lovely." },
+  { stuck: "blank", brave: "scare", title: "Hire a villain",
+    idea: "Your fiercest rival has just launched the {one} that ruins your week. Make theirs.",
+    start: "Write the announcement you would hate to read. Underline the line that hurts and design that.",
+    stranger: "Your rival made it and signed it with your name, just to be cruel. Make it so good you have to take the credit.",
+    strangerStart: "Write what your rival thinks you would never dare do. Do a rough version before you calm down." },
+  { stuck: "blank", brave: "scare", title: "One word, no backup",
+    idea: "Fill your {it} with a single enormous word and nothing else. If the word cannot hold the room alone, it is the wrong word.",
+    start: "List ten words that take a position. Set the scariest one so large it leaves the edge.",
+    stranger: "Fill your {it} with one enormous word, then show only the bottom half of it. People are astonishingly good at finishing things.",
+    strangerStart: "Set your word huge, cover the top half with a sheet of paper, and adjust until it can still just be read." },
+  { stuck: "blank", brave: "scare", title: "Open with the confession",
+    idea: "Lead with the truth everyone in the meeting has agreed not to mention. Set it large, set it beautifully, and then be charming about it.",
+    start: "Finish this in one breath: \"Honestly, the thing about this project is...\" Set that sentence at full size.",
+    stranger: "Make your {it} a signed apology for something it has not done yet, and is clearly looking forward to.",
+    strangerStart: "Write three lines starting with \"We regret to inform you\" and set the most cheerful one." },
+  { stuck: "blank", brave: "scare", title: "Design the wanted notice",
+    idea: "Treat your {it} as a fugitive. Show its face, list what it has done, offer a reward.",
+    start: "List three \"crimes\" your {it} commits against boring work. Turn the best one into the main line.",
+    stranger: "Turn your {it} into a wanted notice for the person looking at it. They are in this now.",
+    strangerStart: "Write a one-line accusation aimed at the viewer that they would secretly be proud of." },
+  { stuck: "blank", brave: "scare", title: "Delete the brief",
+    idea: "Lock the brief away and rebuild it from memory in one sentence. Whatever you forgot did not matter, so design only what survived.",
+    start: "Close the document. Write the sentence. No peeking until the sketch is finished.",
+    stranger: "Ask someone who has never read the brief to tell you what it says. Design their answer with total confidence.",
+    strangerStart: "Send a friend the project name only and ask what it is. Sketch the reply word for word." },
+  { stuck: "blank", brave: "scare", title: "Make it impossible",
+    idea: "Design a version of your {it} that breaks physics: forty meters tall, made of fog, audible from space. Then bring back the one part that still works on Monday.",
+    start: "Write three impossible specs. Draw one, then ask what it was really trying to say.",
+    stranger: "Design a version of your {it} that breaks physics. Then present it with a straight face, a timeline and a budget.",
+    strangerStart: "Give your impossible version a price, a delivery date and one very calm disclaimer." },
+  { stuck: "boring", brave: "safe", title: "Turn one thing up to ten",
+    idea: "Everything in your {it} is currently talking at the same volume. Pick one element and make it three times bigger, then let everything else sit down.",
+    start: "Duplicate your file. Scale one element by 300 percent and fix only what breaks.",
+    stranger: "Scale one element until it stops being readable and becomes scenery, then place one tiny perfect line on top.",
+    strangerStart: "Zoom one letter or shape until it fills the frame. Find the crop you would hang on a wall." },
+  { stuck: "boring", brave: "safe", title: "Find the one loud color",
+    idea: "Turn your whole {it} grey, then give a single color back to a single thing. It will behave as if it won a prize.",
+    start: "Desaturate everything. Try your color in three different places and keep the one that surprises you.",
+    stranger: "Turn everything grey and give the only color to something that does not deserve it, such as your smallest print. See who follows it there.",
+    strangerStart: "Color only the least important detail. Look away, look back, and notice where your eye lands." },
+  { stuck: "boring", brave: "safe", title: "Move the calm around",
+    idea: "The spacing is even, which is why it feels like a waiting room. Take half the space from one side and give all of it to the other.",
+    start: "Choose your two most separate elements and nudge them until they nearly touch. Put the leftover space above them.",
+    stranger: "Pile everything against one edge as if your {it} had braked suddenly.",
+    strangerStart: "Tilt your page in your head. Slide every element to where it would land, then tidy up only a little." },
+  { stuck: "boring", brave: "safe", title: "Swap the adjectives",
+    idea: "Write three words that describe your {it} today and replace the dullest with a word from a restaurant menu. \"Clean, modern, smoked\" gives you something to do.",
+    start: "Read any menu. Steal one adjective and change one texture, color or shape until it is true.",
+    stranger: "Describe your {it} with three words from a restaurant menu and no design words at all. You are now making something crisp, slow-cooked and slightly burnt.",
+    strangerStart: "Pick the three words, then make one change for each. Do not explain them to anyone." },
+  { stuck: "boring", brave: "safe", title: "Crop it like you mean it",
+    idea: "Nothing in your {it} touches the edge, so it feels like it is asking permission. Push your best element halfway out of the frame.",
+    start: "Take the strongest shape or image you have and try four brutal crops. Keep the one that feels a bit rude.",
+    stranger: "Show only the part people normally crop out: the elbow, the back, the underside, the cable.",
+    strangerStart: "Find the leftover area of your main image and make it the hero for ten minutes." },
+  { stuck: "boring", brave: "safe", title: "Add one human fingerprint",
+    idea: "Your {it} is spotless, and spotless is forgettable. Let one thing be visibly made by a hand: a drawn line, a torn edge, a crooked stamp.",
+    start: "Take a pen and draw one element badly, five times. Photograph the third one and drop it in.",
+    stranger: "Leave evidence of a whole person: a coffee ring, a crossed-out word, a note that says \"ask Mina about this\".",
+    strangerStart: "Print it or sketch it, use it as a coaster for ten minutes, and study the damage." },
+  { stuck: "boring", brave: "weird", title: "Give it a bad habit",
+    idea: "Interesting characters have flaws. Let your {it} hum, interrupt, exaggerate or refuse to sit straight, and do it consistently enough to be charming.",
+    start: "Choose one habit. Apply it in three places so that it reads as personality and not a mistake.",
+    stranger: "Give your {it} one bad habit and let it get worse from beginning to end, or from top to bottom, until it is barely holding together.",
+    strangerStart: "Draw the habit at three stages: polite, noticeable, out of hand. Use all three." },
+  { stuck: "boring", brave: "weird", title: "Swap the materials",
+    idea: "Remake one part of your {it} from something it has no business being made of: knitwear, jelly, wet cement, a school blazer.",
+    start: "Write your main element on one list and ten materials on another. Pick the pairing that makes you laugh and draw it.",
+    stranger: "Choose a material that is slowly failing, like melting butter or a leaning cake, and catch it mid-collapse.",
+    strangerStart: "Sketch your main element at noon in August, made entirely of butter." },
+  { stuck: "boring", brave: "weird", title: "Invite the wrong guest",
+    idea: "Put one element from a completely different party into your {it}: a racing stripe at a tea ceremony, a heraldic lion on a tax form. Let everyone else act normal.",
+    start: "Write down three worlds far from yours. Borrow one signature detail and place it without apology.",
+    stranger: "Put something from the wrong party into your {it} and make it the host. Everything that used to be normal now has to justify being there.",
+    strangerStart: "Scale your odd detail to fill half the space and shrink the sensible parts around it." },
+  { stuck: "boring", brave: "weird", title: "Hide a small reward",
+    idea: "Bury one lovely, pointless detail in your {it} that only one person in fifty will find. The fiftieth person will tell everyone.",
+    start: "Find the most ignored spot in your design. Leave a joke, a tiny drawing or a compliment there.",
+    stranger: "Hide something that argues with the rest of your {it}, like a small voice in the margins that has its own opinions.",
+    strangerStart: "Write one line of dissent for the smallest print you have. Keep it dry and keep it short." },
+  { stuck: "boring", brave: "weird", title: "Interrupt yourself",
+    idea: "Set up a pattern, repeat it until it is almost dull, then break it once with total commitment. Boredom is just an excellent setup.",
+    start: "Repeat one element eight times. Replace the sixth with something that clearly wandered in.",
+    stranger: "Set up a neat pattern, break it once, and let the interruption win. From that point on, everything in your {it} follows the intruder's rules.",
+    strangerStart: "Draw your row of eight, break the third one, and let the rest slowly turn into it." },
+  { stuck: "boring", brave: "weird", title: "Dress it for the wrong weather",
+    idea: "Your {it} is dressed for a mild Tuesday. Redesign it for a storm, a heatwave or the first snow, and let every element react.",
+    start: "Pick the weather. Ask of each element: does it shiver, melt, blow over or hide?",
+    stranger: "Give your {it} all the weather at once, one kind for each corner, with your message standing in the middle holding an umbrella.",
+    strangerStart: "Split a page into four climates. Drop the same element into each and draw what happens to it." },
+  { stuck: "boring", brave: "scare", title: "Remove the best part",
+    idea: "Take out the thing you are most proud of. It has been carrying the rest of your {it}, and the rest got lazy.",
+    start: "Save a copy, delete your favorite element, and fix the hole using only what is left.",
+    stranger: "Remove the best part of your {it} but leave an obvious gap, with a polite note saying where it used to be.",
+    strangerStart: "Cut your favorite element out along its outline. Write a five-word plaque for the empty shape." },
+  { stuck: "boring", brave: "scare", title: "Make it lose its temper",
+    idea: "Your {it} has been polite for weeks. Let it say what it thinks at full volume, in the largest type you own.",
+    start: "Write the angry version of your main message. Remove the swearing and keep the energy.",
+    stranger: "Make your {it} furious about something wonderfully trivial, like lukewarm tea or people who clap when planes land.",
+    strangerStart: "Choose a tiny injustice. Write one sentence of outrage and give it the full treatment." },
+  { stuck: "boring", brave: "scare", title: "Design the tabloid version",
+    idea: "Rebuild your {it} as the front page of a shameless newspaper: a screaming line, a ridiculous crop, a scandal in the corner. Keep whatever turns out to be better.",
+    start: "Write the scandal in six words. Give it half of the available space.",
+    stranger: "Your {it} is the scandal, and it has been photographed leaving a restaurant. Its spokesperson has declined to comment.",
+    strangerStart: "Write the blurry-photo caption and the spokesperson's denial. Lay out both." },
+  { stuck: "boring", brave: "scare", title: "Pick a fight with the grid",
+    idea: "Rotate the whole layout twelve degrees and forbid yourself from straightening it. Everything now has to earn its balance.",
+    start: "Rotate it. Fix only what is truly unreadable, and leave everything that is merely uncomfortable.",
+    stranger: "Keep rotating the layout until your {it} has no top. Make it work from all four sides, for four different moods.",
+    strangerStart: "Place one message on each edge, each facing outward, and spin the page like a dinner table." },
+  { stuck: "boring", brave: "scare", title: "Charge admission",
+    idea: "Pretend people must pay twenty dollars to look at your {it}. Find the point where they would ask for a refund and put something outrageous there.",
+    start: "Go through it as a paying customer. Mark the first yawn with an X and design only the X.",
+    stranger: "Imagine paying people to look at your {it}. Make the most gloriously difficult version, the kind people brag about surviving.",
+    strangerStart: "Write the badge someone earns for getting to the end. Design something that deserves the badge." },
+  { stuck: "boring", brave: "scare", title: "Blow up the tasteful bits",
+    idea: "List every choice you made because it was tasteful and reverse all of them at once. Something in the wreckage will be more alive than what you had.",
+    start: "Write five tasteful choices and the opposite of each. Build the opposites without fixing them.",
+    stranger: "Reverse every tasteful choice you made, then present the result as the most conservative option. Say \"timeless\" with a steady voice.",
+    strangerStart: "Make the opposite version and write one line defending it in the language of a very old bank." },
+  { stuck: "many", brave: "safe", title: "Hold a tiny funeral",
+    idea: "You have too many good ideas and nobody has told them that only one is coming with you. Say something kind about each, then bury all but one.",
+    start: "Write each idea on a scrap of paper. Read one kind sentence aloud for each and keep the one you cannot finish.",
+    stranger: "Let the dead ideas haunt the winner: each one is allowed to leave behind a single tiny detail.",
+    strangerStart: "Pick the winner. Take one color, one word and one shape from three of the departed." },
+  { stuck: "many", brave: "safe", title: "Pitch it to a grandmother",
+    idea: "Explain each idea for your {it} to an imaginary grandmother who is trying to watch her show. The one she understands before the ads end is the winner.",
+    start: "Say each idea aloud in one sentence. Anything that needs the word \"basically\" is out.",
+    stranger: "Your imaginary grandmother has notes on your {it}, and she is right. Add the change she would demand, however inconvenient.",
+    strangerStart: "Write her one blunt note on your best idea. Follow it completely." },
+  { stuck: "many", brave: "safe", title: "Give each idea a job title",
+    idea: "Your ideas are all applying to be the boss. Appoint one, make two of them assistants, and send the others a warm rejection.",
+    start: "Write the org chart: one boss, two assistants. If an assistant argues with the boss, let it go.",
+    stranger: "Promote the quietest idea and make the loudest one its assistant. Watch how quickly the loud one becomes useful.",
+    strangerStart: "Find the idea you keep skipping past. Sketch it as the boss with your favorite helping out." },
+  { stuck: "many", brave: "safe", title: "Use the taxi test",
+    idea: "You have one red light to tell a taxi driver about your {it}. Whichever idea you would use is the one, and everything else is a sequel.",
+    start: "Set a thirty-second timer and talk out loud. Write down the idea you reached for first.",
+    stranger: "A taxi driver heard your idea and is now telling the next passenger, badly. Design the version that survives being told twice by strangers.",
+    strangerStart: "Boil the idea down to four words. Change it until those four words cannot be misunderstood." },
+  { stuck: "many", brave: "safe", title: "Rank by regret",
+    idea: "Stop asking which idea is best. Ask which one would sting most if you saw somebody else make it next month.",
+    start: "Picture each idea in someone else's portfolio. Notice where your stomach drops and open that file.",
+    stranger: "Somebody else already made your best idea, and theirs is good. Design the bold answer that makes theirs look like the draft.",
+    strangerStart: "Imagine their version in detail for two minutes. List three things they were too careful to do." },
+  { stuck: "many", brave: "safe", title: "One idea, three sizes",
+    idea: "Your ideas may be the same idea in different coats. Find what they share and design that once, properly.",
+    start: "Write each idea in three words. Circle any word that turns up twice and begin with it.",
+    stranger: "Take the one thing all your ideas share and remove it. If your {it} is still standing, you have found a much stranger idea.",
+    strangerStart: "Name the common thread, forbid it, and sketch for ten minutes with what remains." },
+  { stuck: "many", brave: "weird", title: "Let two ideas get married",
+    idea: "Introduce the two ideas that have the least in common and design the household they would share. Keep the arguments, they are the good part.",
+    start: "Put all your ideas in a cup and draw two. Sketch one thing that needs both of them to make sense.",
+    stranger: "Two of your ideas got married, and this is the divorce. Split your {it} straight down the middle and let each side keep half the furniture.",
+    strangerStart: "Draw a line through the center. Give each idea one side and make them share exactly one element." },
+  { stuck: "many", brave: "weird", title: "Hold an auction",
+    idea: "Each idea costs you something real: color, space or words. Bid, and find out which idea you would go broke for.",
+    start: "You have ten coins. Spread them over your ideas, then give all ten to the leader and design it lavishly.",
+    stranger: "A mystery bidder has bought your favorite and taken it home. Make something magnificent out of the second-best lot.",
+    strangerStart: "Cross out your top choice for good. Spend its whole budget on the runner-up." },
+  { stuck: "many", brave: "weird", title: "Make them share an elevator",
+    idea: "All your ideas are trapped in an elevator. Design your {it} as the scene inside: who takes up space, who faces the wall, who presses every button.",
+    start: "Draw a small square and squeeze in every idea as a shape. The one with the best posture leads.",
+    stranger: "All your ideas are stuck in an elevator, and an hour has passed. Alliances have formed, so design your {it} as the scene inside.",
+    strangerStart: "Redraw the square after the hour: which ideas have merged, and which one is lying on the floor?" },
+  { stuck: "many", brave: "weird", title: "Ask a die",
+    idea: "Number your ideas one to six, roll, and commit for ten minutes. If the result disappoints you, congratulations, you have just learned which one you wanted.",
+    start: "Roll any die. Work on whatever it says, or on the one you were hoping for, but start now.",
+    stranger: "Roll a die once for the idea, once for its mood and once for its size. The die is art director today and takes no questions.",
+    strangerStart: "Make three lists of six. Roll three times and sketch the result without swapping anything." },
+  { stuck: "many", brave: "weird", title: "Build the shortlist sandwich",
+    idea: "Put your boldest idea in the middle and wrap it in two calm ones. People will try nearly anything if there is bread.",
+    start: "Label your ideas \"bread\" or \"filling\". Choose two breads and one filling and draw them stacked.",
+    stranger: "Use only your boldest ideas, all filling and no bread. Hold them together with one absurdly thin line and serve with confidence.",
+    strangerStart: "Stack your three loudest ideas and find the single line that keeps them from sliding apart." },
+  { stuck: "many", brave: "weird", title: "Send them to different planets",
+    idea: "Give each idea its own planet with its own gravity: on one everything sinks, on another everything drifts. Design your {it} for whichever planet you would move to.",
+    start: "Draw three circles. Give each an idea and a gravity, and place your main element accordingly.",
+    stranger: "Send your {it} on a tour of planets where gravity misbehaves, and let it come home with the wrong souvenirs.",
+    strangerStart: "Collect one odd rule from each planet and apply all three to a single sketch." },
+  { stuck: "many", brave: "scare", title: "Use all of them at once",
+    idea: "Everyone says pick one. Cram every idea into your {it} at full strength, then carve until it is a monument and not a yard sale.",
+    start: "Paste everything onto one canvas, overlapping. For ten minutes you may only delete.",
+    stranger: "Keep every single idea. Label each one like a specimen and present the whole beautiful pile-up as a collection.",
+    strangerStart: "Lay out all your ideas in a strict grid with tiny numbered captions. Dignify the chaos." },
+  { stuck: "many", brave: "scare", title: "Set a trap for the runner-up",
+    idea: "Make your {it} openly about the idea you rejected. Show it crossed out, in public, looking better than it should.",
+    start: "Put the rejected idea in the spotlight and cross it out with one confident line. See if it wins.",
+    stranger: "Let the rejected idea vandalise the winner overnight. You arrive in the morning and decide not to clean it up.",
+    strangerStart: "Print or duplicate your tidy version, then scribble the reject straight over the top." },
+  { stuck: "many", brave: "scare", title: "Bet on the embarrassing one",
+    idea: "One idea makes your ears go hot when you say it out loud. That one has a pulse, so design it as if it had already won an award.",
+    start: "Find the idea you have been calling \"a joke, but\". Remove the \"but\" and draw it seriously.",
+    stranger: "Take your most embarrassing idea and work out what makes it so. Do that part twice, larger, near the front.",
+    strangerStart: "Name the exact embarrassing bit in five words, then make it the main event." },
+  { stuck: "many", brave: "scare", title: "Let your enemy choose",
+    idea: "Hand your ideas to the person whose taste you trust least and make whichever one they hate. Strong dislike is a compass that happens to point backwards.",
+    start: "Imagine their face at each idea. Take the one with the worst grimace and make it louder.",
+    stranger: "Imagine a review from the person whose taste you trust least. Quote it inside your {it}, in large, proud type.",
+    strangerStart: "Write the most insulting six-word review you can. Set it like a five-star quote." },
+  { stuck: "many", brave: "scare", title: "Burn the shortlist",
+    idea: "Throw out every idea you have and give yourself ten minutes for a new one. The list was a very comfortable place to hide.",
+    start: "Put the list somewhere you cannot reach. Draw the first thing that arrives, before it can dress itself up.",
+    stranger: "Burn the shortlist, then show the ashes. Make your {it} about everything it nearly was and will not be.",
+    strangerStart: "List five things your {it} will never be. Design the list, not the thing." },
+  { stuck: "many", brave: "scare", title: "Make a contract with doom",
+    idea: "Pick one idea and write a contract saying you will show it to someone real by the end of today. Design it for that very short, very alarming future.",
+    start: "Text one person: \"Showing you something at five.\" Then open a file and choose fast.",
+    stranger: "Show your {it} to someone real while it is half finished, with the unfinished parts circled and labeled as features.",
+    strangerStart: "Sketch one idea to forty percent. Circle three gaps and give each a grand name." },
+  { stuck: "same", brave: "safe", title: "Describe it without the category",
+    idea: "Explain your {it} without naming what kind of thing it is. Whatever description is left is the part that belongs only to you.",
+    start: "Write three sentences with the obvious words banned. Design the strangest true one.",
+    stranger: "Describe it as the wrong category with full conviction, like a wine, a ferry route or a hotel. Then follow through.",
+    strangerStart: "Write a tasting note or a timetable for your {it}. Borrow its layout as well as its words." },
+  { stuck: "same", brave: "safe", title: "Take the swap test",
+    idea: "Mentally put a competitor's name on your {it}. Everything that still works belongs to them, so redesign only that.",
+    start: "Mark each element \"ours\" or \"anyone's\". Rework the biggest \"anyone's\" on the page.",
+    stranger: "Make your {it} so particular that swapping the name would be slightly alarming.",
+    strangerStart: "Write a detail so specific to this project that a rival would need to explain it to the police." },
+  { stuck: "same", brave: "safe", title: "Use an oddly exact number",
+    idea: "Everybody claims to be fast, loved and simple. Find one true, weirdly precise number and build your {it} around it.",
+    start: "Hunt for a real number: hours, steps, meters, cups of tea. Set it very large.",
+    stranger: "Choose the least impressive number you have and celebrate it as if it broke a record.",
+    strangerStart: "Find a humble true number, like the four people on the team, and give it fireworks in type." },
+  { stuck: "same", brave: "safe", title: "Steal from the next aisle",
+    idea: "Your references are all cousins, which explains the family resemblance. Take one structure from another field entirely, like train tickets, seed packets or sheet music.",
+    start: "Close every tab. Study one everyday object outside your field and copy its order of information.",
+    stranger: "Steal the structure and vocabulary of a train ticket, a seed packet or sheet music. Your {it} now has a platform, a sowing season or a tempo.",
+    strangerStart: "Pick the object and list five words it uses. Rename five parts of your {it} with them." },
+  { stuck: "same", brave: "safe", title: "Keep one local detail",
+    idea: "Generic things come from nowhere. Add one detail that could only come from the actual place, person or habit behind your {it}.",
+    start: "Write down what is on the desk, wall or street where this project lives. Use the third thing.",
+    stranger: "Make the whole {it} about one tiny local detail and let the main message be the footnote.",
+    strangerStart: "Choose the detail and draw it as a monument, with a small brass plate explaining the rest." },
+  { stuck: "same", brave: "safe", title: "Break one house rule",
+    idea: "Every field has rules nobody remembers choosing. List yours, break exactly one, and follow the rest so neatly that the break looks deliberate.",
+    start: "Write \"Every {one} has to...\" five times. Pick one and do the reverse.",
+    stranger: "Break your field's oldest rule and enforce its opposite, everywhere, like a brand new law with inspectors.",
+    strangerStart: "Write your new law as an official notice. Redraw one part of your {it} to comply with it." },
+  { stuck: "same", brave: "weird", title: "Raise it somewhere else",
+    idea: "Imagine your {it} grew up in another century or a very remote village and has never seen the current trends. It has manners, but they are not our manners.",
+    start: "Pick the place and time. List three things it would find normal and use one.",
+    stranger: "Your {it} has just arrived from another century, by boat, with one suitcase. Show what it packed and what it misunderstands.",
+    strangerStart: "Draw the contents of the suitcase as five simple shapes. Arrange them as your composition." },
+  { stuck: "same", brave: "weird", title: "Give it one obsession",
+    idea: "Memorable things care far too much about something small. Let your {it} be fixated on corners, Tuesdays, the color of soup, and never explain.",
+    start: "Choose the obsession. Sneak it into three places, with rising intensity.",
+    stranger: "Give your {it} one tiny obsession and let it take over. Your main message now has to be smuggled in around it.",
+    strangerStart: "Fill the space with the obsession and find the one gap where your message fits." },
+  { stuck: "same", brave: "weird", title: "Mishear the brief",
+    idea: "Read your brief aloud and deliberately mishear one key word. Fresh start becomes fish tart, and nobody else in your field has a fish tart.",
+    start: "Write the main phrase and five near-rhymes. Draw the most ridiculous one with a straight face.",
+    stranger: "Mishear one word of your brief and never correct it. Build the entire {it} on the misheard word and let people work it out.",
+    strangerStart: "Put the misheard word where the real one should go. Adjust everything around it to agree." },
+  { stuck: "same", brave: "weird", title: "Turn the trend inside out",
+    idea: "Name the trend your {it} accidentally joined, then show its back: the stitching, the tape, the bit that holds it up.",
+    start: "Name it in two words. Draw what it would look like from behind.",
+    stranger: "Write the trend you accidentally joined a warm obituary and make your {it} the reading of the will.",
+    strangerStart: "Decide what the trend left you: one color, one shape and one grudge. Use all three." },
+  { stuck: "same", brave: "weird", title: "Cast an animal",
+    idea: "Pick an animal nobody in your field uses, not a lion, not an owl, and design with its temperament and never its picture. Consider the tapir.",
+    start: "Choose the animal. Write how it enters a room and turn that into your opening move.",
+    stranger: "An animal is wearing a disguise and passing as your {it}. One small thing gives it away.",
+    strangerStart: "Design it normally, then add the single giveaway: a hoof, a nap schedule, a suspicious rustle." },
+  { stuck: "same", brave: "weird", title: "Let a child write the brief",
+    idea: "A nine-year-old would not ask for \"elevated\". They would ask for a trapdoor, a secret and a snack, so find a grown-up way to deliver all three.",
+    start: "Write down what counts as the trapdoor, the secret and the snack in your {it}. Sketch the trapdoor.",
+    stranger: "Your client is now nine years old, has the budget, and would like it to be a horse.",
+    strangerStart: "Find where the horse goes. There is always a place for the horse." },
+  { stuck: "same", brave: "scare", title: "Send your rivals a postcard",
+    idea: "Address your {it} directly to everyone it resembles. Thank them warmly for the inspiration and then leave the building.",
+    start: "Write the goodbye note in two sentences. Set it as the main message.",
+    stranger: "Invite your rivals in. Line up the lookalikes in your {it}, give yours a silly hat, and let people spot the difference.",
+    strangerStart: "Draw six identical simple versions of your idea. Do one unforgivable thing to the fifth." },
+  { stuck: "same", brave: "scare", title: "Ban your whole toolbox",
+    idea: "Your usual typeface, your usual colors and your usual layout are all on holiday. Whatever you make without them will at least not look like last time.",
+    start: "Write down your three favorite habits. Start a new file where all three are illegal.",
+    stranger: "Work only with tools you are bad at: the wrong hand, a stapler, a spreadsheet.",
+    strangerStart: "Open a spreadsheet, color in the cells, and make your main element from what you get." },
+  { stuck: "same", brave: "scare", title: "Do the unforgivable version",
+    idea: "List the things people in your field would tut at, then pick the one that makes the oldest expert put down their glasses.",
+    start: "Write five tut-worthy sins. Commit the third in full.",
+    stranger: "Commit your field's five worst sins at once, beautifully, and dedicate the result to its strictest expert.",
+    strangerStart: "Fit all five sins into one sketch. Spend your last two minutes on a sincere dedication." },
+  { stuck: "same", brave: "scare", title: "Become the exact opposite",
+    idea: "Write one sentence that describes everybody else in your field, then turn every word over. Build that, and let them explain themselves for once.",
+    start: "\"They are all light, friendly and round.\" Write yours, flip it, and pick one shape that proves the flip.",
+    stranger: "Flip everything your field agrees on, then exaggerate until your {it} seems to come from a rival species.",
+    strangerStart: "Take your flipped sentence and add \"extremely\" before each adjective. Draw the result." },
+  { stuck: "same", brave: "scare", title: "Sign it like a painting",
+    idea: "Things look alike when nobody admits to making them. Put a person in your {it}: a name, an opinion, a slightly unreasonable demand.",
+    start: "Write one line starting with \"I personally believe\". Give it the best spot you have.",
+    stranger: "Let the author of your {it} take over, with footnotes, second thoughts and one unresolved feud.",
+    strangerStart: "Add three footnotes to your design. The third must be about something else entirely." },
+  { stuck: "same", brave: "scare", title: "Design the forgery",
+    idea: "If yours looks like everyone else's, make the copy so blatant that it becomes the joke. Then change one detail so well that people forget the original.",
+    start: "Pick the cliché of your field and redraw it exactly. Spend the remaining time on one detail nobody saw coming.",
+    stranger: "Sell your {it} as a forgery: numbered, certified fake, with an expert statement confirming that it is worthless and lovely.",
+    strangerStart: "Write the certificate of inauthenticity. Make it look more expensive than the thing itself." },
+  { stuck: "hurt", brave: "safe", title: "Translate the feedback",
+    idea: "\"Make it pop\" is a feeling wearing the wrong words. Rewrite each comment as the worry underneath it, then design for the worry.",
+    start: "Take the harshest comment and finish this: \"They are afraid that...\" Fix that and only that.",
+    stranger: "Rewrite each comment as a line from a love letter by someone who is bad at love letters.",
+    strangerStart: "Turn the worst note into \"I adore you, but I never know where to look\". Now solve that." },
+  { stuck: "hurt", brave: "safe", title: "Fix the smallest true thing",
+    idea: "Somewhere in that feedback is one tiny point you already agreed with. Fix it first and your hands will remember that they are good at this.",
+    start: "Skip the big notes. Find the five-minute one, do it, and cross it off with a thick pen.",
+    stranger: "Fix the smallest note so thoroughly that it becomes the best part of your {it}. Let the big notes grow quietly nervous.",
+    strangerStart: "Take your five-minute fix and give it ten. Overdeliver on something absurdly small." },
+  { stuck: "hurt", brave: "safe", title: "Keep a museum of what worked",
+    idea: "Nobody mentioned the parts that were fine, because people rarely do. Put those parts alone on a fresh page and rebuild from there.",
+    start: "Copy every element that got no complaints into a new file. Look at how much is still standing.",
+    stranger: "Hang the parts nobody complained about like artworks, with little lights and far too much space, and let that be the new design.",
+    strangerStart: "Place your three survivors on an empty page. Give each one more room than seems reasonable." },
+  { stuck: "hurt", brave: "safe", title: "Ask the second question",
+    idea: "Feedback is usually a first draft too. Choose the comment that hurt most and find the kind, specific question that would make it useful.",
+    start: "Write one message: \"When you said that, which part did you notice first?\" Send it, and sketch while you wait.",
+    stranger: "Ask your {it} what it thinks of the feedback and write down its reply. It has been waiting to be consulted.",
+    strangerStart: "Write a four-line conversation with your design. Let it admit one thing it would change." },
+  { stuck: "hurt", brave: "safe", title: "Separate the pile",
+    idea: "Sort the notes into \"true\", \"taste\" and \"their bad morning\". Only the first pile gets your afternoon.",
+    start: "Draw three columns and give every note one home. Begin with the shortest note in \"true\".",
+    stranger: "Design a small ceremony for the notes that were only somebody's bad morning. Archive them with full honors and a stamp.",
+    strangerStart: "Invent the stamp. Draw it, use it on three notes, and then open the \"true\" column." },
+  { stuck: "hurt", brave: "safe", title: "Let it have a comeback",
+    idea: "Your {it} got knocked down, which is excellent story structure. Keep the idea, change only its posture, and send it back in standing straighter.",
+    start: "Pick the one element that looks apologetic. Make it larger, darker or simpler until it stops saying sorry.",
+    stranger: "Give it a full training montage: three versions, each visibly tougher, all of them shown together.",
+    strangerStart: "Sketch three small frames: down, training, back. Take the third one seriously." },
+  { stuck: "hurt", brave: "weird", title: "Frame the insult",
+    idea: "Take the sharpest phrase from the feedback and use it as your title, your theme or your starting shape. It hurts far less once it is well typeset.",
+    start: "Set the phrase in your most elegant type. Then change one word so that it works for you.",
+    stranger: "Sell the insult. Put it on an imaginary gift shop mug and design your {it} as the rest of the merchandise.",
+    strangerStart: "Sketch the mug, the tea towel and the tote. The best one contains your layout." },
+  { stuck: "hurt", brave: "weird", title: "Follow it too literally",
+    idea: "They said it felt cold, so give it a scarf. Obey one comment with such innocent precision that it turns into an idea.",
+    start: "Pick a note and draw the most literal response possible. Look for the part that accidentally works.",
+    stranger: "Obey every single note literally, all at once, and see what kind of creature walks out.",
+    strangerStart: "List the notes as body parts. Draw the creature and give it a kind face." },
+  { stuck: "hurt", brave: "weird", title: "Let the feedback be weather",
+    idea: "A storm passed through your {it}. Design how it looks the morning after: what blew away, what held, what is oddly shiny now.",
+    start: "Remove whatever the storm would have taken. Straighten only one thing.",
+    stranger: "Design from inside the storm, notes flying past, while your main message holds on to a lamp post.",
+    strangerStart: "Scatter the comments as fragments across the page. Anchor one calm element in the middle." },
+  { stuck: "hurt", brave: "weird", title: "Send it to a spa",
+    idea: "Your {it} has been through a lot. Strip away everything it is carrying to please somebody and see who comes out of the steam.",
+    start: "Remove one element for every comment you received. Stop when it finally exhales.",
+    stranger: "Your {it} came back from the spa a changed {one}, with new priorities and a linen shirt. It no longer does urgency.",
+    strangerStart: "Remove every shout, badge and deadline. Write one line it would say with its eyes closed." },
+  { stuck: "hurt", brave: "weird", title: "Design the peace offering",
+    idea: "Make a second, tiny thing that travels with your {it} and explains it gently to the person who did not get it. Then notice how much of it belonged in the original.",
+    start: "Write a three-line note to that person. Move the best line into the design.",
+    stranger: "Send your {it} out with a peace offering that is edible, plantable or suspiciously generous. A design with a biscuit attached is rarely rejected twice.",
+    strangerStart: "Pick the gift. Work out how it could be the main feature and not the bribe." },
+  { stuck: "hurt", brave: "weird", title: "Cast the critic",
+    idea: "Turn the person who gave the feedback into a small character with excellent shoes and firm opinions. Let them live in your {it} and point at things.",
+    start: "Draw them in five lines. Put them beside the part they disliked and see what they say.",
+    stranger: "Turn your critic into a character with a redemption arc: by the end of your {it}, they are humming.",
+    strangerStart: "Draw them twice, arms folded and then humming. Design whatever has to happen in between." },
+  { stuck: "hurt", brave: "scare", title: "Do it more",
+    idea: "They said it was too much, which means they noticed. Take the exact thing they flinched at and double it, so nobody can mistake it for an accident.",
+    start: "Find the \"too\" in your feedback: too big, too odd, too empty. Double it before lunch.",
+    stranger: "Triple the thing they said was too much, and make everything they did like whisper.",
+    strangerStart: "Take the \"too\" as far as your file allows. Shrink everything else to the size of a caption." },
+  { stuck: "hurt", brave: "scare", title: "Print the feedback on it",
+    idea: "Make the criticism part of the work: every note visible, in the open, neatly arranged. Nobody can heckle a thing that has already heckled itself.",
+    start: "Copy the three toughest notes, word for word, without any names. Lay them out as if they were praise.",
+    stranger: "Answer each piece of feedback in public, right there on your {it}, like a very composed press conference.",
+    strangerStart: "Write the three notes as questions. Reply to each in under six words and set the replies larger." },
+  { stuck: "hurt", brave: "scare", title: "Quit, on paper",
+    idea: "Write a spectacular resignation letter from the project, not to send, just to find out what you were being too careful about. Then design the thing the letter demands.",
+    start: "Five minutes of dramatic letter, no filter. Underline the first sentence that starts with \"I just wanted\".",
+    stranger: "Your {it} resigns, effective immediately, and has a few things to say on the way out.",
+    strangerStart: "Write its farewell speech in four lines. Design the exit, including the door." },
+  { stuck: "hurt", brave: "scare", title: "Present the wrong one proudly",
+    idea: "Make the version they warned you about, finish it properly and give it a grand name. You can still show the sensible one, but it will have to follow that act.",
+    start: "Name the forbidden version first, something with a \"The\" in it. Then spend nine minutes earning the name.",
+    stranger: "Show only the version they warned you about, and refer to the sensible one as \"the experimental direction\".",
+    strangerStart: "Write one slide that calls your wildest version \"the baseline\". Build toward that slide." },
+  { stuck: "hurt", brave: "scare", title: "Challenge it to a duel",
+    idea: "Put the version they want and the version you want side by side, armed, at dawn. Make each as strong as it can be, and let the honest winner walk home.",
+    start: "Split your page in two. Give each version five minutes and cheat for neither.",
+    stranger: "The version they want and the version you want fight a duel, miss, and shake hands. They become one enormous reckless {one} with two sets of opinions.",
+    strangerStart: "Overlap both versions completely. Keep every place where they clash and make it bigger." },
+  { stuck: "hurt", brave: "scare", title: "Thank them too much",
+    idea: "Dedicate your {it} to the feedback with the gratitude of an award speech that ignores the music. Sincerity at that volume is very hard to argue with.",
+    start: "Write the speech in three lines. Use the most over-the-top one as your main message.",
+    stranger: "Build an award for your harshest feedback, engrave it, and let your {it} be the ceremony.",
+    strangerStart: "Turn the harshest note into a trophy title: \"Best Use of Too Much Yellow\". Draw the trophy." },
+];
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..500&family=Jost:wght@300;400&display=swap">
+<style>
+:root {
+  --bg: #ECEBEF; --ink: #2B2B2B; --plum: #5A2A4A;
+  --line: rgba(43, 43, 43, .16);
+  --serif: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
+  --sans: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+  --fade: 520ms;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
+body {
+  color: var(--ink); font: 300 17px/1.5 var(--sans); position: fixed; inset: 0;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+:focus { outline: none; }
+[tabindex="-1"]:focus-visible { outline: none !important; }
+:focus-visible { outline: 1.5px solid var(--plum); outline-offset: 4px; border-radius: 4px; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font: italic 400 1em/1.12 var(--serif); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--fade) ease; }
+#stage.on { opacity: 1; }
+#plain { position: absolute; left: 50%; top: 14%; height: 66%; transform: translateX(-50%); opacity: 0; transition: opacity var(--fade) ease; }
+#plain.on { opacity: 1; }
+
+/* top bar */
+#progress { position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 5; }
+#progress i { display: block; height: 100%; background: var(--plum); transform: scaleX(0); transform-origin: 0 0; transition: transform 700ms cubic-bezier(.3, .7, .2, 1); }
+#bar { position: absolute; z-index: 5; left: 0; right: 0; top: env(safe-area-inset-top); height: 64px; padding: 0 14px; display: flex; align-items: center; pointer-events: none; }
+#bar > * { pointer-events: auto; transition: opacity 300ms; }
+#bar .gap { flex: 1; pointer-events: none; }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+#savedLink { height: 44px; padding: 0 10px; font-size: 15px; }
+#bar.home #back { display: none; } #bar.home #savedLink { order: -1; }
+.off { opacity: 0; visibility: hidden; }
+
+/* screens */
+.screen { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity var(--fade) ease, visibility 0s var(--fade); }
+.screen.on { opacity: 1; visibility: visible; transition: opacity var(--fade) ease 120ms, visibility 0s; }
+
+#start button { position: absolute; inset: 0; width: 100%; }
+#start :focus-visible { outline-offset: -10px; }
+.word { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 15px); text-align: center; font-size: 25px; line-height: 34px; }
+.hint { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 5.2vh); text-align: center; font-size: 17px; line-height: 1.4; transition: opacity 400ms; }
+
+.ask { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 72px 28px 36px; }
+.ask > div { width: 100%; max-width: 520px; }
+.ask h2 { font-size: clamp(36px, 6.6vmin, 62px); margin-bottom: clamp(18px, 5vh, 52px); text-wrap: balance; }
+.ask ul { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.ask li { border-bottom: 1px solid var(--line); }
+.ask li button { width: 100%; min-height: clamp(46px, 7.8vh, 66px); text-align: left; font-size: 20px; line-height: 1.25; transition: color 200ms, padding 260ms ease; }
+.ask li button[aria-pressed=true] { color: var(--plum); font-weight: 400; padding-left: 12px; }
+@media (hover: hover) { body.mouse .ask li button:hover { color: var(--plum); padding-left: 12px; } }
+
+#handle { position: absolute; border-radius: 50%; touch-action: none; cursor: grab; transform: translate(-50%, -50%); }
+#handle:active { cursor: grabbing; }
+#handle:focus-visible { border-radius: 50%; outline-offset: 2px; }
+
+/* idea card */
+#card { --thing: clamp(116px, min(25vh, 44vw), 224px); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: calc(58px + var(--thing) * .22) 20px 18px; }
+.card {
+  --edge: #F4A9B8; position: relative; width: min(100%, 420px); height: min(100%, 640px);
+  border: 1.5px solid var(--edge); border-radius: 26px; background: #FAF9FB;
+  box-shadow: 0 30px 70px -30px rgba(70, 50, 70, .28), 0 4px 14px -6px rgba(70, 50, 70, .1);
+  padding: 0 clamp(22px, 6.5vw, 36px) 14px; display: flex; flex-direction: column; text-align: center;
+}
+#thing { width: var(--thing); height: var(--thing); margin: calc(var(--thing) * -.33) auto 0; display: block; flex: none; }
+.words { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; transition: opacity 240ms; }
+.card.busy #idea { display: none; }
+.words.swap { opacity: 0; }
+.words h2 { font-size: clamp(27px, 4.7vh, 38px); text-wrap: balance; }
+#idea { margin-top: clamp(8px, 1.7vh, 16px); font-size: clamp(16px, 2.35vh, 18.5px); line-height: 1.45; text-wrap: pretty; }
+.first { margin-top: clamp(10px, 2.3vh, 22px); padding-top: clamp(10px, 2.1vh, 20px); border-top: 1px solid var(--line); }
+.first h3 { font-size: clamp(17px, 2.5vh, 20px); margin-bottom: 4px; }
+.first p { font-size: clamp(15px, 2.1vh, 17px); line-height: 1.42; text-wrap: pretty; }
+.main { display: flex; gap: 10px; margin-top: 12px; }
+.btn { flex: 1; min-height: 48px; padding: 0 8px; border-radius: 99px; border: 1px solid var(--plum); color: var(--plum); font-size: 16px; font-weight: 400; white-space: nowrap; transition: background 200ms, box-shadow 200ms; }
+.btn.fill { background: var(--plum); color: #fff; box-shadow: 0 10px 22px -12px rgba(90, 42, 74, .7); }
+@media (hover: hover) { .btn:hover { background: rgba(90, 42, 74, .07); } .btn.fill:hover { background: #6b3459; } }
+.minor { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.minor button { min-width: 88px; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 13px; line-height: 1.3; }
+.minor [aria-pressed=true] { color: var(--plum); font-weight: 400; }
+.minor [aria-pressed=true] svg .f { fill: currentColor; }
+#clock { font: italic 400 clamp(38px, 7vh, 54px)/1.1 var(--serif); font-variant-numeric: tabular-nums lining-nums; margin-top: 10px; }
+#clockNote { font-size: 14px; }
+
+@media (max-height: 680px) and (max-width: 559px) {
+  #card { --thing: 104px; padding: 76px 12px 10px; } .card { padding: 0 18px 6px; }
+  .words h2 { font-size: 24px; } #idea { font-size: 15.5px; line-height: 1.36; margin-top: 6px; }
+  .first { margin-top: 8px; padding-top: 7px; } .first h3 { margin-bottom: 1px; } .first p { font-size: 15px; line-height: 1.34; }
+  .main { margin-top: 6px; } .minor { margin-top: 2px; }
+}
+
+/* saved */
+#saved { z-index: 8; background: var(--bg); display: flex; flex-direction: column; align-items: center; padding: calc(env(safe-area-inset-top) + 10px) 28px 0; }
+#saved > div { width: 100%; max-width: 560px; }
+#saved .top { display: flex; justify-content: flex-end; margin-right: -14px; width: calc(100% + 14px); }
+#saved h2 { font-size: clamp(36px, 6.6vmin, 56px); margin: 4px 0 clamp(14px, 4vh, 34px); }
+#list { flex: 1; min-height: 0; overflow-y: auto; list-style: none; padding: 0 4px 30px; border-top: 1px solid var(--line); }
+#list li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+#list .open { flex: 1; text-align: left; padding: 15px 0; min-width: 0; }
+#list b { display: block; font: italic 400 22px/1.2 var(--serif); }
+#list span { font-size: 15px; }
+#list .none { padding: 22px 0; }
+
+@media (max-height: 520px) and (min-width: 560px) {
+  .ask > div { max-width: 760px; }
+  .ask { padding-top: 52px; padding-bottom: 14px; }
+  .ask h2 { font-size: 34px; margin-bottom: 14px; }
+  .ask ul { columns: 2; column-gap: 40px; }
+  .ask li { break-inside: avoid; }
+  #card { padding: 54px 20px 10px; }
+  .card { width: min(100%, 760px); display: grid; grid-template: 1fr auto / 200px 1fr; column-gap: 24px; padding: 8px 26px 8px 20px; text-align: left; }
+  #thing { width: 190px; height: 190px; margin: 0; align-self: center; }
+  .words h2 { font-size: 25px; }
+  #idea { font-size: 15.5px; margin-top: 6px; }
+  .first { margin-top: 8px; padding-top: 8px; }
+  .first p { font-size: 15px; }
+  .foot { grid-column: 1 / 3; display: flex; align-items: center; gap: 14px; }
+  .main { flex: 1; margin: 0; } .minor { margin: 0; gap: 0; } .minor button { min-width: 74px; }
+  #clock { margin: 0; font-size: 34px; } #timer { display: flex; align-items: center; gap: 12px; }
+  .word { font-size: 21px; } .hint { bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --fade: 200ms; }
+  #progress i, .ask li button, .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<svg id="plain" viewBox="0 0 200 440" aria-hidden="true" hidden>
+  <rect x="8" y="10" width="184" height="30" rx="14" fill="#F6E9DC"/>
+  <rect x="14" y="40" width="172" height="200" rx="22" fill="#fff" fill-opacity=".45" stroke="#c9c6cf"/>
+  <g id="plainBalls"></g>
+  <rect x="8" y="240" width="184" height="190" rx="16" fill="#F6E9DC"/>
+  <circle cx="100" cy="298" r="36" fill="#cfcfd4" stroke="#b5b4bb"/>
+  <rect id="plainGrip" x="68" y="291" width="64" height="14" rx="7" fill="#eeeef1" stroke="#b5b4bb"/>
+  <rect x="72" y="356" width="56" height="52" rx="10" fill="#8d8088"/>
+</svg>
+
+<div id="progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i></div>
+<header id="bar">
+  <button class="icon off" id="back" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+  <span class="gap"></span>
+  <button id="savedLink">Saved</button>
+  <button class="icon" id="mute" aria-label="Mute sounds" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9.500a4 4 0 0 1 0 5M18 7a7.500 7.500 0 0 1 0 10"/><path class="mu" d="M16 9.500l5 5M21 9.500l-5 5" hidden/></svg></button>
+</header>
+
+<main>
+  <section class="screen" id="start"><h1 class="word" tabindex="-1">Unstuck</h1>
+    <button id="begin"><span class="hint">Tap to begin</span></button></section>
+  <section class="screen ask" id="make"></section>
+  <section class="screen ask" id="stuck"></section>
+  <section class="screen ask" id="brave"></section>
+  <section class="screen" id="machine">
+    <h2 class="word" tabindex="-1">Unstuck</h2>
+    <button id="handle" aria-label="Turn the handle"></button>
+    <p class="hint" id="turnHint">Turn the handle, or tap it</p></section>
+  <section class="screen" id="roll"><h2 class="sr" tabindex="-1">A capsule is rolling out</h2></section>
+  <section class="screen" id="card">
+    <article class="card">
+      <canvas id="thing" aria-hidden="true"></canvas>
+      <div class="words" id="words">
+        <h2 id="title" tabindex="-1"></h2>
+        <p id="idea"></p>
+        <div class="first"><h3>Start here</h3><p id="first"></p></div>
+      </div>
+      <div class="foot">
+        <div id="timer" hidden><p id="clock" role="timer">10:00</p><p id="clockNote" aria-live="polite"></p></div>
+        <div class="main"><button class="btn fill" id="go10">Start 10 minutes</button><button class="btn" id="again">Try another</button></div>
+        <div class="minor">
+          <button id="stranger" aria-pressed="false" aria-label="Make it stranger"><svg class="i" viewBox="0 0 24 24"><path d="M12 12c0-1.200 1.800-1.200 1.800.3 0 2.200-4.300 2.200-4.300-.6 0-3.800 7-3.800 7 .8 0 5.200-9.700 5.200-9.700-.9 0-6.700 12.500-6.600 12.500 1"/></svg>Stranger</button>
+          <button id="keep" aria-pressed="false" aria-label="Keep this idea"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M7 4h10v16l-5-4-5 4z"/></svg><span>Keep</span></button>
+          <button id="shot" aria-label="Save as image"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 19.500h15"/></svg>Image</button>
+        </div>
+      </div>
+    </article></section>
+</main>
+<section class="screen" id="saved" role="dialog" aria-modal="true" aria-labelledby="savedT">
+  <div class="top"><button class="icon" id="closeSaved" aria-label="Close saved ideas"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div><h2 id="savedT" tabindex="-1">Saved ideas</h2></div>
+  <div id="list" role="list"></div>
+</section>
+<p class="sr" id="say" aria-live="polite"></p>
+<script>
+"use strict";
+/* ---------- small helpers ---------- */
+const $ = id => document.getElementById(id);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const TAU = Math.PI * 2;
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+const PASTEL = ["#F4A9B8", "#A9C4F0", "#F6DC8C", "#B9E3CF", "#CDB8EE", "#F7C3A0"];
+const hex = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
+
+/* ---------- matrices (column major) ---------- */
+const M = {
+  mul(a, b) { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; },
+  id: () => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]),
+  move: (x, y, z) => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]),
+  size: (x, y, z) => new Float32Array([x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]),
+  rx(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); },
+  ry(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]); },
+  rz(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]); },
+  quat([x, y, z, w], p, r) { return new Float32Array([
+    r*(1-2*(y*y+z*z)), r*2*(x*y+z*w), r*2*(x*z-y*w), 0, r*2*(x*y-z*w), r*(1-2*(x*x+z*z)), r*2*(y*z+x*w), 0,
+    r*2*(x*z+y*w), r*2*(y*z-x*w), r*(1-2*(x*x+y*y)), 0, p[0], p[1], p[2], 1]); },
+  persp(f, a, n, r) { const t = 1 / Math.tan(f / 2); return new Float32Array([t/a,0,0,0, 0,t,0,0, 0,0,(r+n)/(n-r),-1, 0,0,2*r*n/(n-r),0]); },
+  ortho(s, n, f) { return new Float32Array([1/s,0,0,0, 0,1/s,0,0, 0,0,-2/(f-n),0, 0,0,-(f+n)/(f-n),1]); },
+  look(e, t) {
+    const n = v => { const l = Math.hypot(...v); return v.map(x => x / l); }, x = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], d = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+    const z = n([e[0]-t[0], e[1]-t[1], e[2]-t[2]]), r = n(x([0,1,0], z)), u = x(z, r);
+    return new Float32Array([r[0],u[0],z[0],0, r[1],u[1],z[1],0, r[2],u[2],z[2],0, -d(r,e),-d(u,e),-d(z,e),1]);
+  },
+};
+const at = (...m) => m.reduce(M.mul);
+
+/* ---------- shapes: lists of [x,y,z, nx,ny,nz] ---------- */
+// A rounded rectangle swept up the y axis. profile = [inset, y, outward normal, up normal]
+function loft(hw, hd, R, profile, capA = true, capB = true, seg = 8) {
+  const v = [], ix = [], ring = 4 * (seg + 1), sg = [[1,1],[-1,1],[-1,-1],[1,-1]];
+  const addRing = (ins, y, nr, ny) => { for (let k = 0; k < 4; k++) for (let j = 0; j <= seg; j++) {
+    const a = (k + j / seg) * Math.PI / 2, c = Math.cos(a), s = Math.sin(a), r = R - ins;
+    v.push(sg[k][0] * (hw - R) + c * r, y, sg[k][1] * (hd - R) + s * r, c * nr, ny, s * nr); } };
+  profile.forEach(p => addRing(...p));
+  for (let i = 0; i < profile.length - 1; i++) for (let j = 0; j < ring; j++) { const a = i * ring + j, b = i * ring + (j + 1) % ring; ix.push(a, a + ring, b, b, a + ring, b + ring); }
+  const cap = (p, ny) => { const o = v.length / 6; addRing(p[0], p[1], 0, ny); v.push(0, p[1], 0, 0, ny, 0); for (let j = 0; j < ring; j++) ix.push(o + j, o + (j + 1) % ring, o + ring); };
+  if (capA) cap(profile[0], -1); if (capB) cap(profile[profile.length - 1], 1);
+  return { v, ix };
+}
+function block(w, h, d, R, b, seg) { // solid with soft edges, centred on the origin
+  const p = [], n = 5, y = h / 2 - b;
+  for (let i = 0; i <= n; i++) { const a = (i / n - 1) * Math.PI / 2; p.push([b - b * Math.cos(a), -y + b * Math.sin(a), Math.cos(a), Math.sin(a)]); }
+  for (let i = 0; i <= n; i++) { const a = i / n * Math.PI / 2; p.push([b - b * Math.cos(a), y + b * Math.sin(a), Math.cos(a), Math.sin(a)]); }
+  return loft(w / 2, d / 2, Math.max(R, b), p, true, true, seg);
+}
+const disc = (r, h, b) => block(r * 2, h, r * 2, r, b, 14);
+function ball(from, to, n = 40, m = 24) {
+  const v = [], ix = [];
+  for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) { const a = mix(from, to, i / m), t = j / n * TAU, x = Math.cos(a) * Math.cos(t), y = Math.sin(a), z = Math.cos(a) * Math.sin(t); v.push(x, y, z, x, y, z); }
+  for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const a = i * (n + 1) + j; ix.push(a, a + n + 1, a + 1, a + 1, a + n + 1, a + n + 2); }
+  return { v, ix };
+}
+function torus(R, r, n = 56, m = 16) {
+  const v = [], ix = [];
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const a = i / n * TAU, b = j / m * TAU, k = R + r * Math.cos(b); v.push(k * Math.cos(a), r * Math.sin(b), k * Math.sin(a), Math.cos(b) * Math.cos(a), Math.sin(b), Math.cos(b) * Math.sin(a)); }
+  for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = i * (m + 1) + j; ix.push(a, a + m + 1, a + 1, a + 1, a + m + 1, a + m + 2); }
+  return { v, ix };
+}
+
+/* ---------- shaders ---------- */
+const VS = `#version 300 es
+layout(location=0) in vec3 p; layout(location=1) in vec3 n;
+uniform mat4 uVP, uM, uL; out vec3 vW, vN, vO; out vec4 vS;
+void main(){ vec4 w=uM*vec4(p,1.); vW=w.xyz; vN=mat3(uM)*n; vO=p; vS=uL*w; gl_Position=uVP*w; }`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow;
+in vec3 vW, vN, vO; in vec4 vS; out vec4 o;
+uniform vec3 uCam, uKey, uC; uniform vec4 uP; // uP: x type, y shine, z extra, w opacity
+uniform vec3 uCen; uniform vec4 uNb[8]; uniform vec4 uCap; uniform sampler2DShadow uSh; uniform float uShOn;
+float hash(float x){ return fract(sin(x*127.1)*43758.5453); }
+float box(float x,float c,float w,float s){ return smoothstep(c-w-s,c-w+s,x)*(1.-smoothstep(c+w-s,c+w+s,x)); }
+// A small photo studio: one big window left, a thin strip right, a light overhead, two dark cards.
+vec3 studio(vec3 d,float r,float power){
+  float az=atan(d.x,d.z), el=asin(clamp(d.y,-1.,1.)), s=.03+r*.7;
+  vec3 c=mix(vec3(.55,.53,.55),vec3(.86,.85,.89),smoothstep(-.35-r,.35+r,d.y));
+  c*=1.-.5*box(az,.42,.16,.12+s)*box(el,.0,.9,.3)-.45*box(az,-1.75,.3,.15+s)*box(el,.0,.9,.3)-.4*box(az,1.75,.25,.15+s);
+  float win=box(az,-.78,.36,s)*box(el,.5,.42,s); win*=1.-.75*(1.-smoothstep(0.,.018+s*.4,abs(az+.78)))*step(r,.12);
+  c+=power*(win*1.+box(az,1.02,.07,s)*box(el,.25,.7,s)*.55+box(el,1.32,.2,s*1.3)*.35)*vec3(1.,.985,.96);
+  return c; }
+float shadow(){ if(uShOn<.5) return 1.; vec3 q=vS.xyz*.5+.5; if(any(lessThan(q,vec3(0.)))||any(greaterThan(q,vec3(1.)))) return 1.;
+  float s=0.; for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++) s+=texture(uSh,vec3(q.xy+vec2(i,j)*1.5/1024.,q.z-.0035)); return s/25.; }
+float sdBox(vec2 p,vec2 b,float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
+vec3 srgb(vec3 c){ return pow(clamp(c,0.,1.),vec3(1./2.2)); }
+void main(){
+  int T=int(uP.x+.5); vec3 V=normalize(uCam-vW), N=normalize(vN);
+  if(T==5){ // floor: only the shadows are drawn, so the page colour stays flat
+    vec2 q=vW.xz; float a=0.;
+    if(uP.z>.5){ float d=sdBox(q,vec2(1.),.4); a=.42*exp(-max(d,0.)*9.)+.2*exp(-max(d,0.)*2.2);
+      float e=sdBox(q-vec2(.42,-.35),vec2(1.08),.5); a=max(a,.24*(1.-smoothstep(-.4,1.15,e))); }
+    if(uCap.w>0.){ vec3 k=uCap.xyz-vec3(q.x,0.,q.y); float l=length(k), c=k.y/l*uCap.w*uCap.w/(l*l); float s=length(q-uCap.xz-vec2(.13,-.08)*(uCap.y/uCap.w)); 
+      a=1.-(1.-a)*(1.-c*.62)*(1.-.26*(1.-smoothstep(uCap.w*.3,uCap.w*(1.25+.5*uCap.y),s))); }
+    o=vec4(vec3(.17,.13,.17)*a,a); return; }
+  if(T==6){ float r=length(vO.xz); float g=exp(-r*r*7.)*smoothstep(1.,.55,r); g*=uP.w; o=vec4(srgb(uC)*g,g*.92); return; }
+  float nv=dot(N,V);
+  if(T==4){ // glass, back walls then front walls
+    if(uP.z<.5?nv>0.:nv<0.) discard; N*=sign(nv); nv=abs(nv);
+    float F=.045+.955*pow(1.-nv,4.2); vec3 R=reflect(-V,N);
+    vec3 c=srgb(studio(R,.03,1.6)); float edge=pow(1.-nv,2.);
+    float a=clamp(F*.9+edge*.34+.045,0.,1.); vec3 col=mix(mix(vec3(.93,.95,.98),vec3(.60,.61,.68),edge),c,.45)*a;
+    float lip=smoothstep(2.10,2.02,vO.y)+smoothstep(3.98,4.06,vO.y); a=mix(a,min(1.,a+.16),lip); col+=lip*.13;
+    if(uP.z>.5){ float s=vO.x*.92+vO.z*.5+(vO.y-3.)*.3, side=abs(N.z)>.9?1.:.45, h=smoothstep(1.98,2.25,vO.y)*(1.-smoothstep(3.75,4.05,vO.y));
+      float w=(box(s,-.18,.17,.05)*.30+box(s,.16,.05,.03)*.20)*side*h*mix(.45,1.,smoothstep(2.1,3.9,vO.y));
+      col+=vec3(w); a=a+w-a*w; }
+    else { col*=.7; a*=.7; }
+    o=vec4(col,a)*uP.w; return; }
+  if(nv<0.){ N=-N; nv=-nv; }
+  vec3 alb=uC; float ao=1., F0=.045, rough=uP.y, metal=0.;
+  if(T==1){ // capsule, two tones and a seam
+    float y=vO.y; alb=mix(uC,vec3(1.),y>0.?.42:0.);
+    float g=1.-smoothstep(.012,.032,abs(y)); alb*=1.-.3*g; N=normalize(N+g*sign(y)*.25*V);
+    F0=.06;
+    for(int i=0;i<8;i++){ if(uNb[i].w<=0.) break; vec3 d=uNb[i].xyz-vW; float l=length(d); ao*=1.-.85*clamp(.15+.85*dot(N,d)/l,0.,1.)*uNb[i].w*uNb[i].w/(l*l); }
+  }
+  if(T==2){ // silver, brushed in circles round uCen
+    vec2 q=vW.xy-uCen.xy; float r=length(q); metal=1.; float f=hash(floor(r*330.))*.6+hash(floor(r*140.)+9.)*.4;
+    if(abs(N.z)>.8){ float a=atan(q.y,q.x); float sheen=pow(abs(cos(a-2.25)),14.)*.55+pow(abs(cos(a-.62)),26.)*.28; alb=vec3(.60,.60,.625)*(.9+.14*f)+sheen; o=vec4(srgb(alb*mix(.62,1.,shadow())),1.); return; }
+    alb=vec3(.84,.84,.86); rough=.22; }
+  if(T==3){ metal=1.; alb=vec3(.86,.86,.88)*(.93+.1*hash(floor(vO.y*260.))); rough=.2; }
+  if(T==7){ alb*=mix(.35,1.,smoothstep(-.34,.34,vO.z)); }
+  vec3 R=reflect(-V,N); float sh=shadow(), nl=max(dot(N,uKey),0.);
+  float F=F0+(1.-F0)*pow(1.-nv,5.)*(1.-rough*.7);
+  if(metal>.5){ vec3 c=alb*(studio(R,rough,.9)*.92)*mix(.68,1.,sh); o=vec4(srgb(c),1.); return; }
+  vec3 amb=mix(vec3(.50,.485,.50),vec3(.70,.70,.725),N.y*.5+.5);
+  if(T==1) amb+=.07; vec3 c=alb*(amb*ao*mix(alb,vec3(1.),ao)+vec3(.54,.525,.50)*nl*sh*mix(1.,ao,.4));
+  c+=studio(R,rough,T==1?9.:2.5)*F*mix(.5,1.,sh)*mix(.45,1.,ao)*(1.-rough*.6);
+  c+=uP.z*uC*.5; // glow from inside
+  o=vec4(srgb(c),1.)*uP.w; }`;
+const VD = `#version 300 es
+layout(location=0) in vec3 p; uniform mat4 uL, uM; void main(){ gl_Position=uL*uM*vec4(p,1.); }`;
+const FD = `#version 300 es
+precision mediump float; void main(){}`;
+
+/* ---------- renderer ---------- */
+const stage = $("stage");
+let gl = null, prog, depthProg, U, UD, meshes, shadowTex, shadowFb;
+const TANK = { hw: .93, R: .42, y0: 1.98, y1: 4.1 };
+const HANDLE = [0, 1.385, 1.0];
+const KEY = (l => l.map(x => x / Math.hypot(...l)))([-.62, .78, .92]);
+
+function startGL() {
+  gl = stage.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+  if (!gl) return false;
+  const make = (v, f) => {
+    const p = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) console.error(gl.getShaderInfoLog(h)); }
+    gl.linkProgram(p); return p;
+  };
+  const uni = p => { const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; i < n; i++) { const k = gl.getActiveUniform(p, i).name; u[k.replace("[0]", "")] = gl.getUniformLocation(p, k); } return u; };
+  prog = make(VS, FS); depthProg = make(VD, FD);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = null; return false; }
+  U = uni(prog); UD = uni(depthProg);
+
+  const up = g => { const a = gl.createVertexArray(); gl.bindVertexArray(a);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.v), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g.ix), gl.STATIC_DRAW);
+    return { a, n: g.ix.length }; };
+  const T = TANK, H = Math.PI / 2;
+  meshes = {
+    ball: up(ball(-H, H)), top: up(ball(0, H)), bottom: up(ball(-H, 0)), lip: up(torus(.965, .035)),
+    body: up(block(2.04, 1.8, 2.04, .46, .1, 12)), foot: up(block(1.8, .16, 1.8, .4, .03, 12)),
+    lid: up(block(2.0, .3, 2.0, .46, .11, 12)), knob: up(block(1.3, .09, 1.3, .36, .04, 12)),
+    trim: up(block(1.98, .1, 1.98, .45, .035, 12)),
+    glass: up(loft(T.hw, T.hw, T.R, [[.03, T.y0, .7, -.7], [0, T.y0 + .04, 1, 0], [0, T.y1 - .04, 1, 0], [.03, T.y1, .7, .7]], false, false, 14)),
+    floor: up(block(1.76, .06, 1.76, .38, .01, 12)), table: up(disc(.78, .06, .02)),
+    dialBase: up(disc(.42, .07, .025)), dial: up(disc(.36, .12, .035)), grip: up(block(.16, .2, .64, .085, .045, 10)),
+    bezel: up(block(.82, .09, .70, .2, .035, 10)), recess: up(block(.68, .02, .56, .14, .005, 10)), flap: up(block(.66, .05, .54, .13, .02, 10)),
+    tongue: up(block(.70, .07, .36, .09, .03, 8)),
+    slip: up(block(.62, .02, .8, .05, .008)), quad: up({ v: [-1,0,-1,0,1,0, 1,0,-1,0,1,0, 1,0,1,0,1,0, -1,0,1,0,1,0], ix: [0,1,2,0,2,3] }),
+    // parts for the little objects on the card
+    phone: up(block(1.12, .17, 2.2, .24, .06, 10)), screen: up(block(1.0, .02, 2.08, .19, .008, 10)), pill: up(block(1, .05, .16, .08, .02)), tile: up(block(.4, .05, .4, .1, .02)),
+    hero: up(block(.84, .05, .7, .1, .02)), win: up(block(2.5, .12, 1.8, .16, .045)), winIn: up(block(2.4, .02, 1.4, .1, .008)), pane: up(block(1.05, .05, .8, .08, .02)),
+    sheet: up(block(1.5, .03, 2.05, .02, .01)), rail: up(disc(.05, 1.66, .02)), coin: up(disc(.5, .04, .015)), ring: up(torus(.52, .15)),
+    slab: up(block(2.0, .3, 2.0, .46, .1, 12)), carton: up(block(1.4, 1.7, 1.0, .06, .03)), cartLid: up(block(1.5, .42, 1.1, .08, .04)), label: up(block(.86, .02, .7, .06, .008)), band: up(block(1.43, .2, 1.03, .06, .02)),
+    cover: up(block(1.2, .07, 1.66, .06, .03)), page: up(block(1.1, .06, 1.54, .04, .02)),
+  };
+  shadowTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 1024, 1024);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  shadowFb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowTex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.enable(gl.DEPTH_TEST);
+  return true;
+}
+// one drawable: mesh name, matrix, linear colour, options
+const part = (mesh, m, c, o = {}) => ({ mesh, m, c, type: 0, shine: .45, extra: 0, fade: 1, cast: true, ...o });
+
+function render(parts, cam, vp, lightAt, lightSize, floor) {
+  const L = M.mul(M.ortho(lightSize, 1, 24), M.look(KEY.map((k, i) => k * 12 + lightAt[i]), lightAt));
+  gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFb); gl.viewport(0, 0, 1024, 1024); gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
+  gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(depthProg); gl.uniformMatrix4fv(UD.uL, false, L);
+  for (const p of parts) if (p.cast && p.type < 4) { const m = meshes[p.mesh]; gl.uniformMatrix4fv(UD.uM, false, p.m); gl.bindVertexArray(m.a); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(...vp); gl.enable(gl.SCISSOR_TEST); gl.scissor(...vp);
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(prog); gl.uniformMatrix4fv(U.uL, false, L); gl.uniformMatrix4fv(U.uVP, false, cam.vp); gl.uniform3fv(U.uCam, cam.eye); gl.uniform3fv(U.uKey, KEY);
+  gl.uniform3fv(U.uCen, HANDLE); gl.uniform1f(U.uShOn, 1); gl.uniform4fv(U.uCap, floor || [0, 0, 0, 0]);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  let clear = false;
+  const none = new Float32Array(32);
+  for (const p of parts) {
+    const see = p.type >= 4 && p.type < 7 || p.fade < 1;
+    if (see !== clear) { clear = see; see ? gl.enable(gl.BLEND) : gl.disable(gl.BLEND); gl.depthMask(!see); }
+    gl.uniformMatrix4fv(U.uM, false, p.m); gl.uniform3fv(U.uC, p.c); gl.uniform4f(U.uP, p.type, p.shine, p.extra, p.fade);
+    if (p.type === 1) gl.uniform4fv(U.uNb, p.near || none);
+    const m = meshes[p.mesh]; gl.bindVertexArray(m.a); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
+  }
+  gl.depthMask(true);
+}
+function camera(target, dist, yaw, pitch, fov, aspect) {
+  const e = [target[0] + dist * Math.sin(yaw) * Math.cos(pitch), target[1] + dist * Math.sin(pitch), target[2] + dist * Math.cos(yaw) * Math.cos(pitch)];
+  return { eye: e, vp: M.mul(M.persp(fov, aspect, .3, 60), M.look(e, target)) };
+}
+/* ---------- capsules in the tank: rigid spheres with spin and friction ---------- */
+const R0 = .25, FLOOR = TANK.y0 + .06, IN = TANK.hw - .035, INR = TANK.R - .035;
+const BUMPS = [[.46, 0], [.46, TAU / 3], [.46, TAU * 2 / 3], [0, 0]], BUMP_R = .2, BUMP_Y = FLOOR - .02;
+let caps = [], table = 0, tableV = 0, quiet = 0;
+const cap = (x, y, z, c) => { const q = [Math.random() - .5, Math.random() - .5, Math.random() - .5, Math.random() - .5], l = Math.hypot(...q); return { p: [x, y, z], v: [0, 0, 0], w: [0, 0, 0], q: q.map(k => k / l), c }; };
+
+function contacts() {
+  const out = [], add = (a, b, n, pen, vs) => out.push({ a, b, n, pen, vs, j: 0, goal: 0 });
+  const H = IN - INR, rr = INR - R0, still = [0, 0, 0];
+  for (let i = 0; i < caps.length; i++) {
+    const a = caps[i], [x, y, z] = a.p;
+    if (y - R0 < FLOOR) add(a, null, [0, 1, 0], FLOOR + R0 - y, Math.hypot(x, z) < .78 ? [tableV * z, 0, -tableV * x] : still);
+    if (y + R0 > TANK.y1) add(a, null, [0, -1, 0], y + R0 - TANK.y1, still);
+    const qx = Math.abs(x) - H, qz = Math.abs(z) - H, sx = Math.sign(x) || 1, sz = Math.sign(z) || 1;
+    if (qx > 0 && qz > 0) { const l = Math.hypot(qx, qz); if (l > rr) add(a, null, [-sx * qx / l, 0, -sz * qz / l], l - rr, still); }
+    else { if (Math.abs(x) > IN - R0) add(a, null, [-sx, 0, 0], Math.abs(x) - IN + R0, still); if (Math.abs(z) > IN - R0) add(a, null, [0, 0, -sz], Math.abs(z) - IN + R0, still); }
+    if (y < FLOOR + .7) for (const [r, t] of BUMPS) { // paddles on the turntable
+      const bx = r * Math.cos(t - table), bz = r * Math.sin(t - table), dx = x - bx, dy = y - BUMP_Y, dz = z - bz, l = Math.hypot(dx, dy, dz), s = R0 + BUMP_R;
+      if (l < s && l > 1e-5) add(a, null, [dx / l, dy / l, dz / l], s - l, [tableV * bz, 0, -tableV * bx]);
+    }
+    for (let k = i + 1; k < caps.length; k++) { const b = caps[k], dx = x - b.p[0], dy = y - b.p[1], dz = z - b.p[2], d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 < 4 * R0 * R0 && d2 > 1e-9) { const l = Math.sqrt(d2); add(a, b, [dx / l, dy / l, dz / l], 2 * R0 - l, still); } }
+  }
+  return out;
+}
+const relative = c => { const { a, b, n, vs } = c, r = R0, f = (o, s) => [o.v[0] + s * r * (o.w[1] * n[2] - o.w[2] * n[1]), o.v[1] + s * r * (o.w[2] * n[0] - o.w[0] * n[2]), o.v[2] + s * r * (o.w[0] * n[1] - o.w[1] * n[0])];
+  const u = f(a, -1), w = b ? f(b, 1) : vs; return [u[0] - w[0], u[1] - w[1], u[2] - w[2]]; };
+function push(o, J, n, s) { // impulse J at the point -s*n*r on the surface
+  const k = 2.5 / R0; for (let i = 0; i < 3; i++) o.v[i] += J[i];
+  const x = -s * n[0], y = -s * n[1], z = -s * n[2];
+  o.w[0] += k * (y * J[2] - z * J[1]); o.w[1] += k * (z * J[0] - x * J[2]); o.w[2] += k * (x * J[1] - y * J[0]);
+}
+function step(dt) {
+  table += tableV * dt;
+  for (const c of caps) c.v[1] -= 13 * dt;
+  const cs = contacts();
+  for (const c of cs) { const u = relative(c), vn = u[0] * c.n[0] + u[1] * c.n[1] + u[2] * c.n[2]; if (vn < -.5) c.goal = -.32 * vn; if (vn < -1.1) Sound.tok(-vn); }
+  for (let it = 0; it < 5; it++) for (const c of cs) {
+    const { a, b, n } = c, u = relative(c), vn = u[0] * n[0] + u[1] * n[1] + u[2] * n[2], share = b ? .5 : 1;
+    const was = c.j; c.j = Math.max(0, c.j + (c.goal - vn) * share); const dj = c.j - was;
+    const t = [u[0] - vn * n[0], u[1] - vn * n[1], u[2] - vn * n[2]], tl = Math.hypot(...t), jt = tl > 1e-6 ? Math.min(.22 * Math.max(dj, c.j * .25), tl * .2857 * share) / tl : 0;
+    const J = [0, 1, 2].map(i => n[i] * dj - t[i] * jt);
+    push(a, J, n, 1); if (b) push(b, J.map(x => -x), n, -1);
+  }
+  for (const c of cs) { const k = Math.max(0, c.pen - .003) * (c.b ? .2 : .4); for (let i = 0; i < 3; i++) { c.a.p[i] += c.n[i] * k; if (c.b) c.b.p[i] -= c.n[i] * k; } }
+  let most = 0;
+  for (const c of caps) {
+    for (let i = 0; i < 3; i++) { c.v[i] *= .9985; c.w[i] *= .993; c.p[i] += c.v[i] * dt; }
+    const [x, y, z, w] = c.q, [a, b, d] = c.w, h = dt / 2, q = [x + h * (a * w + b * z - d * y), y + h * (b * w + d * x - a * z), z + h * (d * w + a * y - b * x), w - h * (a * x + b * y + d * z)], l = Math.hypot(...q);
+    c.q = q.map(k => k / l); most = Math.max(most, Math.hypot(...c.v));
+  }
+  quiet = most < .09 && Math.abs(tableV) < .01 ? quiet + dt : 0;
+}
+function fillTank() {
+  caps = []; for (let i = 0; i < 35; i++) { const k = i % 5; caps.push(cap(k < 4 ? (k & 1 ? .4 : -.4) + Math.random() * .1 : 0, FLOOR + .35 + Math.floor(i / 5) * .27, k < 4 ? (k & 2 ? .4 : -.4) + Math.random() * .1 : 0, i % 6)); }
+  caps.sort(() => Math.random() - .5); Sound.hold = true; for (let i = 0; i < 700; i++) step(1 / 200); Sound.hold = false; quiet = 1;
+}
+/* The way out: a capsule rolls down the chute, drops, bounces, rolls to a stop. */
+const PATH = (() => {
+  let y = .555, z = .62, vy = 0, vz = 2.1, a = 0; const s = [], dt = 1 / 120, hits = [];
+  for (let i = 0; i < 900; i++) {
+    const lip = z < 1.36; let ground = lip ? .555 : R0;
+    if (!lip || y > ground) vy -= 9 * dt; else { y = ground; vy = 0; }
+    y += vy * dt; if (y < ground) { if (!lip && vy < -.35) { hits.push([i * dt, -vy]); vy *= -.36; } else vy = 0; y = ground; }
+    if (y <= ground + .001) vz = Math.max(0, vz - .95 * dt - (lip ? 0 : vz * .35 * dt)); z += vz * dt; a += vz * dt / R0; s.push([y, z, a]); if (vz === 0) break;
+  }
+  return { s, hits, time: s.length * dt, end: s[s.length - 1], at(t) { return s[clamp(Math.floor(t / dt), 0, s.length - 1)]; } };
+})();
+
+/* ---------- sounds, all made on the fly ---------- */
+const Sound = {
+  hold: false, off: false, ctx: null, last: 0,
+  wake() { if (this.off) return; try { this.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state !== "running") this.ctx.resume(); if (!this.out) { this.out = this.ctx.createGain(); this.out.gain.value = .55; this.out.connect(this.ctx.destination); const n = this.ctx.sampleRate * .3, b = this.noise = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; } } catch (e) { this.ctx = null; } },
+  ready() { return !this.off && !this.hold && this.ctx && this.ctx.state === "running"; },
+  tone(f0, f1, len, vol, type = "sine", wait = 0) { const c = this.ctx, t = c.currentTime + wait, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(.006, len / 4)); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(this.out); o.start(t); o.stop(t + len + .02); },
+  hiss(f, q, len, vol, wait = 0) { const c = this.ctx, t = c.currentTime + wait, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; b.type = "bandpass"; b.frequency.value = f; b.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(b).connect(g).connect(this.out); s.start(t, Math.random() * .1, len + .02); },
+  click() { if (!this.ready()) return; this.hiss(2600, 3, .03, .34); this.tone(420, 190, .035, .12, "triangle"); this.hiss(4200, 6, .02, .12, .028); },
+  tok(v) { if (!this.ready()) return; const t = this.ctx.currentTime; if (t - this.last < .022) return; this.last = t; const f = 620 + Math.random() * 520; this.tone(f, f * .72, .05, clamp(v * .018, .008, .07)); this.hiss(1700, 2, .018, clamp(v * .02, .01, .06)); },
+  clunk() { if (!this.ready()) return; this.tone(170, 80, .14, .3); this.hiss(900, 1.5, .06, .25); },
+  tap() { if (this.ready()) this.tone(520, 400, .05, .05); },
+  pop() { if (!this.ready()) return; this.tone(240, 620, .1, .26); this.hiss(1400, 1, .05, .12); [523, 659, 784, 1047].forEach((f, i) => this.tone(f, f, 1.1, .035, "sine", .09 + i * .06)); },
+  chime() { if (this.ready()) [784, 659, 523].forEach((f, i) => this.tone(f, f, 1.6, .1, "sine", i * .28)); },
+};
+/* ---------- the machine, and the little objects for the card ---------- */
+const CREAM = hex("#F6E9DC"), WHITE = hex("#FDFBF8"), PLUM = hex("#5A2A4A"), GREY = hex("#D9D7DE"), COL = PASTEL.map(hex);
+let turn = 0, turnGoal = 0, out = null; // out = the capsule on its way: {c, t, open}
+const isMatte = { shine: .55 }, face = M.rx(Math.PI / 2); // face: lay a flat part so it looks at us
+
+function machineParts() {
+  const s = [], add = (...a) => s.push(part(...a));
+  add("foot", M.move(0, .06, 0), GREY, { type: 3, cast: false });
+  add("body", M.move(0, 1.0, 0), CREAM, { shine: .38 });
+  add("trim", M.move(0, 1.93, 0), GREY, { type: 3 });
+  add("floor", M.move(0, FLOOR - .04, 0), CREAM, isMatte);
+  add("table", at(M.move(0, FLOOR - .02, 0), M.ry(table)), CREAM, isMatte);
+  for (const [r, t] of BUMPS) add("ball", at(M.move(r * Math.cos(t - table), BUMP_Y, r * Math.sin(t - table)), M.size(BUMP_R, BUMP_R, BUMP_R)), CREAM, { shine: .35 });
+  add("trim", M.move(0, 4.13, 0), GREY, { type: 3, cast: false });
+  add("lid", M.move(0, 4.31, 0), CREAM, { shine: .38, cast: false });
+  add("knob", M.move(0, 4.49, 0), CREAM, { shine: .38, cast: false });
+  const F = 1.02;
+  add("dialBase", at(M.move(0, HANDLE[1], F + .03), face), GREY, { type: 2 });
+  add("dial", at(M.move(0, HANDLE[1], F + .1), face), GREY, { type: 2 });
+  add("grip", at(M.move(0, HANDLE[1], F + .2), M.rz(-turn), face), GREY, { type: 2 });
+  add("bezel", at(M.move(0, .56, F + .02), face), GREY, { type: 3 });
+  add("recess", at(M.move(0, .56, F + .063), face), hex("#8E7F86"), { type: 7, shine: .8 });
+  let lift = 0; if (out && out.t >= 0) { const z = PATH.at(out.t)[1]; lift = z < 1.75 ? ease((z - .78) / .45) * 1.25 : 1.25 * Math.exp(-(out.t - out.past) * 4) * Math.abs(Math.cos((out.t - out.past) * 7)); }
+  add("flap", at(M.move(0, .83, F + .085), M.rx(-lift), M.move(0, -.27, 0), face), CREAM, { shine: .3 });
+  add("tongue", at(M.move(0, .25, F + .17)), GREY, { type: 3 });
+  // each capsule is told about its eight nearest neighbours, for the soft dark where they touch
+  const all = caps.map(c => [...c.p, R0]).concat(BUMPS.map(([r, t]) => [r * Math.cos(t - table), BUMP_Y, r * Math.sin(t - table), BUMP_R]));
+  const inTank = out && out.fall < 1 ? caps.concat(out.c) : caps;
+  for (const c of inTank) {
+    const near = new Float32Array(32); all.map(o => [(o[0] - c.p[0]) ** 2 + (o[1] - c.p[1]) ** 2 + (o[2] - c.p[2]) ** 2, o]).filter(o => o[0] > 1e-6 && o[0] < .5).sort((a, b) => a[0] - b[0]).slice(0, 8).forEach((o, i) => near.set(o[1], i * 4));
+    add("ball", M.quat(c.q, c.p, R0), COL[c.c], { type: 1, shine: .06, near });
+  }
+  let shade = [0, 0, 0, 0];
+  if (out && out.t >= 0) {
+    const [y, z, a] = PATH.at(out.t), k = out.open, spin = a - PATH.end[2], c = COL[out.c.c], tilt = .2 * ease((out.t - PATH.time + .7) / .7), S = M.size(R0, R0, R0), here = M.move(0, y, z);
+    if (z > .8) shade = [0, y, z, R0];
+    const base = at(here, M.ry(.3), M.rx(spin + tilt));
+    const o = { type: 1, shine: .06, extra: k * .28 };
+    if (k <= 0) add("ball", at(base, S), c, o);
+    else {
+      add("bottom", at(base, S), c, o); add("lip", at(base, S), c, { shine: .1, extra: k * .3 });
+      const top = at(here, M.move(-.17 * k, .5 * k, -.24 * k), M.rz(.5 * k), M.ry(.3), M.rx(tilt - .75 * k), S);
+      add("top", top, c, o); add("lip", top, c, { shine: .1 });
+      add("slip", at(here, M.move(0, .02 + .2 * k, 0), M.ry(.3), M.rx(-.18), M.size(.40, .40, .40), face), CREAM, { shine: .8 });
+      for (const [row, w] of [[.13, .2], [.05, .15]]) add("pill", at(here, M.move(0, .02 + .2 * k, 0), M.ry(.3), M.rx(-.18), M.move(0, row - .02, .004), M.size(w, .11, .3), face), PLUM, { shine: .8 });
+    }
+  }
+  s.push(part("quad", M.size(9, 1, 9), [0, 0, 0], { type: 5, extra: 1 }));
+  s.push(part("glass", M.id(), WHITE, { type: 4 }), part("glass", M.id(), WHITE, { type: 4, extra: 1 }));
+  if (out && out.open > 0) {
+    const [y, z] = PATH.end, warm = COL[out.c.c].map(v => mix(1, v, .22)), g = Math.min(1, out.open * 1.5);
+    for (const [dz, size, f] of [[-.1, 1.6, .85], [.3, 1.0, .22]]) s.push(part("quad", at(M.move(0, y + .16, z + dz), M.ry(view.yaw), M.rx(-view.pitch), face, M.size(size * g, 1, size * g)), warm, { type: 6, fade: g * f }));
+  }
+  return { s, shade };
+}
+
+function objectParts(kind, ci, t) {
+  const A = COL[ci], B = COL[(ci + 1) % 6], C = COL[(ci + 3) % 6], s = [];
+  const spin = at(M.rx(.1 + Math.sin(t * .7) * .04), M.ry(-.42 + Math.sin(t * .55) * .3));
+  const add = (mesh, m, c, o) => s.push(part(mesh, at(spin, m), c, { shine: .3, ...o }));
+  const flat = (mesh, x, y, z, c, w = 1, h = 1, o) => add(mesh, at(M.move(x, y, z), face, M.size(w, 1, h)), c, o);
+  if (kind === "app") {
+    flat("phone", 0, 0, 0, GREY, 1, 1, { type: 3 }); flat("screen", 0, 0, .085, A, 1, 1, { shine: .12 });
+    flat("hero", 0, .42, .1, WHITE); add("ball", at(M.move(0, .44, .14), M.size(.2, .2, .1)), B, { shine: .1 });
+    flat("pill", -.12, -.1, .1, WHITE, .6, .8); flat("pill", -.22, -.29, .1, WHITE, .4, .8);
+    flat("tile", -.22, -.66, .1, C); flat("tile", .22, -.66, .1, B); flat("pill", 0, .93, .09, PLUM, .26, .45);
+  } else if (kind === "website") {
+    flat("win", 0, 0, 0, A); flat("winIn", 0, -.13, .06, WHITE, 1, 1, { shine: .5 });
+    [0, 1, 2].forEach(i => add("ball", at(M.move(-1.05 + i * .15, .73, .06), M.size(.045, .045, .03)), i ? WHITE : PLUM));
+    flat("pane", .5, -.13, .08, B); add("ball", at(M.move(.5, -.13, .12), M.size(.24, .24, .12)), WHITE, { shine: .1 });
+    flat("pill", -.62, .18, .08, PLUM, .75, .9); flat("pill", -.68, -.05, .08, GREY, .62, .6); flat("pill", -.74, -.22, .08, GREY, .5, .6); flat("pill", -.8, -.48, .08, C, .38, 1.1);
+  } else if (kind === "poster") {
+    flat("sheet", 0, 0, 0, A); for (const y of [1.04, -1.04]) add("rail", at(M.move(0, y, .01), M.rz(Math.PI / 2)), GREY, { type: 3 });
+    flat("coin", .12, .3, .04, B, 1, 1); flat("coin", -.3, -.02, .06, WHITE, .6, .6); flat("coin", .42, -.12, .08, PLUM, .3, .3);
+    flat("pill", -.2, -.6, .03, PLUM, .8, .9); flat("pill", -.34, -.8, .03, WHITE, .52, .6);
+  } else if (kind === "logo") {
+    flat("slab", 0, 0, 0, A, 1, 1, { shine: .15 }); add("ring", at(M.move(-.14, .08, .2), face), WHITE, { shine: .12 });
+    add("ball", at(M.move(.42, -.42, .24), M.size(.27, .27, .27)), PLUM, { shine: .08 });
+  } else if (kind === "packaging") {
+    const turnBox = M.ry(-.25), a2 = (m, x, c, o) => add(m, at(turnBox, x), c, o);
+    a2("carton", M.move(0, -.2, 0), A, { shine: .5 }); a2("cartLid", M.move(0, .72, 0), WHITE, { shine: .45 }); a2("band", M.move(0, -.82, 0), B, { shine: .5 });
+    a2("label", at(M.move(0, -.08, .505), face), WHITE); a2("coin", at(M.move(0, .02, .52), face, M.size(.34, 1, .34)), PLUM); a2("pill", at(M.move(0, -.29, .5), face, M.size(.46, 1, .5)), GREY);
+  } else {
+    for (const d of [-1, 1]) { const w = at(M.ry(-d * .42), M.move(d * .6, 0, 0)), a2 = (m, x, y, z, c, sx = 1, sz = 1) => add(m, at(w, M.move(x, y, z), face, M.size(sx, 1, sz)), c);
+      a2("cover", 0, 0, -.05, A); a2("page", -d * .03, 0, .01, WHITE);
+      if (d < 0) { a2("pane", 0, .26, .035, B, .8, .9); a2("pill", -.14, -.3, .03, PLUM, .5, .7); a2("pill", -.06, -.47, .03, GREY, .66, .5); }
+      else { a2("tile", -.22, .4, .035, C); a2("tile", .24, .4, .035, B); a2("pane", .01, -.25, .035, A, .82, .82); } }
+  }
+  return s;
+}
+function drawObject(target, kind, ci, t, px) {
+  const g = target.getContext("2d"), n = Math.min(px, stage.width, stage.height); if (target.width !== px) target.width = target.height = px; g.clearRect(0, 0, px, px);
+  if (!gl) { g.fillStyle = PASTEL[ci]; g.beginPath(); const w = { app: .4, website: .8, poster: .5, logo: .6, packaging: .55, portfolio: .8 }[kind] * px, h = { app: .8, website: .56, poster: .72, logo: .6, packaging: .7, portfolio: .5 }[kind] * px; g.roundRect((px - w) / 2, (px - h) / 2, w, h, px * .05); g.fill(); g.fillStyle = "#5A2A4A"; g.beginPath(); g.arc(px / 2, px / 2, px * .08, 0, TAU); g.fill(); return; }
+  render(objectParts(kind, ci, t), camera([0, 0, 0], 8, 0, .06, .36, 1), [0, 0, n, n], [0, 0, 0], 2.2);
+  g.drawImage(stage, 0, stage.height - n, n, n, 0, 0, px, px);
+}
+
+/* ---------- camera ---------- */
+const FOV = .44, view = { yaw: .34, pitch: .1, t: [0, 2.2, 0], d: 14 }; let W = 1, Hh = 1, low = 0, lean = [0, 0], leanTo = [0, 0];
+function aim() {
+  const as = W / Hh, tall = 2 * Math.tan(FOV / 2), homeD = Math.max(4.6 / .66, 2.95 / (.86 * as)) / tall, lowD = Math.max(2.5, 1.75 / as) / tall, k = ease(low);
+  view.yaw = mix(.36, .03, k) + lean[0]; view.pitch = mix(.085, .15, k) + lean[1]; view.d = mix(homeD, lowD, k);
+  view.t = [0, mix(2.2, .58, k), mix(0, PATH.end[1] - .1, k)];
+  return camera(view.t, view.d, view.yaw, view.pitch, FOV, as);
+}
+function resize() {
+  W = innerWidth; Hh = innerHeight; const d = Math.min(devicePixelRatio || 1, 2); stage.width = Math.round(W * d); stage.height = Math.round(Hh * d); dirty = true; placeHandle();
+}
+function placeHandle() {
+  const h = $("handle"); let x = W / 2, y, r;
+  if (gl) { const c = aim(), p = (a, b, z) => { const m = c.vp, w = m[3] * a + m[7] * b + m[11] * z + m[15]; return [((m[0] * a + m[4] * b + m[8] * z + m[12]) / w * .5 + .5) * W, (.5 - (m[1] * a + m[5] * b + m[9] * z + m[13]) / w * .5) * Hh]; };
+    const o = p(0, HANDLE[1], 1.15), e = p(0, HANDLE[1] + .5, 1.15); x = o[0]; y = o[1]; r = o[1] - e[1]; }
+  else { const k = Hh * .66 / 440; y = Hh * .14 + 298 * k; r = 40 * k; }
+  h.style.left = x + "px"; h.style.top = y + "px"; h.style.width = h.style.height = Math.max(56, r * 2) + "px";
+}
+
+/* ---------- what is remembered on this device ---------- */
+const Store = { get(k, d) { try { return JSON.parse(localStorage.getItem("unstuck." + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("unstuck." + k, JSON.stringify(v)); } catch (e) {} } };
+let kept = Store.get("kept", []).filter(k => IDEAS.some(i => i.title === k.title)), seen = Store.get("seen", {});
+Sound.off = Store.get("mute", false);
+
+/* ---------- questions ---------- */
+const ASK = {
+  make: ["What are you making?", { app: "App", website: "Website", poster: "Poster", logo: "Logo", packaging: "Packaging", portfolio: "Portfolio" }],
+  stuck: ["Where are you stuck?", { blank: "Blank page", boring: "It looks boring", many: "Too many ideas", same: "It looks like everyone else's", hurt: "The feedback hurt" }],
+  brave: ["How brave are you?", { safe: "Play it safe", weird: "A little weird", scare: "Scare my manager" }],
+};
+const ORDER = ["start", "make", "stuck", "brave", "machine", "roll", "card"], picked = {};
+let fadeEnd = 0, started = false, now = "", busy = false, current = null, dirty = true, later = [];
+const wait = (ms, f) => later.push(setTimeout(f, ms));
+
+for (const id in ASK) {
+  const box = document.createElement("div"), ul = document.createElement("ul"), h = document.createElement("h2");
+  h.textContent = ASK[id][0]; h.tabIndex = -1; h.id = id + "Q"; ul.setAttribute("aria-labelledby", h.id); box.append(h, ul); $(id).append(box);
+  for (const v in ASK[id][1]) { const li = document.createElement("li"), b = document.createElement("button"); b.textContent = ASK[id][1][v]; b.dataset.v = v; b.setAttribute("aria-pressed", "false"); li.append(b); ul.append(li);
+    b.onclick = () => { if (busy || now !== id) return; busy = true; picked[id] = v; Sound.wake(); Sound.tap(); mark(id); wait(calm.matches ? 60 : 240, () => show(ORDER[ORDER.indexOf(id) + 1])); }; }
+}
+const mark = id => $(id).querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", picked[id] === b.dataset.v));
+
+function show(name) {
+  document.body.classList.remove("mouse");
+  later.forEach(clearTimeout); later = []; busy = false; stopTimer();
+  now = name; const n = ORDER.indexOf(name), hasMachine = ["start", "machine", "roll"].includes(name);
+  document.querySelectorAll("main .screen").forEach(s => { const on = s.id === name; s.classList.toggle("on", on); s.inert = !on; });
+  stage.classList.toggle("on", hasMachine); $("plain").classList.toggle("on", hasMachine && !gl);
+  $("progress").firstElementChild.style.transform = `scaleX(${n / 6})`; $("progress").setAttribute("aria-valuenow", n);
+  $("bar").classList.toggle("home", name === "start"); if (name === "card") fadeEnd = performance.now() + 700;
+  $("back").classList.toggle("off", name === "start" || name === "roll"); $("savedLink").classList.toggle("off", name !== "start" && name !== "card");
+  if (ASK[name]) mark(name);
+  if (name === "start" || name === "machine") { low = 0; if (out) { refill(); out = null; } turnGoal = turn = 0; from = 0; lastClick = 0; spun = false; auto = false; $("turnHint").style.opacity = 1; $("turnHint").textContent = "Turn the handle, or tap it"; placeHandle(); }
+  const f = name === "start" ? $("begin") : name === "machine" ? $("handle") : $(name).querySelector("[tabindex='-1']");
+  if (started) f.focus({ preventScroll: true }); started = true; dirty = true;
+}
+$("begin").onclick = () => { Sound.wake(); Sound.tap(); show("make"); };
+$("back").onclick = goBack;
+function goBack() { const n = ORDER.indexOf(now); if (busy || now === "roll" || n < 1) return; Sound.tap(); if (now === "card" && current.fromSaved) return show("start"); show(now === "card" ? "brave" : ORDER[n - 1]); }
+
+/* ---------- the handle ---------- */
+let grab = null, auto = false, spun = false, from = 0, lastClick = 0, moved = 0;
+const angle = e => { const b = $("handle").getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2); };
+$("handle").onpointerdown = e => { if (spun || auto) return; Sound.wake(); grab = angle(e); moved = 0; $("handle").setPointerCapture(e.pointerId); };
+$("handle").onpointermove = e => { if (grab === null || spun || auto) return; const a = angle(e); let d = a - grab; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; grab = a; moved += Math.abs(d); turnGoal += d; dirty = true; checkTurn(); };
+let dragged = false;
+$("handle").onpointerup = $("handle").onpointercancel = () => { dragged = moved > .15; grab = null; if (!spun && !auto && Math.abs(turnGoal) > .3) $("turnHint").textContent = "Keep turning"; };
+$("handle").onclick = () => { if (dragged) { dragged = false; return; } if (spun || auto || now !== "machine") return; Sound.wake(); auto = true; if (calm.matches) { Sound.click(); turnGoal = turn = TAU; checkTurn(); } };
+function checkTurn() { if (Math.abs(turnGoal) >= TAU - .02 && !spun) { spun = true; auto = false; grab = null; turnGoal = Math.sign(turnGoal) * TAU; $("turnHint").style.opacity = 0; $("back").classList.add("off"); if (calm.matches) letGo(); } }
+
+function letGo() { // a full turn is done: one capsule drops through the floor of the tank
+  if (out) return; Sound.clunk();
+  const c = caps.reduce((a, b) => b.p[1] * 2 - b.p[2] * .5 < a.p[1] * 2 - a.p[2] * .5 ? b : a); caps.splice(caps.indexOf(c), 1); quiet = 0;
+  out = { c, fall: 0, start: [...c.p], t: -1, open: 0, past: 0, hit: 0 };
+  if (calm.matches) { stage.classList.remove("on"); wait(260, () => { out.fall = 1; out.t = PATH.time; out.open = 1; low = 1; show("roll"); Sound.pop(); wait(1500, reveal); }); }
+  else wait(620, () => show("roll"));
+}
+function refill() { caps.push(cap(0, TANK.y1 - R0 - .02, 0, out.c.c)); quiet = 0; if (calm.matches) { Sound.hold = true; for (let i = 0; i < 500; i++) step(1 / 200); Sound.hold = false; } }
+
+/* ---------- picking an idea: nothing repeats until every match has been seen ---------- */
+function nextIdea() {
+  const key = picked.stuck + "-" + picked.brave, all = IDEAS.filter(i => i.stuck === picked.stuck && i.brave === picked.brave);
+  let done = (seen[key] || []).filter(t => all.some(i => i.title === t)), left = all.filter(i => !done.includes(i.title));
+  if (!left.length) { const last = done[done.length - 1]; done = []; left = all.filter(i => i.title !== last); }
+  const pick = left[Math.floor(Math.random() * left.length)]; seen[key] = [...done, pick.title]; Store.set("seen", seen); return pick;
+}
+const fill = (s, make) => s.replace(/\{it\}/g, make).replace(/\{one\}/g, make === "packaging" ? "package" : make);
+function reveal() { current = { idea: nextIdea(), make: picked.make, color: out ? out.c.c : 0, strange: false }; paint(); show("card"); }
+function paint() {
+  const { idea, make, color, strange } = current; $("title").textContent = idea.title;
+  $("idea").textContent = fill(strange ? idea.stranger : idea.idea, make); $("first").textContent = fill(strange ? idea.strangerStart : idea.start, make);
+  document.querySelector(".card").style.setProperty("--edge", PASTEL[color]);
+  $("stranger").setAttribute("aria-pressed", strange); syncKeep(); objT = 0; dirty = true;
+}
+const same = k => k.title === current.idea.title && k.make === current.make && k.strange === current.strange;
+function syncKeep() { const on = kept.some(same); $("keep").setAttribute("aria-pressed", on); $("keep").lastElementChild.textContent = on ? "Kept" : "Keep"; $("savedLink").textContent = kept.length ? `Saved (${kept.length})` : "Saved"; }
+$("again").onclick = () => { Sound.tap(); if (current.fromSaved) { picked.make = current.make; picked.stuck = current.idea.stuck; picked.brave = current.idea.brave; } show("machine"); };
+$("stranger").onclick = () => { Sound.wake(); Sound.tap(); current.strange = !current.strange; $("stranger").setAttribute("aria-pressed", current.strange); $("words").classList.add("swap"); setTimeout(() => { paint(); $("words").classList.remove("swap"); $("say").textContent = $("idea").textContent + " Start here: " + $("first").textContent; }, 240); };
+$("keep").onclick = () => { Sound.wake(); Sound.tap(); if (kept.some(same)) kept = kept.filter(k => !same(k)); else kept.unshift({ title: current.idea.title, make: current.make, strange: current.strange, color: current.color }); Store.set("kept", kept); syncKeep(); };
+
+/* ---------- ten minutes ---------- */
+let timer = null, ends = 0, left = 0;
+const TEN = 600;
+const clockText = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+function tick() { const s = Math.max(0, Math.ceil((ends - Date.now()) / 1000)); left = s; $("clock").textContent = clockText(s); document.title = clockText(s) + " Unstuck";
+  if (s === 0) { clearInterval(timer); timer = null; Sound.chime(); $("clockNote").textContent = "Time. Look what you made."; $("go10").textContent = "Another 10"; document.title = "Unstuck"; } }
+function stopTimer() { clearInterval(timer); timer = null; left = 0; $("timer").hidden = true; document.querySelector(".card").classList.remove("busy"); $("clockNote").textContent = ""; $("go10").textContent = "Start 10 minutes"; document.title = "Unstuck"; }
+$("go10").onclick = () => { Sound.wake(); Sound.tap();
+  if (timer) { clearInterval(timer); timer = null; $("go10").textContent = "Continue"; $("clockNote").textContent = "Paused"; return; }
+  if (!left) left = TEN; ends = Date.now() + left * 1000; $("timer").hidden = false; document.querySelector(".card").classList.add("busy"); $("clockNote").textContent = "Only the first step. Go."; $("go10").textContent = "Pause"; tick(); timer = setInterval(tick, 250); };
+
+/* ---------- saved ideas ---------- */
+let returnTo = null;
+function openSaved() { returnTo = document.activeElement; listSaved(); const s = $("saved"); s.classList.add("on"); s.inert = false; document.querySelector("main").inert = $("bar").inert = true; $("savedT").focus(); }
+function closeSaved(focus = true) { $("saved").classList.remove("on"); $("saved").inert = true; document.querySelector("main").inert = $("bar").inert = false; if (focus && returnTo) returnTo.focus(); if (now === "card") syncKeep(); }
+function listSaved() {
+  const l = $("list"); l.textContent = "";
+  if (!kept.length) { const p = document.createElement("p"); p.className = "none"; p.textContent = "Nothing here yet. Keep an idea and it will wait for you on this device."; l.append(p); }
+  kept.forEach((k, i) => { const li = document.createElement("li"), a = document.createElement("button"), b = document.createElement("b"), s = document.createElement("span"), x = document.createElement("button");
+    b.textContent = k.title; s.textContent = ASK.make[1][k.make] + (k.strange ? ", stranger" : ""); a.className = "open"; a.append(b, s); x.className = "icon"; x.setAttribute("aria-label", "Remove " + k.title); x.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+    a.onclick = () => { current = { idea: IDEAS.find(n => n.title === k.title), make: k.make, color: k.color || 0, strange: !!k.strange, fromSaved: true }; closeSaved(false); paint(); show("card"); };
+    x.onclick = () => { kept.splice(i, 1); Store.set("kept", kept); if (current) syncKeep(); else savedCount(); listSaved(); $("savedT").focus(); };
+    li.append(a, x); l.append(li); });
+}
+const savedCount = () => $("savedLink").textContent = kept.length ? `Saved (${kept.length})` : "Saved";
+$("savedLink").onclick = openSaved; $("closeSaved").onclick = () => closeSaved();
+
+/* ---------- save as image ---------- */
+$("shot").onclick = async () => {
+  Sound.tap(); const { idea, make, color } = current, c = document.createElement("canvas"), g = c.getContext("2d"), w = c.width = 1080, h = c.height = 1500, obj = document.createElement("canvas");
+  try { await Promise.all([document.fonts.load('italic 400 80px "Bodoni Moda"'), document.fonts.load('300 40px "Jost"')]); } catch (e) {}
+  const serif = '"Bodoni Moda", Didot, serif', sans = '"Jost", Futura, sans-serif';
+  g.fillStyle = "#ECEBEF"; g.fillRect(0, 0, w, h); g.save(); g.shadowColor = "rgba(70,50,70,.22)"; g.shadowBlur = 80; g.shadowOffsetY = 34; g.fillStyle = "#FAF9FB"; g.beginPath(); g.roundRect(90, 100, 900, 1300, 60); g.fill(); g.restore(); g.strokeStyle = PASTEL[color]; g.lineWidth = 4; g.stroke();
+  drawObject(obj, make, color, 0, 900); g.drawImage(obj, w / 2 - 220, 62, 440, 440); dirty = true;
+  g.textAlign = "center"; g.fillStyle = "#2B2B2B";
+  const lines = (t, font, max) => { g.font = font; const r = []; let l = ""; for (const x of t.split(" ")) { if (g.measureText(l + " " + x).width > max && l) { r.push(l); l = x; } else l = l ? l + " " + x : x; } r.push(l); return r; };
+  const set = [[idea.title, `italic 400 76px ${serif}`, 84, 26], [$("idea").textContent, `300 39px ${sans}`, 57, 46], null, ["Start here", `italic 400 42px ${serif}`, 54, 12], [$("first").textContent, `300 35px ${sans}`, 51, 0]].map(b => b && { ...{ l: lines(b[0], b[1], 730) }, f: b[1], h: b[2], gap: b[3] });
+  const total = set.reduce((a, b) => a + (b ? b.l.length * b.h + b.gap : 46), 0); let y = 500 + Math.max(0, (1310 - 500 - total) / 2);
+  for (const b of set) { if (!b) { g.strokeStyle = "rgba(43,43,43,.18)"; g.lineWidth = 2; g.beginPath(); g.moveTo(175, y); g.lineTo(905, y); g.stroke(); y += 46; continue; } g.font = b.f; for (const l of b.l) { y += b.h; g.fillText(l, w / 2, y - b.h * .25); } y += b.gap; }
+  g.font = `italic 400 30px ${serif}`; g.fillText("Unstuck", w / 2, 1362);
+  c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "unstuck-" + idea.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); $("say").textContent = "Image saved"; }, "image/png");
+};
+
+/* ---------- sound switch and keyboard ---------- */
+function syncMute() { const m = $("mute"); m.setAttribute("aria-pressed", Sound.off); m.querySelector(".on").toggleAttribute("hidden", Sound.off); m.querySelector(".mu").toggleAttribute("hidden", !Sound.off); }
+$("mute").onclick = () => { Sound.off = !Sound.off; Store.set("mute", Sound.off); syncMute(); if (Sound.off) Sound.ctx && Sound.ctx.suspend(); else { Sound.wake(); setTimeout(() => Sound.click(), 60); } };
+addEventListener("keydown", e => {
+  if ($("saved").classList.contains("on")) { if (e.key === "Escape") closeSaved(); return; }
+  if (e.key === "Escape") return goBack();
+  if (e.key === "Enter" && document.activeElement === document.body && now === "start") { $("begin").click(); return; }
+  if (ASK[now] && (e.key === "ArrowDown" || e.key === "ArrowUp")) { const b = [...$(now).querySelectorAll("button")], i = b.indexOf(document.activeElement), d = e.key === "ArrowDown" ? 1 : -1; b[i < 0 ? (d > 0 ? 0 : b.length - 1) : (i + d + b.length) % b.length].focus(); e.preventDefault(); }
+  if (now === "machine" && document.activeElement === $("handle") && !spun && !auto && ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) { Sound.wake(); turnGoal += (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1) * TAU / 12; checkTurn(); dirty = true; e.preventDefault(); }
+});
+addEventListener("pointermove", e => { if (e.pointerType === "mouse") document.body.classList.add("mouse"); if (e.pointerType === "mouse" && !calm.matches) { leanTo = [(e.clientX / W - .5) * -.09, (e.clientY / Hh - .5) * .04]; } });
+
+/* ---------- the loop ---------- */
+let last = 0, acc = 0, objT = 0;
+function frame(t) {
+  requestAnimationFrame(frame); const dt = clamp((t - last) / 1000, .001, .05), real = clamp((t - last) / 1000, .001, .25); last = t;
+  const onStage = ["start", "machine", "roll"].includes(now);
+  if (auto) { const left = TAU - Math.abs(turnGoal), dir = turnGoal < -.01 ? -1 : 1; turnGoal += dir * Math.min(left, real * 3.5 * clamp(.35 + left * .7, .35, 1)); checkTurn(); }
+  const before = turn; turn += (turnGoal - turn) * (1 - Math.exp(-real * 22)); if (Math.abs(turnGoal - turn) < .002) turn = turnGoal;
+  const notch = Math.floor(turn / (TAU / 14) + .001); if (notch !== lastClick) { lastClick = notch; if (turn !== before) Sound.click(); }
+  if (spun && !out && turn === turnGoal) letGo();
+  if (!calm.matches) { const want = clamp((turn - before) / real, -5, 5) * 1.15; tableV += (want - tableV) * (1 - Math.exp(-dt * 9)); if (Math.abs(tableV) < .01) tableV = 0; }
+  const moving = tableV !== 0 || quiet < .6;
+  if (moving && !calm.matches) { acc = Math.min(acc + dt, .05); while (acc >= 1 / 200) { step(1 / 200); acc -= 1 / 200; } dirty = true; }
+  if (turn !== before) dirty = true;
+  if (out && !calm.matches) {
+    dirty = true;
+    if (out.fall < 1) { out.fall = Math.min(1, out.fall + real / .5); const k = out.fall, c = out.c; c.p = [out.start[0] * (1 - k * .5), out.start[1] - k * k * .95, out.start[2] * (1 - k * .5)]; }
+    if (now === "roll") {
+      low = Math.min(1, low + real / 1.7); if (out.t < 0) { out.t += real * 1.7; if (out.t >= 0) out.t = 0; } else out.t += real;
+      if (!out.past && out.t > 0 && PATH.at(out.t)[1] >= 1.75) out.past = out.t;
+      while (out.hit < PATH.hits.length && out.t > PATH.hits[out.hit][0]) Sound.tok(PATH.hits[out.hit++][1] * 1.6);
+      if (out.t > PATH.time + .25) { if (!out.open) { Sound.pop(); wait(1650, reveal); } out.open = 1 - Math.pow(1 - clamp((out.t - PATH.time - .25) / .9, .001, 1), 3); }
+    }
+  }
+  for (const i of [0, 1]) { const d = leanTo[i] - lean[i]; if (Math.abs(d) > .0004 && onStage) { lean[i] += d * (1 - Math.exp(-dt * 4)); dirty = true; } }
+  if (now === "card") { const c = $("thing"), px = Math.round(c.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (!calm.matches || dirty) { drawObject(c, current.make, current.color, calm.matches ? 0 : objT, px); objT += dt; dirty = false; if (performance.now() < fadeEnd) draw(); } /* the machine is still fading out behind the card */ }
+  else if (dirty && onStage) { dirty = false; if (now === "machine" && !grab) placeHandle(); draw(); }
+}
+function draw() {
+  if (!gl) { $("plainGrip").setAttribute("transform", `rotate(${turn * 180 / Math.PI} 100 298)`); $("plainBalls").innerHTML = caps.map(c => `<circle cx="${100 + c.p[0] * 82}" cy="${240 - (c.p[1] - FLOOR) * 90}" r="21" fill="${PASTEL[c.c]}"/>`).join(""); return; }
+  const cam = aim(), { s, shade } = machineParts(), k = ease(low); render(s, cam, [0, 0, stage.width, stage.height], [0, mix(2.2, 1, k), mix(0, 1.2, k)], 2.9, shade);
+}
+stage.addEventListener("webglcontextlost", e => { e.preventDefault(); gl = null; });
+stage.addEventListener("webglcontextrestored", () => { startGL(); dirty = true; });
+addEventListener("resize", resize); calm.addEventListener("change", () => { dirty = true; });
+
+$("plain").toggleAttribute("hidden", startGL()); $("saved").inert = true;
+fillTank(); syncMute(); savedCount(); show("start"); resize(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
