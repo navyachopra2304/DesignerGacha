@@ -49,7 +49,7 @@ const ABOUT = {
 const TIME = {
   evening: "One evening: a single screen with a single interaction, simple shapes and no extra features.",
   weekend: "A weekend: one main interaction done well, plus one surprise to discover.",
-  week: "A week: one main interaction with real depth, such as several scenes, characters or variations, and sound.",
+  week: "A week: one main interaction with real depth, such as several scenes, characters or variations.",
 };
 const SURPRISE_TIME = "weekend";
 
@@ -74,7 +74,7 @@ Write in plain, warm words. No emoji, no em dashes, no marketing language. Fill 
 - idea: one sentence, at most 125 characters
 - steps: exactly 3, what the visitor does in order, each at most 55 characters, no numbering
 - fun: the one moment people will remember, one sentence, at most 70 characters
-- why: one sentence to the designer, starting with "You", at most 70 characters, that links their answers to this idea
+- why: one sentence to the designer, starting with "You", at most 70 characters, that links this idea to the answers they gave, and to nothing they did not choose
 - screens: exactly 3, what is on each screen, each at most 80 characters
 - look: colors, type and texture, at most 120 characters
 - interaction: the main thing the visitor does and how it responds, at most 120 characters
