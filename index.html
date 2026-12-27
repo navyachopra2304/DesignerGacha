@@ -1392,7 +1392,7 @@ async function askAI(answers, strange, on) {
     }
     const o = await r.json(), about = has(ASK.about[1], answers.about) ? answers.about : o.about;
     if (!isIdea(o) || !three(o.screens, 800) || !words(o.look, 1200) || !words(o.interaction, 1200) || !words(o.why, 400) || !has(ASK.about[1], about)) { console.warn("No AI idea this time: the answer was not complete"); return null; }
-    return { name: o.name, idea: o.idea, steps: o.steps, fun: o.fun, why: o.why, screens: o.screens, look: o.look, interaction: o.interaction, annoyance: words(o.annoyance, 500) ? o.annoyance : "", answers, focus: answers.focus, about, time: answers.time || "weekend", strange, ai: true, base: on };
+    return { name: o.name, idea: o.idea, steps: o.steps, fun: o.fun, why: o.why, screens: o.screens, look: o.look, interaction: o.interaction, annoyance: words(o.annoyance, 500) ? o.annoyance : "", answers, left: Array.isArray(o.left) ? o.left : [], focus: answers.focus, about, time: answers.time || "weekend", strange, ai: true, base: on };
   } catch (e) { return null; } finally { clearTimeout(limit); }
 }
 
@@ -1500,7 +1500,7 @@ function buildPrompt(it) {
   const a = it.answers, make = a.make === "surprise" ? it.make : a.make, more = IDEAS.find(i => i.name === it.jar)?.more, stop = s => s.replace(/[.!?]$/, "");
   const screens = it.screens || [`Opening. Shows the name and one clear thing to do: ${stop(it.steps[0])}.`, `Main. This is where most of the time is spent: ${stop(it.steps[1])}.`, `Ending. ${stop(it.steps[2])}, with a way to go again.`];
   const act = it.interaction || `${stop(it.steps[1])}. It should respond instantly, feel physical, and lead naturally to the next step.`, look = it.look || [LOOK[it.focus], FLAVOR[it.about]].filter(Boolean).join(" ");
-  const mine = a.own || {}, intent = [KIND[make] && `This is ${KIND[make]}.`, LEANS[it.focus] && `It ${LEANS[it.focus]}.`, `The subject is ${ASK.about[1][it.about].toLowerCase()}.`].filter(Boolean).join(" ").replace("It helps you.", "It is for myself.").replace(/\byour\b/g, "my"), wished = Object.keys(ASK).filter(q => mine[q] && q !== "time").map(q => mine[q]).join("; ");
+  const mine = a.own || {}, intent = [KIND[make] && `This is ${KIND[make]}.`, LEANS[it.focus] && `It ${LEANS[it.focus]}.`, `The subject is ${ASK.about[1][it.about].toLowerCase()}.`].filter(Boolean).join(" ").replace("It helps you.", "It is for myself.").replace(/\byour\b/g, "my"), wished = Object.keys(ASK).filter(q => mine[q] && q !== "time" && !(it.left || []).includes(q)).map(q => mine[q]).join("; ");
   return `Build a small web project called "${it.name}".
 
 THE IDEA
@@ -1525,7 +1525,7 @@ ${look}
 
 RULES
 - One index.html file, with plain HTML, CSS and JavaScript inside it. No build step, accounts or API keys.
-- Scope it for ${it.time === "other" ? `the time I have: ${mine.time}. Get the main interaction working and polished before anything else` : SCOPE[it.time]}.${more && has(SCOPE, it.time) && it.time !== "evening" ? `\n- Once the main part works, add ${more}.` : ""}${EXTRA[it.focus] ? `\n- ${EXTRA[it.focus]}` : ""}
+- Scope it for ${it.time === "other" ? `the time I have${(it.left || []).includes("time") ? "" : ": " + mine.time}. Get the main interaction working and polished before anything else` : SCOPE[it.time]}.${more && has(SCOPE, it.time) && it.time !== "evening" ? `\n- Once the main part works, add ${more}.` : ""}${EXTRA[it.focus] ? `\n- ${EXTRA[it.focus]}` : ""}
 - If it uses the camera, microphone or photos, ask only after a tap, keep everything on the device, and offer a way to play without them. If it makes sound, add a mute button.
 - Write real content, not placeholder text.
 - It must work on phones and computers, with touch, mouse and keyboard, and respect reduced motion.
