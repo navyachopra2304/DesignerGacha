@@ -12,7 +12,7 @@
    Three for each second answer, covering two subjects each, so every
    mix of answers has exactly one idea made for it.
 
-   make + focus   tiny:      animation | sound | camera | threed | ai
+   make + focus   tiny:      ai | squishy | messy | words | retro
                   fun:       satisfying | silly | nostalgic | cozy | competitive
                   solve:     mine | friends | family | designers | community
                   portfolio: interaction | visual | storytelling | problem | withai
@@ -24,126 +24,6 @@
    Names must be unique: they are how seen ideas are remembered.
 ------------------------------------------------------------------- */
 const IDEAS = [
-  { make: "tiny", focus: "animation", about: ["food", "everyday"], name: "Nervous Toast",
-    idea: "A slice of toast waits in the toaster and gets more anxious every second, all in its eyebrows.",
-    steps: ["Push the lever down",
-            "Watch the eyebrows, the sweat and the shuffling",
-            "Catch the toast when it finally leaps"],
-    fun: "It checks its own underside and nods.",
-    more: "two more breads, each with its own way of worrying",
-    stranger: { idea: "The toaster is the anxious one, and the toast keeps telling it to breathe.",
-                step3: "Breathe in time until the toaster lets go",
-                fun: "The toast pats the toaster on the way out." } },
-  { make: "tiny", focus: "animation", about: ["music", "people"], name: "Conga Line of One",
-    idea: "One small dancer copies the rhythm you tap, then recruits everyone who walks past.",
-    steps: ["Tap any rhythm",
-            "Watch the dancer pick it up with their hips",
-            "Keep the beat going until strangers join in"],
-    fun: "The shy one at the back turns out to be the best dancer.",
-    more: "six passers-by with six completely different walks",
-    stranger: { idea: "A small dancer's shadow hears your rhythm half a beat late and gathers a better crowd.",
-                step3: "Keep tapping until the shadow leads the line",
-                fun: "The dancer starts copying the shadow." } },
-  { make: "tiny", focus: "animation", about: ["places", "memories"], name: "The Long Way Home",
-    idea: "Draw the walk home from your first school and a tiny version of you walks it, easily distracted.",
-    steps: ["Draw the route with one line",
-            "Drop in two things you always passed",
-            "Follow yourself home"],
-    fun: "Little you stops for ages to look at a dog.",
-    more: "weather and an hour of the day for the walk",
-    stranger: { idea: "Draw the walk home from your first school and get one year younger at every corner.",
-                step3: "Walk until you are too small to reach the gate",
-                fun: "Someone inside opens it before you knock." } },
-  { make: "tiny", focus: "sound", about: ["music", "everyday"], name: "Cutlery Drawer Band",
-    idea: "A kitchen drawer opens to a full rhythm section: forks chime, the whisk shuffles, the tin opener solos.",
-    steps: ["Pull the drawer open",
-            "Flick the cutlery to find the good notes",
-            "Shake the drawer for the big finish"],
-    fun: "The one spoon that never fits is a perfect bass note.",
-    more: "a second drawer, the one full of batteries and string",
-    stranger: { idea: "A kitchen drawer is rehearsing in secret and goes silent whenever you look.",
-                step3: "Peek slowly enough to hear the whole song",
-                fun: "The tin opener sees you and faints." } },
-  { make: "tiny", focus: "sound", about: ["food", "people"], name: "Soup for Six",
-    idea: "Six guests sip soup at one long table, and every slurp is a different instrument.",
-    steps: ["Pour the soup, a little or a lot",
-            "Tap a guest to make them slurp",
-            "Get the whole table slurping in time"],
-    fun: "Grandma comes in late and loud, and she is right.",
-    more: "a second course with a completely different rhythm",
-    stranger: { idea: "The soup is singing, and six dinner guests are only trying to calm it down.",
-                step3: "Stir until the soup finds its note",
-                fun: "The last spoonful holds the note and bows." } },
-  { make: "tiny", focus: "sound", about: ["places", "memories"], name: "Shell Radio",
-    idea: "A row of shells where each one holds the sound of a place you miss, mixed by you.",
-    steps: ["Name a place and pick a shell",
-            "Blend its wind, footsteps, voices and birds",
-            "Lift the shell to your ear to listen"],
-    fun: "The sound goes close and muffled, exactly like a real shell.",
-    more: "a way to send one shell to somebody as a link",
-    stranger: { idea: "A row of shells got mixed up, and each one remembers a holiday it never had.",
-                step3: "Listen until a shell admits the truth",
-                fun: "One shell is just homesick for a car park." } },
-  { make: "tiny", focus: "camera", about: ["food", "everyday"], name: "Invisible Sandwich",
-    idea: "Stack a sandwich in thin air with your real hands, while gravity does its best to ruin lunch.",
-    steps: ["Hold a hand up to the camera",
-            "Pinch fillings and drop them on the bread",
-            "Close your fist to squash it and take a bite"],
-    fun: "The tomato always slides out of the back.",
-    more: "a rush hour with three hungry customers",
-    stranger: { idea: "A sandwich stacks things on you: a hat, a scarf and one confident pickle.",
-                step3: "Hold still while the last layer lands",
-                fun: "It steps back and asks for more mustard." } },
-  { make: "tiny", focus: "camera", about: ["music", "people"], name: "Choir in Your Palm",
-    idea: "Your five fingers are five singers, and each one only sings when it is standing up.",
-    steps: ["Show the camera one hand",
-            "Raise and fold fingers to build a chord",
-            "Close your fist to end the song"],
-    fun: "The thumb is a bass and very proud of it.",
-    more: "a second hand, so the two choirs can argue",
-    stranger: { idea: "Your five fingers are a choir on strike, and your other hand has to negotiate.",
-                step3: "Bring both hands together to sign the deal",
-                fun: "The little finger holds out for a solo." } },
-  { make: "tiny", focus: "camera", about: ["places", "memories"], name: "Finger Window",
-    idea: "Make a frame with your fingers and a place you love appears, but only inside the frame.",
-    steps: ["Choose one photo of a place",
-            "Frame your fingers in front of the camera",
-            "Move the frame to explore the view"],
-    fun: "Open your hands and the whole place floods in for a second.",
-    more: "the sound of the place, louder as the frame gets bigger",
-    stranger: { idea: "Make a frame with your fingers and see what was just outside an old photo, drawn from your words.",
-                step3: "Frame the edge to find who was standing there",
-                fun: "The photographer waves back." } },
-  { make: "tiny", focus: "threed", about: ["food", "memories"], name: "Cake With a Past",
-    idea: "A layer cake where every slice you cut reveals a tiny room from an old birthday.",
-    steps: ["Name three birthdays",
-            "Drag the knife to cut a slice",
-            "Tilt the slice to look inside the room"],
-    fun: "The candles in the smallest room are still lit.",
-    more: "one object in each room that does something when touched",
-    stranger: { idea: "A layer cake is rented out as flats, and the tenants complain whenever you cut.",
-                step3: "Cut a slice without evicting anybody",
-                fun: "The couple on top ask for a quieter floor." } },
-  { make: "tiny", focus: "threed", about: ["music", "places"], name: "Lighthouse Record",
-    idea: "A lighthouse beam works like a record needle and plays the coastline as it turns.",
-    steps: ["Spin the lighthouse",
-            "Raise rocks and houses to shape the tune",
-            "Let the beam sweep round and play it"],
-    fun: "One boat drifts past and adds a wrong, lovely note.",
-    more: "a night version with fog that softens the sound",
-    stranger: { idea: "A bored lighthouse plays the passing ships like a piano.",
-                step3: "Move the ships to finish its song",
-                fun: "A ferry holds the last note on its foghorn." } },
-  { make: "tiny", focus: "threed", about: ["people", "everyday"], name: "The 8:14 Lift",
-    idea: "A glass lift full of tiny commuters you can tilt, who all pretend it is not happening.",
-    steps: ["Tilt the lift with your mouse or phone",
-            "Watch everyone slide and save their coffee",
-            "Open the doors on the right floor"],
-    fun: "Two strangers land face to face and discuss the weather.",
-    more: "one passenger with a cello, and all that follows",
-    stranger: { idea: "A glass lift full of commuters goes sideways and stops at their childhood bedrooms.",
-                step3: "Open the doors on the right year",
-                fun: "Someone steps out and forgets to go to work." } },
   { make: "tiny", focus: "ai", about: ["food", "people"], name: "The Rude Waiter",
     idea: "Draw the dish you want, and a snooty waiter serves whatever a small AI thinks you drew.",
     steps: ["Sketch your order on the napkin",
@@ -174,6 +54,126 @@ const IDEAS = [
     stranger: { idea: "Your desk is a country, and a small AI is the customs officer deciding what may stay.",
                 step3: "Argue your case at the border",
                 fun: "The stapler is deported to the kitchen." } },
+  { make: "tiny", focus: "squishy", about: ["food", "memories"], name: "Grandma's Dough",
+    idea: "A heavy lump of dough that sulks if you rush it and turns silky only when you knead at Grandma's pace.",
+    steps: ["Push the dough and feel it push back",
+            "Fold, turn and find the slow rhythm",
+            "Stop when it springs back, then tuck it in"],
+    fun: "It sighs and slowly rises under the tea towel.",
+    more: "sticky, crumbly and overworked dough, each with its own feel",
+    stranger: { idea: "The dough kneads you: it presses soft dents into the screen until your cursor goes slack.",
+                step3: "Let go and let the dough finish",
+                fun: "It tucks your cursor in under the tea towel." } },
+  { make: "tiny", focus: "squishy", about: ["music", "people"], name: "Jelly Choir",
+    idea: "Six jelly singers wobble in harmony, and how hard you squeeze them decides how high they sing.",
+    steps: ["Squeeze a singer to find their note",
+            "Stretch two of them together for a chord",
+            "Let go of everyone at once"],
+    fun: "The last wobble holds a note that nobody asked for.",
+    more: "a tenor made of gravel and an alto made of wool",
+    stranger: { idea: "Six jelly singers have melted into one, and each is still trying to sing their own part.",
+                step3: "Pull them apart before the last chorus",
+                fun: "Two of them stay stuck together on purpose." } },
+  { make: "tiny", focus: "squishy", about: ["places", "everyday"], name: "Bubble Wrap City",
+    idea: "A city made of bubble wrap where every window pops, and the tower blocks take real effort.",
+    steps: ["Press a window until it gives",
+            "Lean on the big ones with a long press",
+            "Flatten one whole street"],
+    fun: "One window was popped before you came, and nobody will admit it.",
+    more: "a frozen puddle to crunch and a hill of wet sand",
+    stranger: { idea: "A bubble wrap city is asleep, and you have to press softly enough not to wake it.",
+                step3: "Walk a finger home without a single pop",
+                fun: "One bubble snores." } },
+  { make: "tiny", focus: "messy", about: ["food", "places"], name: "Napkin Cafe",
+    idea: "A cafe drawn on one napkin, where your wobbly scribbles become the food and coffee rings are the tables.",
+    steps: ["Scribble a dish on the napkin",
+            "Seat a paper guest at a coffee ring",
+            "Serve it before the ink runs"],
+    fun: "The worst drawing gets the biggest tip.",
+    more: "a spill that turns into a harbour, with boats",
+    stranger: { idea: "A cafe drawn on one napkin has a chef who hates your lines and tapes over them with his own.",
+                step3: "Defend one line until the chef gives in",
+                fun: "He signs the napkin as if it was all his." } },
+  { make: "tiny", focus: "messy", about: ["people", "memories"], name: "Tape Family",
+    idea: "Tear up paper, tape the bits into relatives, and each one moves the way you remember them.",
+    steps: ["Tear out a head, a body and some arms",
+            "Tape them together, badly",
+            "Tug the tape to make them dance"],
+    fun: "An arm falls off and your uncle carries on dancing.",
+    more: "a group photo where nobody will stand still",
+    stranger: { idea: "Torn paper relatives climb out of the album and tape themselves into one very large aunt.",
+                step3: "Peel the tape to let everybody out",
+                fun: "Somebody goes home with the wrong legs." } },
+  { make: "tiny", focus: "messy", about: ["music", "everyday"], name: "Scribble Radio",
+    idea: "Scribble on a scrap of paper and it plays your line as a tune, with every wobble and smudge left in.",
+    steps: ["Draw one line across the paper",
+            "Cross something out to add drums",
+            "Crumple the paper to end the song"],
+    fun: "The coffee stain turns out to be the bass.",
+    more: "cut paper shapes that each bring a new sound",
+    stranger: { idea: "A shopping list hums to itself, and every item you cross out takes its note with it.",
+                step3: "Cross things out until one note is left",
+                fun: "The milk refuses to be crossed out." } },
+  { make: "tiny", focus: "words", about: ["food", "people"], name: "Soup of the Day",
+    idea: "Letters float in a bowl of soup and spell what the people at the table are too polite to say.",
+    steps: ["Stir the bowl with your cursor",
+            "Let the letters bump into words",
+            "Scoop one sentence onto the spoon"],
+    fun: "It spells \"more salt\" just as the cook walks in.",
+    more: "three more guests with something to hide",
+    stranger: { idea: "The letters in a bowl of soup want to leave, and they spell excuses as they climb out.",
+                step3: "Catch the last word before it dries",
+                fun: "It was only ever \"sorry\"." } },
+  { make: "tiny", focus: "words", about: ["music", "memories"], name: "Half a Chorus",
+    idea: "A song you half remember plays as type: the words you know stomp, and the ones you forgot mumble.",
+    steps: ["Type the bit you remember",
+            "Tap the beat and watch the words land",
+            "Scroll to where your memory runs out"],
+    fun: "The forgotten part becomes a very confident \"na na na\".",
+    more: "a quiet verse where the words only whisper",
+    stranger: { idea: "The words you forgot have formed a song of their own, and it is better than the one you remember.",
+                step3: "Scroll until the two songs meet",
+                fun: "The \"na na na\" gets a solo." } },
+  { make: "tiny", focus: "words", about: ["places", "everyday"], name: "The Late Bus",
+    idea: "The word \"bus\" is late, and every other word at the stop shuffles, leans and sighs as you scroll.",
+    steps: ["Scroll to pass the time",
+            "Tap a word to see what it is thinking",
+            "Keep going until something turns the corner"],
+    fun: "Three buses arrive at once, all in bold.",
+    more: "rain that falls as commas, and wind that tilts the type",
+    stranger: { idea: "The words at a bus stop have waited so long that they start turning into other words.",
+                step3: "Scroll until nobody remembers the bus",
+                fun: "\"Late\" has quietly become \"tale\"." } },
+  { make: "tiny", focus: "retro", about: ["food", "everyday"], name: "Pop-Up Kitchen",
+    idea: "Fry an egg by juggling pop-up windows: each one is a step, and each one blocks the next.",
+    steps: ["Drag the pan window under the egg window",
+            "Close the smoke before it spreads",
+            "Serve it on the last window left"],
+    fun: "The toast really does pop up.",
+    more: "a full breakfast, with a kettle that crashes",
+    stranger: { idea: "Every pop-up window is a hungry guest, and closing one only brings it back with a friend.",
+                step3: "Feed them until they close themselves",
+                fun: "The last one asks whether you accept cookies." } },
+  { make: "tiny", focus: "retro", about: ["music", "people"], name: "Cursor Disco",
+    idea: "All the old cursors turn up to one pixel dance floor, and the hourglass has the best moves.",
+    steps: ["Tap out a beat",
+            "Wave your cursor to pull the others in",
+            "Double-click to start the big number"],
+    fun: "The hourglass flips exactly on the drop.",
+    more: "a guestbook that each dancer signs with a move",
+    stranger: { idea: "One cursor has ruled this dance floor since 1998, and it will not let anybody else click.",
+                step3: "Out-dance it to win your pointer back",
+                fun: "It bows, then right-clicks." } },
+  { make: "tiny", focus: "retro", about: ["places", "memories"], name: "Guestbook Town",
+    idea: "An old guestbook is now a pixel town, where every message is a lit window with somebody inside.",
+    steps: ["Knock on a window to read its message",
+            "Sign the book to build your own house",
+            "Turn off the street lamps to see who is up"],
+    fun: "\"Back in 5 minutes\", says one from 1999, and the light is on.",
+    more: "a web ring of three more towns to walk to",
+    stranger: { idea: "A pixel town is still under construction, and one little digging man has been at it since 1999.",
+                step3: "Help him place the very last pixel",
+                fun: "He puts up one more \"under construction\" sign." } },
   { make: "fun", focus: "satisfying", about: ["food", "people"], name: "Perfect Peel",
     idea: "Peel an orange in one unbroken spiral while a small crowd holds its breath.",
     steps: ["Press and drag around the orange",
@@ -1262,7 +1262,7 @@ const ASK = {
   time: ["How long do you have?", { evening: "One evening", weekend: "A weekend", week: "A week" }],
 };
 const FOCUS = {
-  tiny: ["What do you want to play with?", { animation: "Animation", sound: "Sound", camera: "Camera and hands", threed: "3D", ai: "AI" }],
+  tiny: ["What do you want to play with?", { ai: "AI", squishy: "Squishy, tactile things", messy: "Handmade and messy", words: "Moving words", retro: "Retro internet" }, "Something else...", "Tell me in a few words"],
   fun: ["What kind of fun?", { satisfying: "Satisfying", silly: "Silly", nostalgic: "Nostalgic", cozy: "Cozy", competitive: "Competitive" }],
   solve: ["Whose problem?", { mine: "Mine", friends: "My friends\u2019", family: "My family\u2019s", designers: "Other designers\u2019", community: "My community\u2019s" }],
   portfolio: ["What should it show off?", { interaction: "Interaction", visual: "Visual style", storytelling: "Storytelling", problem: "Problem solving", withai: "Using AI well" }],
@@ -1274,39 +1274,47 @@ const words = (s, max) => typeof s === "string" && s.trim() !== "" && s.length <
 const isIdea = o => o && typeof o === "object" && words(o.name, 80) && words(o.idea, 600) && three(o.steps, 300) && words(o.fun, 400);
 const has = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
 // "Something else": the answer is "other", and the visitor's words are kept in answers.own
-const tidy = s => typeof s === "string" ? straight(s).replace(/[^\p{L}\p{M}\p{N} '&!?.,:;/+()#%-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60).trim() : "";
+// Only letters, numbers and simple punctuation stay, so emoji are dropped, and something readable must be left.
+const tidy = s => { const t = typeof s === "string" ? straight(s).replace(/[\uFE00-\uFE0F\u20E3]/g, "").replace(/[^\p{L}\p{M}\p{N} '&!?.,:;/+()#%-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60).trim() : ""; return /[\p{L}\p{N}]/u.test(t) ? t : ""; };
 const straight = s => s.replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"');
 const isAnswers = a => { if (!a || typeof a !== "object") return false; const ok = (q, list) => has(list, a[q]) || a[q] === "other" && !!a.own && tidy(a.own[q]) !== "";
   return a.make === "surprise" || ok("about", ASK.about[1]) && ok("time", ASK.time[1]) && (a.make === "other" ? ok("make", {}) : has(FOCUS, a.make) && ok("focus", FOCUS[a.make][1])); };
 // ideas saved with the earlier questions keep working, as surprises
 const WAS = { food: "food", music: "music", culture: "places", nature: "places", feelings: "memories", everyday: "everyday" };
 const older = k => { if (!k || k.answers || !has(WAS, k.into)) return k; const { who, feel, into, jar, ...rest } = k; return { ...rest, about: WAS[into], answers: { make: "surprise" } }; };
+// and so do ideas saved when "What do you want to play with?" had other options
+const ONCE = { animation: "Animation", sound: "Sound", camera: "Camera and hands", threed: "3D" };
+const renamed = k => { const w = k && k.answers; if (!w || w.make !== "tiny" || !has(ONCE, w.focus)) return k; const { jar, ...rest } = k; return { ...rest, answers: { ...w, focus: "other", own: { ...w.own, focus: ONCE[w.focus] } } }; };
 const listOf = k => { const l = Store.get(k, []); return Array.isArray(l) ? l : []; };
-let saved = listOf("saved").map(older).filter(k => isIdea(k) && isAnswers(k.answers) && has(ASK.about[1], k.about) && (k.time === "other" || has(ASK.time[1], k.time))), past = listOf("past"), seen = listOf("jar");
+let saved = listOf("saved").map(older).map(renamed).filter(k => isIdea(k) && isAnswers(k.answers) && has(ASK.about[1], k.about) && (k.time === "other" || has(ASK.time[1], k.time))), past = listOf("past"), seen = listOf("jar");
 Sound.off = Store.get("mute", false);
 
 // The real steps, from the first question to the card. "Surprise me" skips the other questions,
 // and a first answer in someone's own words has no second question to follow it.
-const picked = {}, own = {}, route = () => picked.make === "surprise" ? ["make", "machine", "card"] : ["make", ...(picked.make === "other" ? [] : ["focus"]), "about", "time", "machine", "card"];
+const picked = {}, own = {}, draft = {}, route = () => picked.make === "surprise" ? ["make", "machine", "card"] : ["make", ...(picked.make === "other" ? [] : ["focus"]), "about", "time", "machine", "card"];
 const answers = () => { const o = {}, mine = {}; for (const q of route()) if (q in ASK) { o[q] = picked[q]; if (picked[q] === "other") mine[q] = own[q]; } if (Object.keys(mine).length) o.own = mine; return o; };
-const forget = q => { delete picked[q]; delete own[q]; };
+const forget = q => { delete picked[q]; delete own[q]; delete draft[q]; };
 let fadeEnd = 0, started = false, now = "", busy = false, current = null, dirty = true, later = [];
 const wait = (ms, f) => later.push(setTimeout(f, ms));
 
+let closeLine = null; // set while someone is writing their own answer
 function ask(id) {
-  const [question, options] = id === "focus" ? FOCUS[picked.make] : ASK[id];
+  closeLine = null;
+  const [question, options, label = "Something else", hint = "In your own words"] = id === "focus" ? FOCUS[picked.make] : ASK[id];
   const box = document.createElement("div"), ul = document.createElement("ul"), h = document.createElement("h2");
   h.textContent = question; h.tabIndex = -1; h.id = id + "Q"; ul.setAttribute("aria-labelledby", h.id); box.append(h, ul); $(id).replaceChildren(box);
-  const go = (v, mine) => { if (busy || now !== id) return; busy = true; if (id === "make" && picked.make !== v) forget("focus"); forget(id); picked[id] = v; if (mine) own[id] = mine; Sound.wake(); Sound.tap(); mark(id); wait(calm.matches ? 60 : 240, () => show(route()[route().indexOf(id) + 1])); };
+  const go = (v, mine) => { if (busy || now !== id) return; busy = true; closeLine = null; if (id === "make" && picked.make !== v) forget("focus"); forget(id); picked[id] = v; if (mine) own[id] = mine; Sound.wake(); Sound.tap(); mark(id); wait(calm.matches ? 60 : 240, () => show(route()[route().indexOf(id) + 1])); };
   const row = (v, label) => { const li = document.createElement("li"), b = document.createElement("button"); b.textContent = label; b.dataset.v = v; li.append(b); ul.append(li); return b; };
   for (const v in options) row(v, options[v]).onclick = () => go(v);
   // the last row opens a line to write on, and the other rows step aside while it is open
-  const other = row("other", own[id] || "Something else"), li = other.parentNode, form = document.createElement("form"), input = document.createElement("input"), next = document.createElement("button");
-  li.className = "other"; form.hidden = true; input.type = "text"; input.maxLength = 60; input.placeholder = "In your own words"; input.autocomplete = "off"; input.enterKeyHint = "next"; input.setAttribute("aria-labelledby", h.id);
+  const other = row("other", ""), li = other.parentNode, form = document.createElement("form"), input = document.createElement("input"), next = document.createElement("button");
+  li.className = "other"; form.hidden = true; input.type = "text"; input.maxLength = 60; input.placeholder = hint; input.autocomplete = "off"; input.enterKeyHint = "next"; input.setAttribute("aria-labelledby", h.id);
   next.type = "submit"; next.className = "icon"; next.setAttribute("aria-label", "Next"); next.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'; form.append(input, next); li.append(form);
-  const write = on => { ul.classList.toggle("writing", on); form.hidden = !on; other.hidden = on; if (on) { input.value = own[id] || ""; input.focus(); } else other.focus(); };
-  const ready = () => { next.disabled = !tidy(input.value); };
-  other.onclick = () => { if (busy || now !== id) return; Sound.wake(); Sound.tap(); write(true); ready(); }; input.oninput = ready;
+  const name = () => { other.textContent = tidy(draft[id]) || own[id] || label; };
+  const write = on => { ul.classList.toggle("writing", on); form.hidden = !on; other.hidden = on; closeLine = on ? () => write(false) : null; if (on) { input.value = draft[id] ?? own[id] ?? ""; input.focus(); } else { name(); other.focus(); } };
+  const ready = () => { next.disabled = !tidy(input.value); }; name();
+  other.onclick = () => { if (busy || now !== id) return; Sound.wake(); Sound.tap(); write(true); ready(); };
+  input.oninput = () => { if (input.value.trim()) draft[id] = input.value; else delete draft[id]; ready(); }; // kept if they go back to the options
   input.onkeydown = e => { if (e.key === "Escape") { e.stopPropagation(); write(false); } else if (e.key.startsWith("Arrow")) e.stopPropagation(); };
   form.onsubmit = e => { e.preventDefault(); const mine = tidy(input.value); if (!mine) return input.focus(); input.blur(); go("other", mine); };
   mark(id);
@@ -1333,7 +1341,7 @@ $("begin").onclick = () => { Sound.wake(); Sound.tap(); for (const q in ASK) for
 $("back").onclick = goBack;
 // One step back, always, even while the machine is thinking or a capsule is rolling.
 function goBack() {
-  if (now === "start") return; Sound.tap(); const steps = route();
+  if (now === "start") return; Sound.tap(); if (closeLine) return closeLine(); const steps = route();
   if (twisting) return show("card"); // "make it stranger" was called off: back to the card it came from
   if (now === "card") { if (current.fromSaved) return show("start"); recall(); return show("machine"); }
   show(now === "roll" ? "machine" : steps[steps.indexOf(now) - 1] || "start");
@@ -1390,33 +1398,51 @@ async function askAI(answers, strange, on) {
 
 // The idea made for these answers comes first, then its neighbours: same second answer, then same first answer and subject.
 // Nothing repeats until every one of them has been seen.
+// For an answer in someone's own words, the closest idea is the one that shares the most words with it.
+// These are the words each kind of idea answers to, besides the ones in its own text.
+const HINTS = {
+  ai: "ai robot machine computer brain smart model guess predict", squishy: "squishy squish slime jelly soft stretchy stretch crunchy heavy clay foam bouncy rubber texture touch tactile material sticky goo fluffy fur sand 3d physics squeeze", messy: "handmade messy scribble doodle draw drawing sketch paper tape collage cut glue paint ink crayon pencil craft zine wobbly stitch sew knit origami animation", words: "word words type typography letter letters font poem poetry text story write writing book language lettering", retro: "retro internet pixel pixels popup cursor guestbook website browser 90s 2000s old windows arcade web geocities desktop computer floppy",
+  satisfying: "satisfying clean peel pop smooth neat tidy", silly: "silly funny weird joke absurd odd stupid", nostalgic: "nostalgic nostalgia childhood school old retro vintage 90s", cozy: "cozy cosy calm warm quiet rain sleep slow gentle relaxing", competitive: "competitive race game win battle versus duel sport",
+  mine: "me my myself self", friends: "friend friends group party gift", family: "family mum mom dad gran grandma parent parents kids child baby gift", designers: "designer designers client feedback work office colleague", community: "community neighbour neighbor street club town local language festival",
+  interaction: "interaction gesture touch drag", visual: "visual poster color colour graphic art style", storytelling: "story storytelling tale book film", problem: "problem fix solve useful helpful", withai: "ai smart model",
+  food: "food cook cooking kitchen eat meal cake bread fruit coffee tea recipe snack", music: "music song sound noise dance band instrument beat sing radio", people: "people person stranger crowd face hand hands", places: "place places city travel street train sea beach garden forest space map house nature", memories: "memory memories childhood photo past dream", everyday: "everyday home desk office object chore morning cat dog pet",
+};
+const SMALL = new Set("the and for with that this something thing things make making want like about some from into have just very really what".split(" "));
+const bits = s => new Set((straight(s).toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || []).filter(w => !SMALL.has(w) && (w.length > 2 || w === "ai" || w === "3d")).map(w => w.length > 4 ? w.replace(/(ing|ies|es|ed|s|y|e)$/, "") : w));
+function closeness(i, typed) {
+  const kind = bits(HINTS[i.focus]), topic = bits(i.about.map(q => HINTS[q]).join(" ")), text = bits([i.name, i.idea, ...i.steps, i.fun].join(" "));
+  return [...bits(typed)].reduce((n, w) => n + (kind.has(w) ? 3 : 0) + (topic.has(w) ? 2 : 0) + (text.has(w) ? 2 : 0), 0);
+}
+const typedBy = a => ["make", "focus", "about"].map(q => a.own && a.own[q]).filter(Boolean).join(" ");
+
 function fromJar(strange) {
-  const a = answers(), any = a.make === "surprise";
+  const a = answers(), any = a.make === "surprise", typed = typedBy(a), close = i => typed ? closeness(i, typed) : 0;
   const same = i => i.about.includes(a.about), near = i => any ? 1 : a.make === "other" ? (same(i) ? 2 : 1) : i.make !== a.make ? 0 : i.focus === a.focus ? (same(i) ? 3 : 2) : same(i) || a.focus === "other" && a.about === "other" ? 1 : 0;
   const fits = IDEAS.filter(near); let fresh = fits.filter(i => !seen.includes(i.name));
   if (!fresh.length) { const last = seen[seen.length - 1]; seen = seen.filter(n => !fits.some(i => i.name === n)); fresh = fits.filter(i => i.name !== last); }
-  const i = fresh.map(x => [near(x) + Math.random() * .5, x]).sort((p, q) => q[0] - p[0])[0][1];
+  const i = fresh.map(x => [near(x) + close(x) + Math.random() * .5, x]).sort((p, q) => q[0] - p[0])[0][1];
   seen.push(i.name); Store.set("jar", seen);
-  const card = { name: i.name, idea: i.idea, steps: i.steps, fun: i.fun, why: whyFor(i, a), jar: i.name, answers: a, make: i.make, focus: i.focus, about: i.about.includes(a.about) ? a.about : i.about[0], time: a.time || "weekend", strange: false, ai: false };
+  const card = { name: i.name, idea: i.idea, steps: i.steps, fun: i.fun, why: whyFor(i, a, close(i) > 0), jar: i.name, answers: a, make: i.make, focus: i.focus, about: i.about.includes(a.about) ? a.about : i.about[0], time: a.time || "weekend", strange: false, ai: false };
   return strange ? stranger(card) : card;
 }
 
 // "Why this is for you", from the answers. It says so when the idea is a neighbour and not an exact match.
 const WISH = {
-  animation: "to play with animation", sound: "to play with sound", camera: "to play with your camera", threed: "to play with 3D", ai: "to play with AI",
+  ai: "to play with AI", squishy: "to play with squishy things", messy: "to play with messy, handmade things", words: "to play with moving words", retro: "to play with the retro internet",
   satisfying: "something satisfying", silly: "something silly", nostalgic: "something nostalgic", cozy: "something cozy", competitive: "something competitive",
   mine: "to help yourself", friends: "to help your friends", family: "to help your family", designers: "to help other designers", community: "to help your community",
   interaction: "to show off interaction", visual: "to show off your style", storytelling: "to show off storytelling", problem: "to show off problem solving", withai: "to show off your AI skills",
 };
-const LEANS = {
+const LEANS = { // animation, sound, camera and threed are only for ideas saved earlier, here and in LOOK and EXTRA
+  squishy: "plays with squishy, tactile things", messy: "is handmade and messy", words: "plays with moving words", retro: "plays with the retro internet",
   animation: "plays with animation", sound: "plays with sound", camera: "uses your camera and hands", threed: "plays with 3D", ai: "plays with AI", satisfying: "is satisfying", silly: "is silly", nostalgic: "is nostalgic", cozy: "is cozy", competitive: "is competitive",
   mine: "helps you", friends: "helps your friends", family: "helps your family", designers: "helps other designers", community: "helps your community", interaction: "shows off interaction", visual: "shows off visual style", storytelling: "shows off storytelling", problem: "shows off problem solving", withai: "shows AI used well",
 };
 const JOIN = { tiny: "and", fun: "about", solve: "with", portfolio: "with" }, HAVE = { evening: "in one evening", weekend: "in a weekend", week: "in a week" };
-function whyFor(i, a) {
+function whyFor(i, a, close) {
   const low = k => ASK.about[1][k].toLowerCase();
   if (a.make === "surprise") return `You wanted a surprise. This one ${LEANS[i.focus]}.`;
-  const mine = a.own && (a.own.make || a.own.focus || a.own.about); if (mine) return `You wrote "${mine}". The jar can\u2019t read, so it picked this one for you.`;
+  const mine = a.own && (a.own.make || a.own.focus || a.own.about); if (mine) return close ? `You wrote "${mine}". This is the closest idea left in the jar.` : `You wrote "${mine}". The jar can\u2019t read, so it picked this one for you.`;
   if (i.focus !== a.focus) return `You chose ${low(a.about)}. For a change, this one ${LEANS[i.focus]}.`;
   if (!i.about.includes(a.about)) return `You wanted ${WISH[a.focus]}. This one swaps ${low(a.about)} for ${low(i.about[0])}.`;
   return `You wanted ${WISH[a.focus]} ${JOIN[a.make]} ${low(a.about)}${a.time === "other" ? "" : " " + HAVE[a.time]}.`;
@@ -1451,6 +1477,8 @@ $("keep").onclick = () => { Sound.wake(); Sound.tap(); if (saved.some(same)) sav
 
 /* ---------- the build prompt, ready for Claude Code ---------- */
 const LOOK = {
+  squishy: "Close-up, soft light and rich texture on one object, with weight, stretch and spring that feel like the real material.", messy: "Cut paper, tape, pencil and wobbly ink lines, with torn edges, uneven color and visible mistakes left in on purpose.",
+  words: "Almost only type: one expressive typeface, huge changes of scale, two colors, and letters that move with weight and timing.", retro: "Pixels, chunky gray windows, bitmap type and tiled backgrounds, used with modern spacing, timing and wit.",
   animation: "Simple flat shapes with strong poses, few colors, and movement with real weight: squash, overshoot and pauses.", sound: "Quiet visuals that react to what you hear: one bold shape per sound on a plain, dark or cream background.",
   camera: "Drawn shapes over a softly tinted camera picture, large targets, and clear feedback on where the hands are.", threed: "Soft light, matte materials like clay or painted wood, one warm shadow, and a slow camera.", ai: "Hand-drawn lines on paper texture, with the AI's thinking shown as a small, charming detail.",
   satisfying: "Close-up and tactile: rich texture, crisp shadows, one object at a time, and feedback for every small movement.", silly: "Deadpan and a little too serious: formal type, simple flat shapes, and timing that lets the joke land.", nostalgic: "The exact materials of the time: worn plastic, faded print, handwriting, and slightly wrong colors.",
