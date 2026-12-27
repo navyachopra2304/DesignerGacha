@@ -705,6 +705,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .words.end { -webkit-mask-image: none; mask-image: none; }
 .words.swap { opacity: 0; }
 .words h2 { font-size: calc(36px * var(--k)); text-wrap: balance; }
+.words p, .words h2, #steps span { overflow-wrap: anywhere; }
 #idea { margin-top: calc(10px * var(--k)); font-size: calc(18px * var(--k)); line-height: 1.42; text-wrap: pretty; }
 .words section { margin-top: calc(14px * var(--k)); padding-top: calc(12px * var(--k)); border-top: 1px solid var(--line); text-align: left; }
 .words h3 { font-size: calc(20px * var(--k)); margin-bottom: calc(5px * var(--k)); }
@@ -713,6 +714,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 #steps { list-style: none; padding: 0; counter-reset: s; }
 #steps li { counter-increment: s; display: flex; gap: 10px; padding: calc(1.5px * var(--k)) 0; }
 #steps li::before { content: counter(s); font: italic 400 1em/1.38 var(--serif); font-variant-numeric: lining-nums; color: var(--plum); width: .7em; flex: none; }
+#note { font-size: 13.5px; line-height: 1.35; margin-top: 8px; text-wrap: balance; }
 .meta { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 6px; font-size: 13px; line-height: 1.3; }
 #change { font-size: 13px; padding: 7px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--line); }
 .main { display: flex; gap: 10px; margin-top: 6px; }
@@ -751,7 +753,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
   #card { padding: 54px 20px 10px; }
   .card { width: min(100%, 760px); display: grid; grid-template: minmax(0, 1fr) auto / 170px minmax(0, 1fr); column-gap: 24px; padding: 8px 26px 8px 20px; text-align: left; }
   #thing { width: 150px; height: 150px; margin: 0; align-self: center; }
-  .foot { grid-column: 1 / 3; display: flex; align-items: center; gap: 14px; }
+  .foot { grid-column: 1 / 3; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; } #note { flex: 0 0 100%; margin: 0 0 4px; }
   .main { flex: 1; margin: 0; } .minor { margin: 0; gap: 0; } .minor button { min-width: 74px; }
   .meta { flex-direction: column; align-items: flex-start; gap: 0; margin: 0; } #change { padding: 3px 0; }
   .words > div { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 30px; } .words h2, #idea { grid-column: 1 / 3; } .words section:first-of-type { grid-row: 3 / 5; } .words h2 { font-size: calc(30px * var(--k)); }
@@ -808,6 +810,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
         </div>
       </div>
       <div class="foot">
+        <p id="note" hidden>That was 30 AI ideas in an hour, well done. The machine needs a short rest, so this one is from the jar.</p>
         <div class="meta"><p id="source"></p><button id="change">Change my answers</button></div>
         <div class="main"><button class="btn fill" id="copy">Copy build prompt</button><button class="btn" id="again">Try another</button></div>
         <div class="minor">
@@ -1262,7 +1265,7 @@ const FOCUS = {
 /* ---------- what is remembered on this device ---------- */
 const Store = { get(k, d) { try { return JSON.parse(localStorage.getItem("unstuck." + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("unstuck." + k, JSON.stringify(v)); } catch (e) {} } };
 const words = (s, max) => typeof s === "string" && s.trim() !== "" && s.length <= max, three = (a, max) => Array.isArray(a) && a.length === 3 && a.every(s => words(s, max));
-const isIdea = o => o && typeof o === "object" && words(o.name, 60) && words(o.idea, 300) && three(o.steps, 150) && words(o.fun, 200);
+const isIdea = o => o && typeof o === "object" && words(o.name, 80) && words(o.idea, 600) && three(o.steps, 300) && words(o.fun, 400);
 const has = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
 const isAnswers = a => !!a && typeof a === "object" && (a.make === "surprise" || has(FOCUS, a.make) && has(FOCUS[a.make][1], a.focus) && has(ASK.about[1], a.about) && has(ASK.time[1], a.time));
 // ideas saved with the earlier questions keep working, as surprises
@@ -1330,7 +1333,7 @@ async function think() {
   const id = thinking = ++asked, twist = want; want = null;
   wait(700, () => { $("turnHint").textContent = "Thinking"; $("turnHint").style.opacity = 1; });
   const found = await askAI(answers(), !!twist, twist);
-  if (thinking === id) ready = found || (twist && twist.jar ? stranger(twist) : fromJar(!!twist)); // not if Back was pressed meanwhile
+  if (thinking === id) ready = found || { ...(twist && twist.jar ? stranger(twist) : fromJar(!!twist)), resting }; // not if Back was pressed meanwhile
 }
 
 function letGo() { // a full turn is done: one capsule drops through the floor of the tank
@@ -1344,18 +1347,23 @@ function refill() { caps.push(cap(0, TANK.y1 - R0 - .02, 0, out.c.c)); quiet = 0
 
 /* ---------- where ideas come from: the AI first, then the jar ---------- */
 let aiOff = location.protocol === "file:"; // no function to call when the file is simply opened
-const NAME = /^[\p{L}\p{N} '&!?.,:-]{1,60}$/u;
+const straight = s => s.replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"');
+let resting = false; // true when this visitor has used up the hour's AI ideas
 async function askAI(answers, strange, on) {
-  if (aiOff) return null;
-  const names = past.filter(p => typeof p === "string" && NAME.test(p) && (!on || p !== on.name)).slice(on ? -9 : -10); if (on && NAME.test(on.name)) names.push(on.name);
-  const stop = request = new AbortController(), limit = setTimeout(() => stop.abort(), 14000);
+  resting = false; if (aiOff) return null;
+  const names = past.filter(p => typeof p === "string" && (!on || p !== on.name)).slice(on ? -9 : -10).map(straight); if (on) names.push(straight(on.name));
+  const stop = request = new AbortController(), limit = setTimeout(() => stop.abort(), 29000);
   try {
     const r = await fetch("api/idea", { method: "POST", headers: { "Content-Type": "application/json" }, signal: stop.signal, body: JSON.stringify({ ...answers, stranger: strange, past: names }) });
-    if ([404, 405, 501, 503].includes(r.status)) aiOff = true; // not set up here: stop asking until the next visit
-    if (!r.ok) return null;
-    const o = await r.json(); if (!isIdea(o) || !three(o.screens, 300) || !words(o.look, 400) || !words(o.interaction, 400) || !words(o.why, 200)) return null;
-    const about = answers.about || o.about; if (!has(ASK.about[1], about)) return null;
-    return { name: o.name, idea: o.idea, steps: o.steps, fun: o.fun, why: o.why, screens: o.screens, look: o.look, interaction: o.interaction, annoyance: words(o.annoyance, 200) ? o.annoyance : "", answers, focus: answers.focus, about, time: answers.time || "weekend", strange, ai: true, base: on };
+    if (!r.ok) {
+      const { error } = await r.json().catch(() => ({}));
+      if (error === "off" || [404, 405, 501].includes(r.status)) aiOff = true; // not set up here: stop asking until the next visit
+      if (error === "limit") resting = true;
+      console.warn("No AI idea this time:", r.status, error || ""); return null;
+    }
+    const o = await r.json(), about = answers.about || o.about;
+    if (!isIdea(o) || !three(o.screens, 800) || !words(o.look, 1200) || !words(o.interaction, 1200) || !words(o.why, 400) || !has(ASK.about[1], about)) { console.warn("No AI idea this time: the answer was not complete"); return null; }
+    return { name: o.name, idea: o.idea, steps: o.steps, fun: o.fun, why: o.why, screens: o.screens, look: o.look, interaction: o.interaction, annoyance: words(o.annoyance, 500) ? o.annoyance : "", answers, focus: answers.focus, about, time: answers.time || "weekend", strange, ai: true, base: on };
   } catch (e) { return null; } finally { clearTimeout(limit); }
 }
 
@@ -1397,7 +1405,7 @@ function stranger(card) { const s = IDEAS.find(i => i.name === card.jar)?.strang
 const source = it => it.ai ? "Made by AI" : "From the jar";
 function reveal() { current = { ...ready, color: out ? out.c.c : 0 }; past = [...past.filter(p => p !== current.name), current.name].slice(-10); Store.set("past", past); paint(); show("card"); }
 function paint() {
-  $("title").textContent = current.name; $("idea").textContent = current.idea; $("fun").textContent = current.fun; $("why").textContent = current.why || ""; $("whyBox").hidden = !current.why; $("source").textContent = source(current);
+  $("title").textContent = current.name; $("idea").textContent = current.idea; $("fun").textContent = current.fun; $("why").textContent = current.why || ""; $("whyBox").hidden = !current.why; $("source").textContent = source(current); $("note").hidden = !current.resting;
   $("steps").replaceChildren(...current.steps.map(s => { const li = document.createElement("li"), t = document.createElement("span"); t.textContent = s; li.append(t); return li; }));
   document.querySelector(".card").style.setProperty("--edge", PASTEL[current.color]);
   $("stranger").setAttribute("aria-pressed", !!current.strange); $("copy").textContent = "Copy build prompt"; syncSave(); fit(); objT = 0; dirty = true;
@@ -1417,7 +1425,7 @@ $("stranger").onclick = () => {
   if (aiOff && current.jar && !current.strange) return swap(stranger(current));
   recall(); const from = current; show("machine"); want = from; twisting = true; wait(calm.matches ? 60 : 650, () => { if (now === "machine" && !spun) $("handle").click(); });
 };
-$("keep").onclick = () => { Sound.wake(); Sound.tap(); if (saved.some(same)) saved = saved.filter(k => !same(k)); else { const { base, fromSaved, ...it } = current; saved.unshift(it); } Store.set("saved", saved); syncSave(); };
+$("keep").onclick = () => { Sound.wake(); Sound.tap(); if (saved.some(same)) saved = saved.filter(k => !same(k)); else { const { base, fromSaved, resting, ...it } = current; saved.unshift(it); } Store.set("saved", saved); syncSave(); };
 
 /* ---------- the build prompt, ready for Claude Code ---------- */
 const LOOK = {
@@ -1498,19 +1506,20 @@ $("savedLink").onclick = openSaved; $("closeSaved").onclick = () => closeSaved()
 
 /* ---------- download as image ---------- */
 $("shot").onclick = async () => {
-  Sound.tap(); const it = current, c = document.createElement("canvas"), g = c.getContext("2d"), w = c.width = 1080, h = c.height = 1720, obj = document.createElement("canvas");
+  Sound.tap(); const it = current, c = document.createElement("canvas"), g = c.getContext("2d"), w = 1080, obj = document.createElement("canvas");
   try { await Promise.all([document.fonts.load('italic 400 80px "Bodoni Moda"'), document.fonts.load('300 40px "Jost"')]); } catch (e) {}
   const serif = '"Bodoni Moda", Didot, serif', sans = '"Jost", Futura, sans-serif', L = 170, R = 910;
-  g.fillStyle = "#ECEBEF"; g.fillRect(0, 0, w, h); g.save(); g.shadowColor = "rgba(70,50,70,.22)"; g.shadowBlur = 80; g.shadowOffsetY = 34; g.fillStyle = "#FAF9FB"; g.beginPath(); g.roundRect(90, 150, 900, 1480, 60); g.fill(); g.restore(); g.strokeStyle = PASTEL[it.color]; g.lineWidth = 4; g.stroke();
-  drawObject(obj, it.about, it.color, 0, 900); g.drawImage(obj, w / 2 - 210, 40, 420, 420); dirty = true;
   const wrap = (t, font, max) => { g.font = font; const r = []; let l = ""; for (const x of t.split(" ")) { if (g.measureText(l + " " + x).width > max && l) { r.push(l); l = x; } else l = l ? l + " " + x : x; } r.push(l); return r; };
   const rows = [], put = (t, font, lh, o = {}) => wrap(t, font, R - L - (o.in || 0)).forEach((l, i) => rows.push({ l, font, lh, ...o, mark: i ? "" : o.mark })), gap = n => rows.push({ lh: n }), line = () => rows.push({ lh: 40, rule: true });
   put(it.name, `italic 400 76px ${serif}`, 84, { mid: true }); gap(18); put(it.idea, `300 38px ${sans}`, 54, { mid: true }); gap(18); line();
   put("How it works", `italic 400 42px ${serif}`, 60); it.steps.forEach((s, i) => put(s, `300 34px ${sans}`, 50, { in: 46, mark: String(i + 1) })); gap(18); line();
   put("The fun part", `italic 400 42px ${serif}`, 60); put(it.fun, `300 34px ${sans}`, 50); if (it.why) { gap(18); line(); put("Why this is for you", `italic 400 42px ${serif}`, 60); put(it.why, `300 34px ${sans}`, 50); }
-  let y = 480 + Math.max(0, (1530 - 480 - rows.reduce((a, b) => a + b.lh, 0)) / 2);
+  const tall = rows.reduce((a, b) => a + b.lh, 0), h = Math.max(1720, tall + 670); c.width = w; c.height = h;
+  g.fillStyle = "#ECEBEF"; g.fillRect(0, 0, w, h); g.save(); g.shadowColor = "rgba(70,50,70,.22)"; g.shadowBlur = 80; g.shadowOffsetY = 34; g.fillStyle = "#FAF9FB"; g.beginPath(); g.roundRect(90, 150, 900, h - 240, 60); g.fill(); g.restore(); g.strokeStyle = PASTEL[it.color]; g.lineWidth = 4; g.stroke();
+  drawObject(obj, it.about, it.color, 0, 900); g.drawImage(obj, w / 2 - 210, 40, 420, 420); dirty = true;
+  let y = 480 + (h - 670 - tall) / 2;
   for (const r of rows) { y += r.lh; g.fillStyle = "#2B2B2B"; if (r.rule) { g.fillStyle = "rgba(43,43,43,.18)"; g.fillRect(L, y - 30, R - L, 2); } else if (r.l) { g.font = r.font; g.textAlign = r.mid ? "center" : "left"; g.fillText(r.l, r.mid ? w / 2 : L + (r.in || 0), y - r.lh * .25); if (r.mark) { g.fillStyle = "#5A2A4A"; g.font = `italic 400 34px ${serif}`; g.fillText(r.mark, L, y - r.lh * .25); } } }
-  g.fillStyle = "#2B2B2B"; g.textAlign = "center"; g.font = `italic 400 30px ${serif}`; g.fillText("Unstuck", w / 2, 1572); g.font = `300 22px ${sans}`; g.fillText(source(it), w / 2, 1604);
+  g.fillStyle = "#2B2B2B"; g.textAlign = "center"; g.font = `italic 400 30px ${serif}`; g.fillText("Unstuck", w / 2, h - 148); g.font = `300 22px ${sans}`; g.fillText(source(it), w / 2, h - 116);
   c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "unstuck-" + (it.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "idea") + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); $("say").textContent = "Image downloaded"; }, "image/png");
 };
 
