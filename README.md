@@ -3,7 +3,7 @@
 **Unstuck**: a capsule machine that tells designers what to build next, as a fun side project with AI.
 
 - `index.html` is the whole page. The 60 ready-made ideas ("the jar") are one list at the top.
-- `api/idea.js` is a Vercel function that asks Claude for a fresh idea. If it isn't set up or fails, the page uses the jar.
+- `api/idea.js` is a Vercel function that asks Claude (Haiku 5.5) for a fresh idea. How each answer shapes the idea is written at the top of that file. If it isn't set up or fails, the page uses the jar.
 
 ## Put it online with AI
 
