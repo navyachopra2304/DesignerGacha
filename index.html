@@ -684,7 +684,13 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .ask li { border-bottom: 1px solid var(--line); }
 .ask li button { width: 100%; min-height: clamp(46px, 7.8vh, 66px); text-align: left; font-size: 20px; line-height: 1.25; transition: color 200ms, padding 260ms ease; }
 .ask li button[aria-pressed=true] { color: var(--plum); font-weight: 400; padding-left: 12px; }
-@media (hover: hover) { body.mouse .ask li button:hover { color: var(--plum); padding-left: 12px; } }
+.ask li form { display: flex; align-items: center; min-height: clamp(46px, 7.8vh, 66px); }
+.ask li input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 8px 0; font: inherit; font-size: 20px; color: var(--plum); caret-color: var(--plum); }
+.ask li input::placeholder { color: inherit; opacity: .55; }
+.ask li:focus-within:has(form:not([hidden])) { border-color: var(--plum); }
+.ask li form button { width: 48px; min-height: 44px; flex: none; color: var(--plum); } .ask li form button:disabled { opacity: .3; }
+.ask ul.writing { columns: 1; } .ask ul.writing li:not(.other) { display: none; }
+@media (hover: hover) { body.mouse .ask li button[data-v]:hover { color: var(--plum); padding-left: 12px; } }
 
 #handle { position: absolute; border-radius: 50%; touch-action: none; cursor: grab; transform: translate(-50%, -50%); }
 #handle:active { cursor: grabbing; }
@@ -749,7 +755,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
   .ask { padding-top: 52px; padding-bottom: 14px; }
   .ask h2 { font-size: 34px; margin-bottom: 14px; }
   .ask ul { columns: 2; column-gap: 40px; }
-  .ask li { break-inside: avoid; }
+  .ask li { break-inside: avoid; } .ask li button[data-v] { min-height: 44px; }
   #card { padding: 54px 20px 10px; }
   .card { width: min(100%, 760px); display: grid; grid-template: minmax(0, 1fr) auto / 170px minmax(0, 1fr); column-gap: 24px; padding: 8px 26px 8px 20px; text-align: left; }
   #thing { width: 150px; height: 150px; margin: 0; align-self: center; }
@@ -1267,17 +1273,23 @@ const Store = { get(k, d) { try { return JSON.parse(localStorage.getItem("unstuc
 const words = (s, max) => typeof s === "string" && s.trim() !== "" && s.length <= max, three = (a, max) => Array.isArray(a) && a.length === 3 && a.every(s => words(s, max));
 const isIdea = o => o && typeof o === "object" && words(o.name, 80) && words(o.idea, 600) && three(o.steps, 300) && words(o.fun, 400);
 const has = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
-const isAnswers = a => !!a && typeof a === "object" && (a.make === "surprise" || has(FOCUS, a.make) && has(FOCUS[a.make][1], a.focus) && has(ASK.about[1], a.about) && has(ASK.time[1], a.time));
+// "Something else": the answer is "other", and the visitor's words are kept in answers.own
+const tidy = s => typeof s === "string" ? straight(s).replace(/[^\p{L}\p{M}\p{N} '&!?.,:;/+()#%-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 60).trim() : "";
+const straight = s => s.replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"');
+const isAnswers = a => { if (!a || typeof a !== "object") return false; const ok = (q, list) => has(list, a[q]) || a[q] === "other" && !!a.own && tidy(a.own[q]) !== "";
+  return a.make === "surprise" || ok("about", ASK.about[1]) && ok("time", ASK.time[1]) && (a.make === "other" ? ok("make", {}) : has(FOCUS, a.make) && ok("focus", FOCUS[a.make][1])); };
 // ideas saved with the earlier questions keep working, as surprises
 const WAS = { food: "food", music: "music", culture: "places", nature: "places", feelings: "memories", everyday: "everyday" };
 const older = k => { if (!k || k.answers || !has(WAS, k.into)) return k; const { who, feel, into, jar, ...rest } = k; return { ...rest, about: WAS[into], answers: { make: "surprise" } }; };
 const listOf = k => { const l = Store.get(k, []); return Array.isArray(l) ? l : []; };
-let saved = listOf("saved").map(older).filter(k => isIdea(k) && isAnswers(k.answers) && has(ASK.about[1], k.about) && has(ASK.time[1], k.time)), past = listOf("past"), seen = listOf("jar");
+let saved = listOf("saved").map(older).filter(k => isIdea(k) && isAnswers(k.answers) && has(ASK.about[1], k.about) && (k.time === "other" || has(ASK.time[1], k.time))), past = listOf("past"), seen = listOf("jar");
 Sound.off = Store.get("mute", false);
 
-// The real steps, from the first question to the card. "Surprise me" skips the other questions.
-const picked = {}, route = () => picked.make === "surprise" ? ["make", "machine", "card"] : ["make", "focus", "about", "time", "machine", "card"];
-const answers = () => { const o = {}; for (const q of route()) if (q in ASK) o[q] = picked[q]; return o; };
+// The real steps, from the first question to the card. "Surprise me" skips the other questions,
+// and a first answer in someone's own words has no second question to follow it.
+const picked = {}, own = {}, route = () => picked.make === "surprise" ? ["make", "machine", "card"] : ["make", ...(picked.make === "other" ? [] : ["focus"]), "about", "time", "machine", "card"];
+const answers = () => { const o = {}, mine = {}; for (const q of route()) if (q in ASK) { o[q] = picked[q]; if (picked[q] === "other") mine[q] = own[q]; } if (Object.keys(mine).length) o.own = mine; return o; };
+const forget = q => { delete picked[q]; delete own[q]; };
 let fadeEnd = 0, started = false, now = "", busy = false, current = null, dirty = true, later = [];
 const wait = (ms, f) => later.push(setTimeout(f, ms));
 
@@ -1285,11 +1297,21 @@ function ask(id) {
   const [question, options] = id === "focus" ? FOCUS[picked.make] : ASK[id];
   const box = document.createElement("div"), ul = document.createElement("ul"), h = document.createElement("h2");
   h.textContent = question; h.tabIndex = -1; h.id = id + "Q"; ul.setAttribute("aria-labelledby", h.id); box.append(h, ul); $(id).replaceChildren(box);
-  for (const v in options) { const li = document.createElement("li"), b = document.createElement("button"); b.textContent = options[v]; b.dataset.v = v; li.append(b); ul.append(li);
-    b.onclick = () => { if (busy || now !== id) return; busy = true; if (id === "make" && picked.make !== v) delete picked.focus; picked[id] = v; Sound.wake(); Sound.tap(); mark(id); wait(calm.matches ? 60 : 240, () => show(route()[route().indexOf(id) + 1])); }; }
+  const go = (v, mine) => { if (busy || now !== id) return; busy = true; if (id === "make" && picked.make !== v) forget("focus"); forget(id); picked[id] = v; if (mine) own[id] = mine; Sound.wake(); Sound.tap(); mark(id); wait(calm.matches ? 60 : 240, () => show(route()[route().indexOf(id) + 1])); };
+  const row = (v, label) => { const li = document.createElement("li"), b = document.createElement("button"); b.textContent = label; b.dataset.v = v; li.append(b); ul.append(li); return b; };
+  for (const v in options) row(v, options[v]).onclick = () => go(v);
+  // the last row opens a line to write on, and the other rows step aside while it is open
+  const other = row("other", own[id] || "Something else"), li = other.parentNode, form = document.createElement("form"), input = document.createElement("input"), next = document.createElement("button");
+  li.className = "other"; form.hidden = true; input.type = "text"; input.maxLength = 60; input.placeholder = "In your own words"; input.autocomplete = "off"; input.enterKeyHint = "next"; input.setAttribute("aria-labelledby", h.id);
+  next.type = "submit"; next.className = "icon"; next.setAttribute("aria-label", "Next"); next.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'; form.append(input, next); li.append(form);
+  const write = on => { ul.classList.toggle("writing", on); form.hidden = !on; other.hidden = on; if (on) { input.value = own[id] || ""; input.focus(); } else other.focus(); };
+  const ready = () => { next.disabled = !tidy(input.value); };
+  other.onclick = () => { if (busy || now !== id) return; Sound.wake(); Sound.tap(); write(true); ready(); }; input.oninput = ready;
+  input.onkeydown = e => { if (e.key === "Escape") { e.stopPropagation(); write(false); } else if (e.key.startsWith("Arrow")) e.stopPropagation(); };
+  form.onsubmit = e => { e.preventDefault(); const mine = tidy(input.value); if (!mine) return input.focus(); input.blur(); go("other", mine); };
   mark(id);
 }
-const mark = id => $(id).querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", picked[id] === b.dataset.v));
+const mark = id => $(id).querySelectorAll("button[data-v]").forEach(b => b.setAttribute("aria-pressed", picked[id] === b.dataset.v));
 
 function show(name) {
   document.body.classList.remove("mouse");
@@ -1307,7 +1329,7 @@ function show(name) {
   const f = name === "start" ? $("begin") : name === "machine" ? $("handle") : $(name).querySelector("[tabindex='-1']");
   if (started) f.focus({ preventScroll: true }); started = true; dirty = true;
 }
-$("begin").onclick = () => { Sound.wake(); Sound.tap(); for (const q in picked) delete picked[q]; show("make"); };
+$("begin").onclick = () => { Sound.wake(); Sound.tap(); for (const q in ASK) forget(q); show("make"); };
 $("back").onclick = goBack;
 // One step back, always, even while the machine is thinking or a capsule is rolling.
 function goBack() {
@@ -1347,7 +1369,6 @@ function refill() { caps.push(cap(0, TANK.y1 - R0 - .02, 0, out.c.c)); quiet = 0
 
 /* ---------- where ideas come from: the AI first, then the jar ---------- */
 let aiOff = location.protocol === "file:"; // no function to call when the file is simply opened
-const straight = s => s.replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"');
 let resting = false; // true when this visitor has used up the hour's AI ideas
 async function askAI(answers, strange, on) {
   resting = false; if (aiOff) return null;
@@ -1361,7 +1382,7 @@ async function askAI(answers, strange, on) {
       if (error === "limit") resting = true;
       console.warn("No AI idea this time:", r.status, error || ""); return null;
     }
-    const o = await r.json(), about = answers.about || o.about;
+    const o = await r.json(), about = has(ASK.about[1], answers.about) ? answers.about : o.about;
     if (!isIdea(o) || !three(o.screens, 800) || !words(o.look, 1200) || !words(o.interaction, 1200) || !words(o.why, 400) || !has(ASK.about[1], about)) { console.warn("No AI idea this time: the answer was not complete"); return null; }
     return { name: o.name, idea: o.idea, steps: o.steps, fun: o.fun, why: o.why, screens: o.screens, look: o.look, interaction: o.interaction, annoyance: words(o.annoyance, 500) ? o.annoyance : "", answers, focus: answers.focus, about, time: answers.time || "weekend", strange, ai: true, base: on };
   } catch (e) { return null; } finally { clearTimeout(limit); }
@@ -1371,7 +1392,7 @@ async function askAI(answers, strange, on) {
 // Nothing repeats until every one of them has been seen.
 function fromJar(strange) {
   const a = answers(), any = a.make === "surprise";
-  const near = i => any ? 1 : i.make !== a.make ? 0 : i.focus === a.focus ? (i.about.includes(a.about) ? 3 : 2) : i.about.includes(a.about) ? 1 : 0;
+  const same = i => i.about.includes(a.about), near = i => any ? 1 : a.make === "other" ? (same(i) ? 2 : 1) : i.make !== a.make ? 0 : i.focus === a.focus ? (same(i) ? 3 : 2) : same(i) || a.focus === "other" && a.about === "other" ? 1 : 0;
   const fits = IDEAS.filter(near); let fresh = fits.filter(i => !seen.includes(i.name));
   if (!fresh.length) { const last = seen[seen.length - 1]; seen = seen.filter(n => !fits.some(i => i.name === n)); fresh = fits.filter(i => i.name !== last); }
   const i = fresh.map(x => [near(x) + Math.random() * .5, x]).sort((p, q) => q[0] - p[0])[0][1];
@@ -1395,9 +1416,10 @@ const JOIN = { tiny: "and", fun: "about", solve: "with", portfolio: "with" }, HA
 function whyFor(i, a) {
   const low = k => ASK.about[1][k].toLowerCase();
   if (a.make === "surprise") return `You wanted a surprise. This one ${LEANS[i.focus]}.`;
+  const mine = a.own && (a.own.make || a.own.focus || a.own.about); if (mine) return `You wrote "${mine}". The jar can\u2019t read, so it picked this one for you.`;
   if (i.focus !== a.focus) return `You chose ${low(a.about)}. For a change, this one ${LEANS[i.focus]}.`;
   if (!i.about.includes(a.about)) return `You wanted ${WISH[a.focus]}. This one swaps ${low(a.about)} for ${low(i.about[0])}.`;
-  return `You wanted ${WISH[a.focus]} ${JOIN[a.make]} ${low(a.about)} ${HAVE[a.time]}.`;
+  return `You wanted ${WISH[a.focus]} ${JOIN[a.make]} ${low(a.about)}${a.time === "other" ? "" : " " + HAVE[a.time]}.`;
 }
 function stranger(card) { const s = IDEAS.find(i => i.name === card.jar)?.stranger; return s ? { ...card, idea: s.idea, steps: [card.steps[0], card.steps[1], s.step3], fun: s.fun, strange: true, base: card } : fromJar(true); }
 
@@ -1415,7 +1437,7 @@ function fit() { const w = $("words"), over = () => w.scrollHeight > w.clientHei
 $("words").onscroll = () => { const w = $("words"); w.classList.toggle("end", w.scrollTop + w.clientHeight > w.scrollHeight - 4); };
 const same = k => k.name === current.name && k.idea === current.idea;
 function syncSave() { const on = !!current && saved.some(same); $("keep").setAttribute("aria-pressed", on); $("keep").lastElementChild.textContent = on ? "Saved" : "Save"; $("savedLink").textContent = saved.length ? `Saved (${saved.length})` : "Saved"; }
-const recall = () => { for (const q in ASK) delete picked[q]; Object.assign(picked, current.answers); };
+const recall = () => { for (const q in ASK) forget(q); const { own: mine, ...rest } = current.answers; Object.assign(picked, rest); Object.assign(own, mine); };
 $("again").onclick = () => { Sound.wake(); Sound.tap(); recall(); show("machine"); };
 $("change").onclick = () => { Sound.wake(); Sound.tap(); recall(); show("make"); };
 $("stranger").onclick = () => {
@@ -1450,12 +1472,12 @@ function buildPrompt(it) {
   const a = it.answers, make = a.make === "surprise" ? it.make : a.make, more = IDEAS.find(i => i.name === it.jar)?.more, stop = s => s.replace(/[.!?]$/, "");
   const screens = it.screens || [`Opening. Shows the name and one clear thing to do: ${stop(it.steps[0])}.`, `Main. This is where most of the time is spent: ${stop(it.steps[1])}.`, `Ending. ${stop(it.steps[2])}, with a way to go again.`];
   const act = it.interaction || `${stop(it.steps[1])}. It should respond instantly, feel physical, and lead naturally to the next step.`, look = it.look || [LOOK[it.focus], FLAVOR[it.about]].filter(Boolean).join(" ");
-  const intent = [make && `This is ${KIND[make]}.`, it.focus && `It ${LEANS[it.focus]}.`, `The subject is ${ASK.about[1][it.about].toLowerCase()}.`].filter(Boolean).join(" ").replace("It helps you.", "It is for myself.").replace(/\byour\b/g, "my");
+  const mine = a.own || {}, intent = [KIND[make] && `This is ${KIND[make]}.`, LEANS[it.focus] && `It ${LEANS[it.focus]}.`, `The subject is ${ASK.about[1][it.about].toLowerCase()}.`].filter(Boolean).join(" ").replace("It helps you.", "It is for myself.").replace(/\byour\b/g, "my"), wished = Object.keys(ASK).filter(q => mine[q] && q !== "time").map(q => mine[q]).join("; ");
   return `Build a small web project called "${it.name}".
 
 THE IDEA
 ${it.idea}
-${intent}
+${intent}${wished ? ` In my own words, I asked for: ${wished}.` : ""}
 ${it.annoyance ? `\nTHE PROBLEM IT SOLVES\n${it.annoyance}\n` : ""}
 HOW IT WORKS
 ${it.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}
@@ -1475,7 +1497,7 @@ ${look}
 
 RULES
 - One index.html file, with plain HTML, CSS and JavaScript inside it. No build step, accounts or API keys.
-- Scope it for ${SCOPE[it.time]}.${more && it.time !== "evening" ? `\n- Once the main part works, add ${more}.` : ""}${EXTRA[it.focus] ? `\n- ${EXTRA[it.focus]}` : ""}
+- Scope it for ${it.time === "other" ? `the time I have: ${mine.time}. Get the main interaction working and polished before anything else` : SCOPE[it.time]}.${more && has(SCOPE, it.time) && it.time !== "evening" ? `\n- Once the main part works, add ${more}.` : ""}${EXTRA[it.focus] ? `\n- ${EXTRA[it.focus]}` : ""}
 - If it uses the camera, microphone or photos, ask only after a tap, keep everything on the device, and offer a way to play without them. If it makes sound, add a mute button.
 - Write real content, not placeholder text.
 - It must work on phones and computers, with touch, mouse and keyboard, and respect reduced motion.
@@ -1497,7 +1519,7 @@ function listSaved() {
   const l = $("list"); l.textContent = "";
   if (!saved.length) { const p = document.createElement("p"); p.className = "none"; p.textContent = "Nothing here yet. Save an idea and it will wait for you on this device."; l.append(p); }
   saved.forEach((k, i) => { const li = document.createElement("li"), a = document.createElement("button"), b = document.createElement("b"), s = document.createElement("span"), x = document.createElement("button");
-    b.textContent = k.name; s.textContent = `${ASK.about[1][k.about]}, ${ASK.time[1][k.time].toLowerCase()}`; a.className = "open"; a.append(b, s); x.className = "icon"; x.setAttribute("aria-label", "Remove " + k.name); x.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+    b.textContent = k.name; s.textContent = `${ASK.about[1][k.about]}, ${k.time === "other" ? k.answers.own.time : ASK.time[1][k.time].toLowerCase()}`; a.className = "open"; a.append(b, s); x.className = "icon"; x.setAttribute("aria-label", "Remove " + k.name); x.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
     a.onclick = () => { current = { ...k, fromSaved: true }; closeSaved(false); paint(); show("card"); };
     x.onclick = () => { saved.splice(i, 1); Store.set("saved", saved); syncSave(); listSaved(); $("savedT").focus(); };
     li.append(a, x); l.append(li); });
