@@ -4,471 +4,562 @@
 <meta charset="utf-8">
 <title>Unstuck</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A capsule machine for designers who are out of ideas.">
+<meta name="description" content="A capsule machine that tells designers what to build next, as a fun side project with AI.">
 <meta name="theme-color" content="#ECEBEF">
 <script>
 /* ------------------------------------------------------------------
-   THE IDEAS: 90 of them, 6 for each mix of "stuck" and "brave".
+   THE JAR: 60 ready-made ideas, used when the AI is off or fails.
+   Two for each mix of "into" and "feel".
 
-   stuck  blank | boring | many | same | hurt
-   brave  safe | weird | scare
+   into   food | music | culture | nature | feelings | everyday
+   feel   useful | funny | beautiful | calming | game
+   time   the least time it needs: evening | weekend | week
+   who    "all", or a list of: me, friends, designers, culture, strangers
 
-   {it}  becomes app, website, poster, logo, packaging or portfolio.
-   {one} is the same, but says "package" where "packaging" would
-         sound wrong ("every package").
-   Titles must be unique: they are how kept and seen ideas are stored.
+   "stranger" replaces the idea, the third step and the fun part.
+   Names must be unique: they are how seen ideas are remembered.
 ------------------------------------------------------------------- */
 const IDEAS = [
-  { stuck: "blank", brave: "safe", title: "Design the last moment",
-    idea: "Skip the opening. Design what people see right after your {it} has done its job, then work backwards.",
-    start: "Write the sentence you want someone to say as they walk away. Sketch only the thing that makes them say it.",
-    stranger: "Design the memory instead: how someone describes your {it} to a friend a week later, with half the details wrong. Make the wrong version.",
-    strangerStart: "Write that garbled description in one sentence, then sketch it exactly as told." },
-  { stuck: "blank", brave: "safe", title: "Borrow a receipt",
-    idea: "Take the nearest receipt and steal its skeleton: what sits on top, what gets itemised, what earns the big total. Pour your {it} into it.",
-    start: "Find a receipt. Trace its blocks as empty boxes, then label each box with something of yours.",
-    stranger: "Let your {it} actually be the receipt, charging people for what they get: one laugh, two good reasons, zero nonsense.",
-    strangerStart: "List five things your {it} gives people and put a price on each." },
-  { stuck: "blank", brave: "safe", title: "Write the museum label",
-    idea: "Write the small card a museum would hang beside your {it} in fifty years. Then make the thing the card describes.",
-    start: "Write it now: name, year, materials, and one sentence on why it mattered.",
-    stranger: "Write the label for the museum of failures instead, explaining gently what went wrong. Then design the version that avoids exactly that.",
-    strangerStart: "Finish this sentence: \"Visitors were confused by...\" Fix that one thing on paper." },
-  { stuck: "blank", brave: "safe", title: "Three boxes, one winner",
-    idea: "Draw three rectangles: one huge, one medium, one tiny. Decide what has earned the huge one before you decide what anything looks like.",
-    start: "Set a timer for two minutes and fill the boxes with words only. Swap two of them. Keep the better order.",
-    stranger: "Give the huge box to the thing you were going to put in the tiny one, and make it deserve the space.",
-    strangerStart: "Find the smallest, dullest detail in your brief and draw it filling the whole page." },
-  { stuck: "blank", brave: "safe", title: "Answer \"so what?\"",
-    idea: "Picture a tired stranger glancing at your {it} and saying \"so what?\" Make your answer the first thing they see.",
-    start: "Write five answers in under eight words each. Cross out any that could belong to someone else.",
-    stranger: "Put the \"so what?\" in the design itself, in their voice, and let the rest of your {it} win the argument.",
-    strangerStart: "Write the rude question at the top of a page and your calmest comeback directly under it." },
-  { stuck: "blank", brave: "safe", title: "Make the ugly one first",
-    idea: "Build the most obvious version of your {it} on purpose. It was going to follow you around all day anyway, and now you can argue with it.",
-    start: "Ten minutes, no undo. Then circle the one part that annoys you least and start again from there.",
-    stranger: "Build the obvious version, then hand it to an imaginary intern called Past You and leave notes. Be kind, but do not hold back.",
-    strangerStart: "Make the obvious one in five minutes and write three margin notes that begin with \"What if you just...\"" },
-  { stuck: "blank", brave: "weird", title: "Start from a smell",
-    idea: "Decide what your {it} would smell like, then choose every color and shape to match. Rain on concrete makes different decisions than burnt sugar.",
-    start: "Pick a smell. Write three colors, one texture and one typeface that belong to it.",
-    stranger: "Pick a smell nobody would put on a mood board, like a swimming pool changing room, and make it beautiful.",
-    strangerStart: "List five unglamorous smells. Take the one that made you wince and pull three colors out of it." },
-  { stuck: "blank", brave: "weird", title: "Give it a day job",
-    idea: "Imagine your {it} is a person with a job that has nothing to do with yours: a night baker, a lighthouse keeper, a piano tuner. Design it the way they would run things.",
-    start: "Choose the job. Write three rules that person lives by and turn one into a layout.",
-    stranger: "Your {it} was just fired from a night bakery, and today is its first day working for you. Let it be a bit too eager.",
-    strangerStart: "Write its first-day introduction, then design around the most awkward line." },
-  { stuck: "blank", brave: "weird", title: "Raid the kitchen drawer",
-    idea: "Pull one object from the messiest drawer you own and let its silhouette become the main shape in your {it}. A potato masher has better bones than most grids.",
-    start: "Go to the drawer. Trace the first thing you touch, fill it in solid, and try it at three sizes.",
-    stranger: "Take three objects from your messiest drawer and arrange them like a formal family portrait. That is your composition.",
-    strangerStart: "Line up three objects, photograph them from above, and trace the gaps between them." },
-  { stuck: "blank", brave: "weird", title: "Design for 4 a.m.",
-    idea: "Your {it} will only ever be seen at 4 a.m. by someone who cannot sleep. Decide what it should whisper, and what it should have the decency to leave out.",
-    start: "Dim your screen, write the one line that person needs, and set it as quietly as you can.",
-    stranger: "It is 4 a.m. and your {it} cannot sleep either. Show what it looks like when it thinks nobody is watching.",
-    strangerStart: "Draw your {it} off duty: what has it loosened, dropped or stopped pretending about?" },
-  { stuck: "blank", brave: "weird", title: "Start in the corner",
-    idea: "Leave the middle empty and begin in the bottom right corner, where nobody ever begins. Let the design grow until it has a reason to stop.",
-    start: "Put your most important element in that corner. Add one thing at a time, and only if it touches the last.",
-    stranger: "Fit the entire {it} into one corner, never leave it, and make the emptiness look expensive.",
-    strangerStart: "Draw a frame, mark off one ninth of it, and fit everything you have inside." },
-  { stuck: "blank", brave: "weird", title: "Translate a song",
-    idea: "Put on one song and draw it from left to right: loud parts big, quiet parts small, chorus repeated. That drawing is the structure of your {it}.",
-    start: "Play the song twice. Draw blocks on the first listen and name them on the second.",
-    stranger: "Use the hold music from the worst phone call of your life, and give it the dignity it never had.",
-    strangerStart: "Hum it. Draw the most irritating bit as a pattern and repeat it until it becomes lovely." },
-  { stuck: "blank", brave: "scare", title: "Hire a villain",
-    idea: "Your fiercest rival has just launched the {one} that ruins your week. Make theirs.",
-    start: "Write the announcement you would hate to read. Underline the line that hurts and design that.",
-    stranger: "Your rival made it and signed it with your name, just to be cruel. Make it so good you have to take the credit.",
-    strangerStart: "Write what your rival thinks you would never dare do. Do a rough version before you calm down." },
-  { stuck: "blank", brave: "scare", title: "One word, no backup",
-    idea: "Fill your {it} with a single enormous word and nothing else. If the word cannot hold the room alone, it is the wrong word.",
-    start: "List ten words that take a position. Set the scariest one so large it leaves the edge.",
-    stranger: "Fill your {it} with one enormous word, then show only the bottom half of it. People are astonishingly good at finishing things.",
-    strangerStart: "Set your word huge, cover the top half with a sheet of paper, and adjust until it can still just be read." },
-  { stuck: "blank", brave: "scare", title: "Open with the confession",
-    idea: "Lead with the truth everyone in the meeting has agreed not to mention. Set it large, set it beautifully, and then be charming about it.",
-    start: "Finish this in one breath: \"Honestly, the thing about this project is...\" Set that sentence at full size.",
-    stranger: "Make your {it} a signed apology for something it has not done yet, and is clearly looking forward to.",
-    strangerStart: "Write three lines starting with \"We regret to inform you\" and set the most cheerful one." },
-  { stuck: "blank", brave: "scare", title: "Design the wanted notice",
-    idea: "Treat your {it} as a fugitive. Show its face, list what it has done, offer a reward.",
-    start: "List three \"crimes\" your {it} commits against boring work. Turn the best one into the main line.",
-    stranger: "Turn your {it} into a wanted notice for the person looking at it. They are in this now.",
-    strangerStart: "Write a one-line accusation aimed at the viewer that they would secretly be proud of." },
-  { stuck: "blank", brave: "scare", title: "Delete the brief",
-    idea: "Lock the brief away and rebuild it from memory in one sentence. Whatever you forgot did not matter, so design only what survived.",
-    start: "Close the document. Write the sentence. No peeking until the sketch is finished.",
-    stranger: "Ask someone who has never read the brief to tell you what it says. Design their answer with total confidence.",
-    strangerStart: "Send a friend the project name only and ask what it is. Sketch the reply word for word." },
-  { stuck: "blank", brave: "scare", title: "Make it impossible",
-    idea: "Design a version of your {it} that breaks physics: forty meters tall, made of fog, audible from space. Then bring back the one part that still works on Monday.",
-    start: "Write three impossible specs. Draw one, then ask what it was really trying to say.",
-    stranger: "Design a version of your {it} that breaks physics. Then present it with a straight face, a timeline and a budget.",
-    strangerStart: "Give your impossible version a price, a delivery date and one very calm disclaimer." },
-  { stuck: "boring", brave: "safe", title: "Turn one thing up to ten",
-    idea: "Everything in your {it} is currently talking at the same volume. Pick one element and make it three times bigger, then let everything else sit down.",
-    start: "Duplicate your file. Scale one element by 300 percent and fix only what breaks.",
-    stranger: "Scale one element until it stops being readable and becomes scenery, then place one tiny perfect line on top.",
-    strangerStart: "Zoom one letter or shape until it fills the frame. Find the crop you would hang on a wall." },
-  { stuck: "boring", brave: "safe", title: "Find the one loud color",
-    idea: "Turn your whole {it} grey, then give a single color back to a single thing. It will behave as if it won a prize.",
-    start: "Desaturate everything. Try your color in three different places and keep the one that surprises you.",
-    stranger: "Turn everything grey and give the only color to something that does not deserve it, such as your smallest print. See who follows it there.",
-    strangerStart: "Color only the least important detail. Look away, look back, and notice where your eye lands." },
-  { stuck: "boring", brave: "safe", title: "Move the calm around",
-    idea: "The spacing is even, which is why it feels like a waiting room. Take half the space from one side and give all of it to the other.",
-    start: "Choose your two most separate elements and nudge them until they nearly touch. Put the leftover space above them.",
-    stranger: "Pile everything against one edge as if your {it} had braked suddenly.",
-    strangerStart: "Tilt your page in your head. Slide every element to where it would land, then tidy up only a little." },
-  { stuck: "boring", brave: "safe", title: "Swap the adjectives",
-    idea: "Write three words that describe your {it} today and replace the dullest with a word from a restaurant menu. \"Clean, modern, smoked\" gives you something to do.",
-    start: "Read any menu. Steal one adjective and change one texture, color or shape until it is true.",
-    stranger: "Describe your {it} with three words from a restaurant menu and no design words at all. You are now making something crisp, slow-cooked and slightly burnt.",
-    strangerStart: "Pick the three words, then make one change for each. Do not explain them to anyone." },
-  { stuck: "boring", brave: "safe", title: "Crop it like you mean it",
-    idea: "Nothing in your {it} touches the edge, so it feels like it is asking permission. Push your best element halfway out of the frame.",
-    start: "Take the strongest shape or image you have and try four brutal crops. Keep the one that feels a bit rude.",
-    stranger: "Show only the part people normally crop out: the elbow, the back, the underside, the cable.",
-    strangerStart: "Find the leftover area of your main image and make it the hero for ten minutes." },
-  { stuck: "boring", brave: "safe", title: "Add one human fingerprint",
-    idea: "Your {it} is spotless, and spotless is forgettable. Let one thing be visibly made by a hand: a drawn line, a torn edge, a crooked stamp.",
-    start: "Take a pen and draw one element badly, five times. Photograph the third one and drop it in.",
-    stranger: "Leave evidence of a whole person: a coffee ring, a crossed-out word, a note that says \"ask Mina about this\".",
-    strangerStart: "Print it or sketch it, use it as a coaster for ten minutes, and study the damage." },
-  { stuck: "boring", brave: "weird", title: "Give it a bad habit",
-    idea: "Interesting characters have flaws. Let your {it} hum, interrupt, exaggerate or refuse to sit straight, and do it consistently enough to be charming.",
-    start: "Choose one habit. Apply it in three places so that it reads as personality and not a mistake.",
-    stranger: "Give your {it} one bad habit and let it get worse from beginning to end, or from top to bottom, until it is barely holding together.",
-    strangerStart: "Draw the habit at three stages: polite, noticeable, out of hand. Use all three." },
-  { stuck: "boring", brave: "weird", title: "Swap the materials",
-    idea: "Remake one part of your {it} from something it has no business being made of: knitwear, jelly, wet cement, a school blazer.",
-    start: "Write your main element on one list and ten materials on another. Pick the pairing that makes you laugh and draw it.",
-    stranger: "Choose a material that is slowly failing, like melting butter or a leaning cake, and catch it mid-collapse.",
-    strangerStart: "Sketch your main element at noon in August, made entirely of butter." },
-  { stuck: "boring", brave: "weird", title: "Invite the wrong guest",
-    idea: "Put one element from a completely different party into your {it}: a racing stripe at a tea ceremony, a heraldic lion on a tax form. Let everyone else act normal.",
-    start: "Write down three worlds far from yours. Borrow one signature detail and place it without apology.",
-    stranger: "Put something from the wrong party into your {it} and make it the host. Everything that used to be normal now has to justify being there.",
-    strangerStart: "Scale your odd detail to fill half the space and shrink the sensible parts around it." },
-  { stuck: "boring", brave: "weird", title: "Hide a small reward",
-    idea: "Bury one lovely, pointless detail in your {it} that only one person in fifty will find. The fiftieth person will tell everyone.",
-    start: "Find the most ignored spot in your design. Leave a joke, a tiny drawing or a compliment there.",
-    stranger: "Hide something that argues with the rest of your {it}, like a small voice in the margins that has its own opinions.",
-    strangerStart: "Write one line of dissent for the smallest print you have. Keep it dry and keep it short." },
-  { stuck: "boring", brave: "weird", title: "Interrupt yourself",
-    idea: "Set up a pattern, repeat it until it is almost dull, then break it once with total commitment. Boredom is just an excellent setup.",
-    start: "Repeat one element eight times. Replace the sixth with something that clearly wandered in.",
-    stranger: "Set up a neat pattern, break it once, and let the interruption win. From that point on, everything in your {it} follows the intruder's rules.",
-    strangerStart: "Draw your row of eight, break the third one, and let the rest slowly turn into it." },
-  { stuck: "boring", brave: "weird", title: "Dress it for the wrong weather",
-    idea: "Your {it} is dressed for a mild Tuesday. Redesign it for a storm, a heatwave or the first snow, and let every element react.",
-    start: "Pick the weather. Ask of each element: does it shiver, melt, blow over or hide?",
-    stranger: "Give your {it} all the weather at once, one kind for each corner, with your message standing in the middle holding an umbrella.",
-    strangerStart: "Split a page into four climates. Drop the same element into each and draw what happens to it." },
-  { stuck: "boring", brave: "scare", title: "Remove the best part",
-    idea: "Take out the thing you are most proud of. It has been carrying the rest of your {it}, and the rest got lazy.",
-    start: "Save a copy, delete your favorite element, and fix the hole using only what is left.",
-    stranger: "Remove the best part of your {it} but leave an obvious gap, with a polite note saying where it used to be.",
-    strangerStart: "Cut your favorite element out along its outline. Write a five-word plaque for the empty shape." },
-  { stuck: "boring", brave: "scare", title: "Make it lose its temper",
-    idea: "Your {it} has been polite for weeks. Let it say what it thinks at full volume, in the largest type you own.",
-    start: "Write the angry version of your main message. Remove the swearing and keep the energy.",
-    stranger: "Make your {it} furious about something wonderfully trivial, like lukewarm tea or people who clap when planes land.",
-    strangerStart: "Choose a tiny injustice. Write one sentence of outrage and give it the full treatment." },
-  { stuck: "boring", brave: "scare", title: "Design the tabloid version",
-    idea: "Rebuild your {it} as the front page of a shameless newspaper: a screaming line, a ridiculous crop, a scandal in the corner. Keep whatever turns out to be better.",
-    start: "Write the scandal in six words. Give it half of the available space.",
-    stranger: "Your {it} is the scandal, and it has been photographed leaving a restaurant. Its spokesperson has declined to comment.",
-    strangerStart: "Write the blurry-photo caption and the spokesperson's denial. Lay out both." },
-  { stuck: "boring", brave: "scare", title: "Pick a fight with the grid",
-    idea: "Rotate the whole layout twelve degrees and forbid yourself from straightening it. Everything now has to earn its balance.",
-    start: "Rotate it. Fix only what is truly unreadable, and leave everything that is merely uncomfortable.",
-    stranger: "Keep rotating the layout until your {it} has no top. Make it work from all four sides, for four different moods.",
-    strangerStart: "Place one message on each edge, each facing outward, and spin the page like a dinner table." },
-  { stuck: "boring", brave: "scare", title: "Charge admission",
-    idea: "Pretend people must pay twenty dollars to look at your {it}. Find the point where they would ask for a refund and put something outrageous there.",
-    start: "Go through it as a paying customer. Mark the first yawn with an X and design only the X.",
-    stranger: "Imagine paying people to look at your {it}. Make the most gloriously difficult version, the kind people brag about surviving.",
-    strangerStart: "Write the badge someone earns for getting to the end. Design something that deserves the badge." },
-  { stuck: "boring", brave: "scare", title: "Blow up the tasteful bits",
-    idea: "List every choice you made because it was tasteful and reverse all of them at once. Something in the wreckage will be more alive than what you had.",
-    start: "Write five tasteful choices and the opposite of each. Build the opposites without fixing them.",
-    stranger: "Reverse every tasteful choice you made, then present the result as the most conservative option. Say \"timeless\" with a steady voice.",
-    strangerStart: "Make the opposite version and write one line defending it in the language of a very old bank." },
-  { stuck: "many", brave: "safe", title: "Hold a tiny funeral",
-    idea: "You have too many good ideas and nobody has told them that only one is coming with you. Say something kind about each, then bury all but one.",
-    start: "Write each idea on a scrap of paper. Read one kind sentence aloud for each and keep the one you cannot finish.",
-    stranger: "Let the dead ideas haunt the winner: each one is allowed to leave behind a single tiny detail.",
-    strangerStart: "Pick the winner. Take one color, one word and one shape from three of the departed." },
-  { stuck: "many", brave: "safe", title: "Pitch it to a grandmother",
-    idea: "Explain each idea for your {it} to an imaginary grandmother who is trying to watch her show. The one she understands before the ads end is the winner.",
-    start: "Say each idea aloud in one sentence. Anything that needs the word \"basically\" is out.",
-    stranger: "Your imaginary grandmother has notes on your {it}, and she is right. Add the change she would demand, however inconvenient.",
-    strangerStart: "Write her one blunt note on your best idea. Follow it completely." },
-  { stuck: "many", brave: "safe", title: "Give each idea a job title",
-    idea: "Your ideas are all applying to be the boss. Appoint one, make two of them assistants, and send the others a warm rejection.",
-    start: "Write the org chart: one boss, two assistants. If an assistant argues with the boss, let it go.",
-    stranger: "Promote the quietest idea and make the loudest one its assistant. Watch how quickly the loud one becomes useful.",
-    strangerStart: "Find the idea you keep skipping past. Sketch it as the boss with your favorite helping out." },
-  { stuck: "many", brave: "safe", title: "Use the taxi test",
-    idea: "You have one red light to tell a taxi driver about your {it}. Whichever idea you would use is the one, and everything else is a sequel.",
-    start: "Set a thirty-second timer and talk out loud. Write down the idea you reached for first.",
-    stranger: "A taxi driver heard your idea and is now telling the next passenger, badly. Design the version that survives being told twice by strangers.",
-    strangerStart: "Boil the idea down to four words. Change it until those four words cannot be misunderstood." },
-  { stuck: "many", brave: "safe", title: "Rank by regret",
-    idea: "Stop asking which idea is best. Ask which one would sting most if you saw somebody else make it next month.",
-    start: "Picture each idea in someone else's portfolio. Notice where your stomach drops and open that file.",
-    stranger: "Somebody else already made your best idea, and theirs is good. Design the bold answer that makes theirs look like the draft.",
-    strangerStart: "Imagine their version in detail for two minutes. List three things they were too careful to do." },
-  { stuck: "many", brave: "safe", title: "One idea, three sizes",
-    idea: "Your ideas may be the same idea in different coats. Find what they share and design that once, properly.",
-    start: "Write each idea in three words. Circle any word that turns up twice and begin with it.",
-    stranger: "Take the one thing all your ideas share and remove it. If your {it} is still standing, you have found a much stranger idea.",
-    strangerStart: "Name the common thread, forbid it, and sketch for ten minutes with what remains." },
-  { stuck: "many", brave: "weird", title: "Let two ideas get married",
-    idea: "Introduce the two ideas that have the least in common and design the household they would share. Keep the arguments, they are the good part.",
-    start: "Put all your ideas in a cup and draw two. Sketch one thing that needs both of them to make sense.",
-    stranger: "Two of your ideas got married, and this is the divorce. Split your {it} straight down the middle and let each side keep half the furniture.",
-    strangerStart: "Draw a line through the center. Give each idea one side and make them share exactly one element." },
-  { stuck: "many", brave: "weird", title: "Hold an auction",
-    idea: "Each idea costs you something real: color, space or words. Bid, and find out which idea you would go broke for.",
-    start: "You have ten coins. Spread them over your ideas, then give all ten to the leader and design it lavishly.",
-    stranger: "A mystery bidder has bought your favorite and taken it home. Make something magnificent out of the second-best lot.",
-    strangerStart: "Cross out your top choice for good. Spend its whole budget on the runner-up." },
-  { stuck: "many", brave: "weird", title: "Make them share an elevator",
-    idea: "All your ideas are trapped in an elevator. Design your {it} as the scene inside: who takes up space, who faces the wall, who presses every button.",
-    start: "Draw a small square and squeeze in every idea as a shape. The one with the best posture leads.",
-    stranger: "All your ideas are stuck in an elevator, and an hour has passed. Alliances have formed, so design your {it} as the scene inside.",
-    strangerStart: "Redraw the square after the hour: which ideas have merged, and which one is lying on the floor?" },
-  { stuck: "many", brave: "weird", title: "Ask a die",
-    idea: "Number your ideas one to six, roll, and commit for ten minutes. If the result disappoints you, congratulations, you have just learned which one you wanted.",
-    start: "Roll any die. Work on whatever it says, or on the one you were hoping for, but start now.",
-    stranger: "Roll a die once for the idea, once for its mood and once for its size. The die is art director today and takes no questions.",
-    strangerStart: "Make three lists of six. Roll three times and sketch the result without swapping anything." },
-  { stuck: "many", brave: "weird", title: "Build the shortlist sandwich",
-    idea: "Put your boldest idea in the middle and wrap it in two calm ones. People will try nearly anything if there is bread.",
-    start: "Label your ideas \"bread\" or \"filling\". Choose two breads and one filling and draw them stacked.",
-    stranger: "Use only your boldest ideas, all filling and no bread. Hold them together with one absurdly thin line and serve with confidence.",
-    strangerStart: "Stack your three loudest ideas and find the single line that keeps them from sliding apart." },
-  { stuck: "many", brave: "weird", title: "Send them to different planets",
-    idea: "Give each idea its own planet with its own gravity: on one everything sinks, on another everything drifts. Design your {it} for whichever planet you would move to.",
-    start: "Draw three circles. Give each an idea and a gravity, and place your main element accordingly.",
-    stranger: "Send your {it} on a tour of planets where gravity misbehaves, and let it come home with the wrong souvenirs.",
-    strangerStart: "Collect one odd rule from each planet and apply all three to a single sketch." },
-  { stuck: "many", brave: "scare", title: "Use all of them at once",
-    idea: "Everyone says pick one. Cram every idea into your {it} at full strength, then carve until it is a monument and not a yard sale.",
-    start: "Paste everything onto one canvas, overlapping. For ten minutes you may only delete.",
-    stranger: "Keep every single idea. Label each one like a specimen and present the whole beautiful pile-up as a collection.",
-    strangerStart: "Lay out all your ideas in a strict grid with tiny numbered captions. Dignify the chaos." },
-  { stuck: "many", brave: "scare", title: "Set a trap for the runner-up",
-    idea: "Make your {it} openly about the idea you rejected. Show it crossed out, in public, looking better than it should.",
-    start: "Put the rejected idea in the spotlight and cross it out with one confident line. See if it wins.",
-    stranger: "Let the rejected idea vandalise the winner overnight. You arrive in the morning and decide not to clean it up.",
-    strangerStart: "Print or duplicate your tidy version, then scribble the reject straight over the top." },
-  { stuck: "many", brave: "scare", title: "Bet on the embarrassing one",
-    idea: "One idea makes your ears go hot when you say it out loud. That one has a pulse, so design it as if it had already won an award.",
-    start: "Find the idea you have been calling \"a joke, but\". Remove the \"but\" and draw it seriously.",
-    stranger: "Take your most embarrassing idea and work out what makes it so. Do that part twice, larger, near the front.",
-    strangerStart: "Name the exact embarrassing bit in five words, then make it the main event." },
-  { stuck: "many", brave: "scare", title: "Let your enemy choose",
-    idea: "Hand your ideas to the person whose taste you trust least and make whichever one they hate. Strong dislike is a compass that happens to point backwards.",
-    start: "Imagine their face at each idea. Take the one with the worst grimace and make it louder.",
-    stranger: "Imagine a review from the person whose taste you trust least. Quote it inside your {it}, in large, proud type.",
-    strangerStart: "Write the most insulting six-word review you can. Set it like a five-star quote." },
-  { stuck: "many", brave: "scare", title: "Burn the shortlist",
-    idea: "Throw out every idea you have and give yourself ten minutes for a new one. The list was a very comfortable place to hide.",
-    start: "Put the list somewhere you cannot reach. Draw the first thing that arrives, before it can dress itself up.",
-    stranger: "Burn the shortlist, then show the ashes. Make your {it} about everything it nearly was and will not be.",
-    strangerStart: "List five things your {it} will never be. Design the list, not the thing." },
-  { stuck: "many", brave: "scare", title: "Make a contract with doom",
-    idea: "Pick one idea and write a contract saying you will show it to someone real by the end of today. Design it for that very short, very alarming future.",
-    start: "Text one person: \"Showing you something at five.\" Then open a file and choose fast.",
-    stranger: "Show your {it} to someone real while it is half finished, with the unfinished parts circled and labeled as features.",
-    strangerStart: "Sketch one idea to forty percent. Circle three gaps and give each a grand name." },
-  { stuck: "same", brave: "safe", title: "Describe it without the category",
-    idea: "Explain your {it} without naming what kind of thing it is. Whatever description is left is the part that belongs only to you.",
-    start: "Write three sentences with the obvious words banned. Design the strangest true one.",
-    stranger: "Describe it as the wrong category with full conviction, like a wine, a ferry route or a hotel. Then follow through.",
-    strangerStart: "Write a tasting note or a timetable for your {it}. Borrow its layout as well as its words." },
-  { stuck: "same", brave: "safe", title: "Take the swap test",
-    idea: "Mentally put a competitor's name on your {it}. Everything that still works belongs to them, so redesign only that.",
-    start: "Mark each element \"ours\" or \"anyone's\". Rework the biggest \"anyone's\" on the page.",
-    stranger: "Make your {it} so particular that swapping the name would be slightly alarming.",
-    strangerStart: "Write a detail so specific to this project that a rival would need to explain it to the police." },
-  { stuck: "same", brave: "safe", title: "Use an oddly exact number",
-    idea: "Everybody claims to be fast, loved and simple. Find one true, weirdly precise number and build your {it} around it.",
-    start: "Hunt for a real number: hours, steps, meters, cups of tea. Set it very large.",
-    stranger: "Choose the least impressive number you have and celebrate it as if it broke a record.",
-    strangerStart: "Find a humble true number, like the four people on the team, and give it fireworks in type." },
-  { stuck: "same", brave: "safe", title: "Steal from the next aisle",
-    idea: "Your references are all cousins, which explains the family resemblance. Take one structure from another field entirely, like train tickets, seed packets or sheet music.",
-    start: "Close every tab. Study one everyday object outside your field and copy its order of information.",
-    stranger: "Steal the structure and vocabulary of a train ticket, a seed packet or sheet music. Your {it} now has a platform, a sowing season or a tempo.",
-    strangerStart: "Pick the object and list five words it uses. Rename five parts of your {it} with them." },
-  { stuck: "same", brave: "safe", title: "Keep one local detail",
-    idea: "Generic things come from nowhere. Add one detail that could only come from the actual place, person or habit behind your {it}.",
-    start: "Write down what is on the desk, wall or street where this project lives. Use the third thing.",
-    stranger: "Make the whole {it} about one tiny local detail and let the main message be the footnote.",
-    strangerStart: "Choose the detail and draw it as a monument, with a small brass plate explaining the rest." },
-  { stuck: "same", brave: "safe", title: "Break one house rule",
-    idea: "Every field has rules nobody remembers choosing. List yours, break exactly one, and follow the rest so neatly that the break looks deliberate.",
-    start: "Write \"Every {one} has to...\" five times. Pick one and do the reverse.",
-    stranger: "Break your field's oldest rule and enforce its opposite, everywhere, like a brand new law with inspectors.",
-    strangerStart: "Write your new law as an official notice. Redraw one part of your {it} to comply with it." },
-  { stuck: "same", brave: "weird", title: "Raise it somewhere else",
-    idea: "Imagine your {it} grew up in another century or a very remote village and has never seen the current trends. It has manners, but they are not our manners.",
-    start: "Pick the place and time. List three things it would find normal and use one.",
-    stranger: "Your {it} has just arrived from another century, by boat, with one suitcase. Show what it packed and what it misunderstands.",
-    strangerStart: "Draw the contents of the suitcase as five simple shapes. Arrange them as your composition." },
-  { stuck: "same", brave: "weird", title: "Give it one obsession",
-    idea: "Memorable things care far too much about something small. Let your {it} be fixated on corners, Tuesdays, the color of soup, and never explain.",
-    start: "Choose the obsession. Sneak it into three places, with rising intensity.",
-    stranger: "Give your {it} one tiny obsession and let it take over. Your main message now has to be smuggled in around it.",
-    strangerStart: "Fill the space with the obsession and find the one gap where your message fits." },
-  { stuck: "same", brave: "weird", title: "Mishear the brief",
-    idea: "Read your brief aloud and deliberately mishear one key word. Fresh start becomes fish tart, and nobody else in your field has a fish tart.",
-    start: "Write the main phrase and five near-rhymes. Draw the most ridiculous one with a straight face.",
-    stranger: "Mishear one word of your brief and never correct it. Build the entire {it} on the misheard word and let people work it out.",
-    strangerStart: "Put the misheard word where the real one should go. Adjust everything around it to agree." },
-  { stuck: "same", brave: "weird", title: "Turn the trend inside out",
-    idea: "Name the trend your {it} accidentally joined, then show its back: the stitching, the tape, the bit that holds it up.",
-    start: "Name it in two words. Draw what it would look like from behind.",
-    stranger: "Write the trend you accidentally joined a warm obituary and make your {it} the reading of the will.",
-    strangerStart: "Decide what the trend left you: one color, one shape and one grudge. Use all three." },
-  { stuck: "same", brave: "weird", title: "Cast an animal",
-    idea: "Pick an animal nobody in your field uses, not a lion, not an owl, and design with its temperament and never its picture. Consider the tapir.",
-    start: "Choose the animal. Write how it enters a room and turn that into your opening move.",
-    stranger: "An animal is wearing a disguise and passing as your {it}. One small thing gives it away.",
-    strangerStart: "Design it normally, then add the single giveaway: a hoof, a nap schedule, a suspicious rustle." },
-  { stuck: "same", brave: "weird", title: "Let a child write the brief",
-    idea: "A nine-year-old would not ask for \"elevated\". They would ask for a trapdoor, a secret and a snack, so find a grown-up way to deliver all three.",
-    start: "Write down what counts as the trapdoor, the secret and the snack in your {it}. Sketch the trapdoor.",
-    stranger: "Your client is now nine years old, has the budget, and would like it to be a horse.",
-    strangerStart: "Find where the horse goes. There is always a place for the horse." },
-  { stuck: "same", brave: "scare", title: "Send your rivals a postcard",
-    idea: "Address your {it} directly to everyone it resembles. Thank them warmly for the inspiration and then leave the building.",
-    start: "Write the goodbye note in two sentences. Set it as the main message.",
-    stranger: "Invite your rivals in. Line up the lookalikes in your {it}, give yours a silly hat, and let people spot the difference.",
-    strangerStart: "Draw six identical simple versions of your idea. Do one unforgivable thing to the fifth." },
-  { stuck: "same", brave: "scare", title: "Ban your whole toolbox",
-    idea: "Your usual typeface, your usual colors and your usual layout are all on holiday. Whatever you make without them will at least not look like last time.",
-    start: "Write down your three favorite habits. Start a new file where all three are illegal.",
-    stranger: "Work only with tools you are bad at: the wrong hand, a stapler, a spreadsheet.",
-    strangerStart: "Open a spreadsheet, color in the cells, and make your main element from what you get." },
-  { stuck: "same", brave: "scare", title: "Do the unforgivable version",
-    idea: "List the things people in your field would tut at, then pick the one that makes the oldest expert put down their glasses.",
-    start: "Write five tut-worthy sins. Commit the third in full.",
-    stranger: "Commit your field's five worst sins at once, beautifully, and dedicate the result to its strictest expert.",
-    strangerStart: "Fit all five sins into one sketch. Spend your last two minutes on a sincere dedication." },
-  { stuck: "same", brave: "scare", title: "Become the exact opposite",
-    idea: "Write one sentence that describes everybody else in your field, then turn every word over. Build that, and let them explain themselves for once.",
-    start: "\"They are all light, friendly and round.\" Write yours, flip it, and pick one shape that proves the flip.",
-    stranger: "Flip everything your field agrees on, then exaggerate until your {it} seems to come from a rival species.",
-    strangerStart: "Take your flipped sentence and add \"extremely\" before each adjective. Draw the result." },
-  { stuck: "same", brave: "scare", title: "Sign it like a painting",
-    idea: "Things look alike when nobody admits to making them. Put a person in your {it}: a name, an opinion, a slightly unreasonable demand.",
-    start: "Write one line starting with \"I personally believe\". Give it the best spot you have.",
-    stranger: "Let the author of your {it} take over, with footnotes, second thoughts and one unresolved feud.",
-    strangerStart: "Add three footnotes to your design. The third must be about something else entirely." },
-  { stuck: "same", brave: "scare", title: "Design the forgery",
-    idea: "If yours looks like everyone else's, make the copy so blatant that it becomes the joke. Then change one detail so well that people forget the original.",
-    start: "Pick the cliché of your field and redraw it exactly. Spend the remaining time on one detail nobody saw coming.",
-    stranger: "Sell your {it} as a forgery: numbered, certified fake, with an expert statement confirming that it is worthless and lovely.",
-    strangerStart: "Write the certificate of inauthenticity. Make it look more expensive than the thing itself." },
-  { stuck: "hurt", brave: "safe", title: "Translate the feedback",
-    idea: "\"Make it pop\" is a feeling wearing the wrong words. Rewrite each comment as the worry underneath it, then design for the worry.",
-    start: "Take the harshest comment and finish this: \"They are afraid that...\" Fix that and only that.",
-    stranger: "Rewrite each comment as a line from a love letter by someone who is bad at love letters.",
-    strangerStart: "Turn the worst note into \"I adore you, but I never know where to look\". Now solve that." },
-  { stuck: "hurt", brave: "safe", title: "Fix the smallest true thing",
-    idea: "Somewhere in that feedback is one tiny point you already agreed with. Fix it first and your hands will remember that they are good at this.",
-    start: "Skip the big notes. Find the five-minute one, do it, and cross it off with a thick pen.",
-    stranger: "Fix the smallest note so thoroughly that it becomes the best part of your {it}. Let the big notes grow quietly nervous.",
-    strangerStart: "Take your five-minute fix and give it ten. Overdeliver on something absurdly small." },
-  { stuck: "hurt", brave: "safe", title: "Keep a museum of what worked",
-    idea: "Nobody mentioned the parts that were fine, because people rarely do. Put those parts alone on a fresh page and rebuild from there.",
-    start: "Copy every element that got no complaints into a new file. Look at how much is still standing.",
-    stranger: "Hang the parts nobody complained about like artworks, with little lights and far too much space, and let that be the new design.",
-    strangerStart: "Place your three survivors on an empty page. Give each one more room than seems reasonable." },
-  { stuck: "hurt", brave: "safe", title: "Ask the second question",
-    idea: "Feedback is usually a first draft too. Choose the comment that hurt most and find the kind, specific question that would make it useful.",
-    start: "Write one message: \"When you said that, which part did you notice first?\" Send it, and sketch while you wait.",
-    stranger: "Ask your {it} what it thinks of the feedback and write down its reply. It has been waiting to be consulted.",
-    strangerStart: "Write a four-line conversation with your design. Let it admit one thing it would change." },
-  { stuck: "hurt", brave: "safe", title: "Separate the pile",
-    idea: "Sort the notes into \"true\", \"taste\" and \"their bad morning\". Only the first pile gets your afternoon.",
-    start: "Draw three columns and give every note one home. Begin with the shortest note in \"true\".",
-    stranger: "Design a small ceremony for the notes that were only somebody's bad morning. Archive them with full honors and a stamp.",
-    strangerStart: "Invent the stamp. Draw it, use it on three notes, and then open the \"true\" column." },
-  { stuck: "hurt", brave: "safe", title: "Let it have a comeback",
-    idea: "Your {it} got knocked down, which is excellent story structure. Keep the idea, change only its posture, and send it back in standing straighter.",
-    start: "Pick the one element that looks apologetic. Make it larger, darker or simpler until it stops saying sorry.",
-    stranger: "Give it a full training montage: three versions, each visibly tougher, all of them shown together.",
-    strangerStart: "Sketch three small frames: down, training, back. Take the third one seriously." },
-  { stuck: "hurt", brave: "weird", title: "Frame the insult",
-    idea: "Take the sharpest phrase from the feedback and use it as your title, your theme or your starting shape. It hurts far less once it is well typeset.",
-    start: "Set the phrase in your most elegant type. Then change one word so that it works for you.",
-    stranger: "Sell the insult. Put it on an imaginary gift shop mug and design your {it} as the rest of the merchandise.",
-    strangerStart: "Sketch the mug, the tea towel and the tote. The best one contains your layout." },
-  { stuck: "hurt", brave: "weird", title: "Follow it too literally",
-    idea: "They said it felt cold, so give it a scarf. Obey one comment with such innocent precision that it turns into an idea.",
-    start: "Pick a note and draw the most literal response possible. Look for the part that accidentally works.",
-    stranger: "Obey every single note literally, all at once, and see what kind of creature walks out.",
-    strangerStart: "List the notes as body parts. Draw the creature and give it a kind face." },
-  { stuck: "hurt", brave: "weird", title: "Let the feedback be weather",
-    idea: "A storm passed through your {it}. Design how it looks the morning after: what blew away, what held, what is oddly shiny now.",
-    start: "Remove whatever the storm would have taken. Straighten only one thing.",
-    stranger: "Design from inside the storm, notes flying past, while your main message holds on to a lamp post.",
-    strangerStart: "Scatter the comments as fragments across the page. Anchor one calm element in the middle." },
-  { stuck: "hurt", brave: "weird", title: "Send it to a spa",
-    idea: "Your {it} has been through a lot. Strip away everything it is carrying to please somebody and see who comes out of the steam.",
-    start: "Remove one element for every comment you received. Stop when it finally exhales.",
-    stranger: "Your {it} came back from the spa a changed {one}, with new priorities and a linen shirt. It no longer does urgency.",
-    strangerStart: "Remove every shout, badge and deadline. Write one line it would say with its eyes closed." },
-  { stuck: "hurt", brave: "weird", title: "Design the peace offering",
-    idea: "Make a second, tiny thing that travels with your {it} and explains it gently to the person who did not get it. Then notice how much of it belonged in the original.",
-    start: "Write a three-line note to that person. Move the best line into the design.",
-    stranger: "Send your {it} out with a peace offering that is edible, plantable or suspiciously generous. A design with a biscuit attached is rarely rejected twice.",
-    strangerStart: "Pick the gift. Work out how it could be the main feature and not the bribe." },
-  { stuck: "hurt", brave: "weird", title: "Cast the critic",
-    idea: "Turn the person who gave the feedback into a small character with excellent shoes and firm opinions. Let them live in your {it} and point at things.",
-    start: "Draw them in five lines. Put them beside the part they disliked and see what they say.",
-    stranger: "Turn your critic into a character with a redemption arc: by the end of your {it}, they are humming.",
-    strangerStart: "Draw them twice, arms folded and then humming. Design whatever has to happen in between." },
-  { stuck: "hurt", brave: "scare", title: "Do it more",
-    idea: "They said it was too much, which means they noticed. Take the exact thing they flinched at and double it, so nobody can mistake it for an accident.",
-    start: "Find the \"too\" in your feedback: too big, too odd, too empty. Double it before lunch.",
-    stranger: "Triple the thing they said was too much, and make everything they did like whisper.",
-    strangerStart: "Take the \"too\" as far as your file allows. Shrink everything else to the size of a caption." },
-  { stuck: "hurt", brave: "scare", title: "Print the feedback on it",
-    idea: "Make the criticism part of the work: every note visible, in the open, neatly arranged. Nobody can heckle a thing that has already heckled itself.",
-    start: "Copy the three toughest notes, word for word, without any names. Lay them out as if they were praise.",
-    stranger: "Answer each piece of feedback in public, right there on your {it}, like a very composed press conference.",
-    strangerStart: "Write the three notes as questions. Reply to each in under six words and set the replies larger." },
-  { stuck: "hurt", brave: "scare", title: "Quit, on paper",
-    idea: "Write a spectacular resignation letter from the project, not to send, just to find out what you were being too careful about. Then design the thing the letter demands.",
-    start: "Five minutes of dramatic letter, no filter. Underline the first sentence that starts with \"I just wanted\".",
-    stranger: "Your {it} resigns, effective immediately, and has a few things to say on the way out.",
-    strangerStart: "Write its farewell speech in four lines. Design the exit, including the door." },
-  { stuck: "hurt", brave: "scare", title: "Present the wrong one proudly",
-    idea: "Make the version they warned you about, finish it properly and give it a grand name. You can still show the sensible one, but it will have to follow that act.",
-    start: "Name the forbidden version first, something with a \"The\" in it. Then spend nine minutes earning the name.",
-    stranger: "Show only the version they warned you about, and refer to the sensible one as \"the experimental direction\".",
-    strangerStart: "Write one slide that calls your wildest version \"the baseline\". Build toward that slide." },
-  { stuck: "hurt", brave: "scare", title: "Challenge it to a duel",
-    idea: "Put the version they want and the version you want side by side, armed, at dawn. Make each as strong as it can be, and let the honest winner walk home.",
-    start: "Split your page in two. Give each version five minutes and cheat for neither.",
-    stranger: "The version they want and the version you want fight a duel, miss, and shake hands. They become one enormous reckless {one} with two sets of opinions.",
-    strangerStart: "Overlap both versions completely. Keep every place where they clash and make it bigger." },
-  { stuck: "hurt", brave: "scare", title: "Thank them too much",
-    idea: "Dedicate your {it} to the feedback with the gratitude of an award speech that ignores the music. Sincerity at that volume is very hard to argue with.",
-    start: "Write the speech in three lines. Use the most over-the-top one as your main message.",
-    stranger: "Build an award for your harshest feedback, engrave it, and let your {it} be the ceremony.",
-    strangerStart: "Turn the harshest note into a trophy title: \"Best Use of Too Much Yellow\". Draw the trophy." },
+  { into: "food", feel: "useful", time: "evening", who: "all", name: "Fridge Court",
+    idea: "A tiny courtroom where three sad leftovers stand trial and a judge sentences them to become dinner.",
+    steps: ["Type three things that are about to go off",
+            "Bang the gavel to start the trial",
+            "Get a dinner that uses all three as the sentence"],
+    fun: "The judge always blames one ingredient for everything.",
+    stranger: { idea: "A tiny courtroom where your leftovers are the jury and you are on trial for what you did to the spinach.",
+                step3: "Plead guilty and get a dinner as your punishment",
+                fun: "The spinach takes the stand and cries." } },
+  { into: "food", feel: "useful", time: "weekend", who: ["me","friends","culture"], name: "Until It Looks Right",
+    idea: "A translator for family recipes that turns \"a handful\" and \"until it looks right\" into real amounts.",
+    steps: ["Type a vague line from a family recipe",
+            "Pour animated rice until it looks right to you",
+            "Save the real amount beside the original words"],
+    fun: "Pouring slowly and hearing a small voice say \"a bit more\".",
+    stranger: { idea: "A translator for family recipes that measures everything in relatives, so one auntie equals two cups.",
+                step3: "Save the amount in aunties, uncles and one strict grandmother",
+                fun: "Discovering that your soup needs three quarters of an uncle." } },
+  { into: "food", feel: "funny", time: "evening", who: "all", name: "Rate My Sandwich, Coward",
+    idea: "A deeply serious sandwich critic who reviews whatever you stack, in the voice of a man who has lost everything.",
+    steps: ["Drag fillings onto a slice of bread",
+            "Press the bell to call the critic",
+            "Read a dramatic review and a score out of eleven"],
+    fun: "He gives a perfect score only to plain butter, and weeps.",
+    stranger: { idea: "A sandwich critic who is himself a sandwich and takes every filling you choose very personally.",
+                step3: "Read his review, then watch him ask to be left alone",
+                fun: "He recognises his cousin in your ham." } },
+  { into: "food", feel: "funny", time: "weekend", who: ["friends","designers","strangers"], name: "Soup Weather",
+    idea: "A weather forecast where every city has soup instead of rain, delivered with total professional calm.",
+    steps: ["Pick a city on a small map",
+            "Watch the soup front roll in",
+            "Get a three day forecast and what to carry"],
+    fun: "The warning for scattered croutons by the evening.",
+    stranger: { idea: "A weather forecast for the inside of your fridge, with storms moving in from the back shelf.",
+                step3: "Get an evacuation notice for the yogurt",
+                fun: "A live reporter standing beside the cheese in a raincoat." } },
+  { into: "food", feel: "beautiful", time: "evening", who: "all", name: "Plate Garden",
+    idea: "A quiet studio where fruit slices bloom into patterns on an empty plate, like a kaleidoscope you could eat.",
+    steps: ["Choose two fruits and a plate",
+            "Drag to turn and repeat the slices into a pattern",
+            "Save the finished plate as a print"],
+    fun: "The moment one kiwi becomes a perfect flower.",
+    stranger: { idea: "A plate garden where the fruit keeps growing after you stop, and slowly takes over the table.",
+                step3: "Save the plate before the vines reach the edge",
+                fun: "A fig opening on its own while you were looking elsewhere." } },
+  { into: "food", feel: "beautiful", time: "weekend", who: ["culture","designers","me"], name: "Spice Atlas",
+    idea: "A map of your spice shelf where each jar opens into its own color, texture and place of origin.",
+    steps: ["Pick the spices you own from drifting jars",
+            "Tap a jar to pour its color across the screen",
+            "Collect the pours into one layered landscape"],
+    fun: "Turmeric spilling over the horizon like a sunrise.",
+    stranger: { idea: "An atlas of imaginary countries, each one made from a single spice with its own coastline and flag.",
+                step3: "Collect the countries and draw their borders in salt",
+                fun: "The peaceful treaty between Cumin and Coriander." } },
+  { into: "food", feel: "calming", time: "evening", who: "all", name: "Slow Kettle",
+    idea: "A kettle that takes exactly three minutes to boil and gives you nothing else to do but watch the steam.",
+    steps: ["Fill the kettle by holding the screen",
+            "Draw slow shapes in the steam with a finger",
+            "Hear it click off and see one kind line in the cup"],
+    fun: "Your drawing drifts upward and fades like real breath.",
+    stranger: { idea: "A kettle that boils only while you keep still, and politely goes cold the second you fidget.",
+                step3: "Sit still long enough and the cup says something kind",
+                fun: "The steam leans closer when you stop moving." } },
+  { into: "food", feel: "calming", time: "evening", who: ["me","friends","strangers"], name: "Dumpling Hour",
+    idea: "A silent evening of folding dumplings, one pleat at a time, until a whole bamboo steamer is full.",
+    steps: ["Tap to roll out a small circle of dough",
+            "Drag along the edge to make each pleat",
+            "Fill the steamer and lift the lid"],
+    fun: "The soft puff of steam when the lid comes off.",
+    stranger: { idea: "A silent evening of folding tiny worries into dumplings and steaming them until they go quiet.",
+                step3: "Lift the lid and find every worry has gone soft",
+                fun: "Reading a worry aloud and finding it smells of ginger." } },
+  { into: "food", feel: "game", time: "evening", who: "all", name: "Toast Roulette",
+    idea: "A one button game where you stop the toaster at the perfect shade, for customers who are far too specific.",
+    steps: ["Read an order such as \"the color of a good envelope\"",
+            "Hold to toast and let go at the right second",
+            "Slide it over and watch their face"],
+    fun: "One second between \"perfect\" and calling the fire brigade.",
+    stranger: { idea: "A one button game where the toast decides when it is ready, and you have to convince it to come out.",
+                step3: "Negotiate through the slot until it agrees",
+                fun: "The toast asks what exactly happens after breakfast." } },
+  { into: "food", feel: "game", time: "week", who: ["friends","designers","strangers","culture"], name: "Night Market Rush",
+    idea: "You run one tiny stall at a night market where hungry people order in drawings, not words.",
+    steps: ["Look at the doodle a customer holds up",
+            "Assemble the dish from six trays before the lantern dims",
+            "Earn coins and unlock odder customers"],
+    fun: "A child draws one confident circle and you have to guess.",
+    stranger: { idea: "You run a night market stall for ghosts, who order the last thing they remember eating.",
+                step3: "Serve it right and the ghost glows for a moment",
+                fun: "A ghost who only wants the smell of rain and buns." } },
+  { into: "music", feel: "useful", time: "evening", who: "all", name: "Name That Hum",
+    idea: "A little desk for the tune stuck in your head: tap its rhythm and it gives you a way to write it down.",
+    steps: ["Tap the rhythm on any key or on the glass",
+            "Drag the dots up and down until it sounds right",
+            "Play it back and keep it as a tiny card"],
+    fun: "Hearing the thing in your head come out of the speaker.",
+    stranger: { idea: "A lost and found for tunes, where a clerk files your hum beside others that were left on buses.",
+                step3: "Get a numbered ticket in case the tune comes back",
+                fun: "The clerk hums it wrong on purpose so you will fix it." } },
+  { into: "music", feel: "useful", time: "weekend", who: ["me","friends","designers"], name: "Playlist Tailor",
+    idea: "A tailor who measures your next hour and cuts a mood curve you can fill with your own songs.",
+    steps: ["Say what the hour is for and how long it lasts",
+            "Draw the energy as one line, from calm to wild",
+            "Drop your song names along the curve and copy the order"],
+    fun: "Seeing a boring commute turn into a shape with a peak.",
+    stranger: { idea: "A tailor who cuts a playlist for someone who is not you, such as your landlord or a nervous horse.",
+                step3: "Drop in songs and fit the horse one last time",
+                fun: "The tailor asks which leg the horse leads with." } },
+  { into: "music", feel: "funny", time: "evening", who: "all", name: "Hold Music Hero",
+    idea: "A phone line that never connects, where you conduct the hold music and keep a tired orchestra awake.",
+    steps: ["Pick up the receiver and hear the first bars",
+            "Wave your cursor to speed up, slow down or add drama",
+            "See how long you lasted and who fell asleep"],
+    fun: "Someone says \"your call is important\" and the violins laugh.",
+    stranger: { idea: "A phone line where the hold music is live, and the pianist has started asking about your day.",
+                step3: "Say goodbye to the pianist before anyone picks up",
+                fun: "Finally getting through and hanging up out of loyalty." } },
+  { into: "music", feel: "funny", time: "weekend", who: ["friends","strangers","culture"], name: "The Reluctant Choir",
+    idea: "A choir of twelve small faces who will sing anything you type, but not without visible regret.",
+    steps: ["Type a sentence that should never be sung",
+            "Tap each face to bring in its voice",
+            "Listen to the full performance and take a bow"],
+    fun: "The bass sighs before every single note.",
+    stranger: { idea: "A choir of kitchen objects who believe they are world famous and refuse to share the high notes.",
+                step3: "Hear the performance, then read the angry reviews they wrote themselves",
+                fun: "The colander demands a separate dressing room." } },
+  { into: "music", feel: "beautiful", time: "evening", who: "all", name: "Ink Piano",
+    idea: "A piano where each note drops a bloom of ink into water, so a short melody leaves a painting behind.",
+    steps: ["Play notes with your keyboard or by tapping",
+            "Hold a note to let its ink spread further",
+            "Freeze the water and save the picture"],
+    fun: "Two notes touching and making a third color.",
+    stranger: { idea: "A piano where the ink plays back, answering your melody with one it seems to remember.",
+                step3: "Freeze the water when the two melodies meet",
+                fun: "The ink finishes your phrase better than you did." } },
+  { into: "music", feel: "beautiful", time: "week", who: ["designers","culture","me"], name: "Woven Songs",
+    idea: "A loom that turns any rhythm into cloth, so you can see what a beat looks like when it is folded.",
+    steps: ["Tap out a beat for eight counts",
+            "Choose threads and watch the beat weave itself",
+            "Fold the cloth to hear it from another angle"],
+    fun: "Running a finger over the fabric and hearing it play.",
+    stranger: { idea: "A loom that weaves the songs of a place that never existed, along with who danced to them.",
+                step3: "Fold the cloth and meet one of the dancers",
+                fun: "A missing thread turns out to be a held breath." } },
+  { into: "music", feel: "calming", time: "evening", who: "all", name: "Rain With a Key",
+    idea: "A window in the rain where each drop is a soft note, and you choose which notes the clouds can use.",
+    steps: ["Pick a sky: blue hour, storm or early morning",
+            "Slide the rain from a drizzle to a downpour",
+            "Leave it playing and let the window fog up"],
+    fun: "Wiping the fog with your hand and hearing the music clear.",
+    stranger: { idea: "A window where it rains inside the room, very politely, and only on the piano.",
+                step3: "Leave it playing and watch the furniture start to float",
+                fun: "A chair drifts past, perfectly in tune." } },
+  { into: "music", feel: "calming", time: "weekend", who: ["me","friends","strangers"], name: "Lullaby Machine",
+    idea: "A bedside machine that builds a lullaby from three things that happened to you today.",
+    steps: ["Type three small moments from your day",
+            "Turn a brass key to wind them into a tune",
+            "Listen as it slows down and dims the lights"],
+    fun: "The last note takes a full ten seconds to land.",
+    stranger: { idea: "A bedside machine that sings your day back to you as if it had happened to a small bear.",
+                step3: "Listen until the bear falls asleep first",
+                fun: "The bear also had a difficult meeting." } },
+  { into: "music", feel: "game", time: "evening", who: "all", name: "Sneaky Metronome",
+    idea: "A tiny game of nerve: keep the beat after the metronome goes silent and see how far you drift.",
+    steps: ["Listen to four clicks",
+            "Keep tapping in silence for sixteen beats",
+            "See your drift drawn as a wobbling line"],
+    fun: "Being sure you were perfect, and being almost a second out.",
+    stranger: { idea: "A tiny game where the metronome lies to you, and you must decide when to stop believing it.",
+                step3: "See where you trusted it and where you should not have",
+                fun: "It says \"trust me\" exactly on the wrong beat." } },
+  { into: "music", feel: "game", time: "weekend", who: ["friends","designers","strangers"], name: "Elevator DJ",
+    idea: "You control the music in one elevator and must keep a changing crowd happy between floors.",
+    steps: ["See who steps in and what mood they carry",
+            "Mix three sliders before the doors open",
+            "Survive ten floors without an awkward silence"],
+    fun: "A wedding party and a man with a sad plant share a ride.",
+    stranger: { idea: "You control the music in an elevator that only goes to other decades.",
+                step3: "Survive ten decades and get home with your shoes",
+                fun: "The doors open on 1974 and somebody hands you a hat." } },
+  { into: "culture", feel: "useful", time: "evening", who: "all", name: "Untranslatable Shelf",
+    idea: "A shelf for words that only exist in one language, each kept in a small jar with a scene that explains it.",
+    steps: ["Add a word that has no neat translation",
+            "Pick colors and a one line scene for its jar",
+            "Turn the shelf and open jars at random"],
+    fun: "Opening a jar and recognising a feeling you never had a word for.",
+    stranger: { idea: "A shelf for words that do not exist yet but clearly should, donated by people who needed them.",
+                step3: "Turn the shelf and adopt a word for a week",
+                fun: "A word for waving back at someone who was not waving at you." } },
+  { into: "culture", feel: "useful", time: "weekend", who: ["culture","friends","me"], name: "How We Say Hello",
+    idea: "A pocket guide to greeting rituals, where you practice the bow, the hug or the three kisses before you travel.",
+    steps: ["Choose a place you know well and add its greeting",
+            "Drag two paper figures through the steps",
+            "Share it so someone else can practice"],
+    fun: "The figures bump noses when you get the timing wrong.",
+    stranger: { idea: "A guide to greeting rituals for beings you have not met, such as rivers, elevators and other people's cats.",
+                step3: "Share the ritual and practice with a real elevator",
+                fun: "The cat accepts your greeting after eleven minutes." } },
+  { into: "culture", feel: "funny", time: "evening", who: "all", name: "Auntie Approval Meter",
+    idea: "Hold up any life decision and three aunties rate it at once, loudly, from the same sofa.",
+    steps: ["Type a decision you have made",
+            "Press the doorbell to let the aunties in",
+            "Get a verdict, a comparison to your cousin and a snack"],
+    fun: "They disagree with each other and forget you are there.",
+    stranger: { idea: "Three aunties rate the decisions of famous kings, planets and historical disasters from the same sofa.",
+                step3: "Get their verdict on the moon, who never calls",
+                fun: "The moon is told it looks thin." } },
+  { into: "culture", feel: "funny", time: "weekend", who: ["culture","friends","designers"], name: "Museum of Our Junk Drawer",
+    idea: "A grand museum with marble floors that only displays things from your family's junk drawer.",
+    steps: ["Add an object and what everyone thinks it is for",
+            "Write its plaque with help from a pompous guide",
+            "Walk the hall and listen to the audio tour"],
+    fun: "The hushed room built around one unidentified key.",
+    stranger: { idea: "A museum of objects your family lost, each displayed as an empty case with very strong lighting.",
+                step3: "Walk the hall and leave a note for the missing scissors",
+                fun: "The gift shop sells the exact scissors." } },
+  { into: "culture", feel: "beautiful", time: "evening", who: "all", name: "Pattern Passport",
+    idea: "Stamp a passport with patterns inspired by places you love, each drawn from a few simple shapes.",
+    steps: ["Pick a place and three shapes that remind you of it",
+            "Turn, mirror and repeat them into a tile",
+            "Press it into the passport as a stamp"],
+    fun: "The heavy thump of the stamp and the ink bleeding a little.",
+    stranger: { idea: "A passport for places that exist only in family stories, stamped by a border guard who knew your grandfather.",
+                step3: "Press the stamp and hear the guard's version of the story",
+                fun: "He stamps one page twice \"for your mother\"." } },
+  { into: "culture", feel: "beautiful", time: "week", who: ["culture","me","designers"], name: "Letters From the Balcony",
+    idea: "An evening street of lit windows, each one opening on a short memory from someone in your community.",
+    steps: ["Click a dark window to claim it",
+            "Write a memory and choose its lamp and curtain",
+            "Watch the whole street light up at dusk"],
+    fun: "One window flickers, and you realise it is a television.",
+    stranger: { idea: "A street of windows where each memory has a neighbor who remembers it completely differently.",
+                step3: "Watch the neighbors argue softly across the street at dusk",
+                fun: "Both lights go off at the same time, on purpose." } },
+  { into: "culture", feel: "calming", time: "evening", who: "all", name: "Lantern River",
+    idea: "A slow river where each lantern carries one thing you want to remember about where you come from.",
+    steps: ["Write a few words and fold them into a lantern",
+            "Set it on the water and nudge it along",
+            "Watch it join the others around the bend"],
+    fun: "The lanterns gather by themselves where the river widens.",
+    stranger: { idea: "A slow river that flows backwards, returning lanterns that other people sent long ago.",
+                step3: "Pick one up, read it and send it on again",
+                fun: "A lantern arrives in handwriting you almost know." } },
+  { into: "culture", feel: "calming", time: "evening", who: ["culture","friends","strangers"], name: "Tea With a Stranger",
+    idea: "Sit at a table and pour tea for someone from another place, following their customs and not yours.",
+    steps: ["Choose who is sitting across from you",
+            "Pour, wait and pass the cup in the right order",
+            "Hear one small story when the cup is empty"],
+    fun: "Learning that the silence is part of it.",
+    stranger: { idea: "Pour tea for a historical figure who is late, tired and does not want to talk about it.",
+                step3: "Hear the one thing they never told anybody",
+                fun: "She takes four sugars and dares you to mention it." } },
+  { into: "culture", feel: "game", time: "evening", who: "all", name: "Proverb Mixer",
+    idea: "Half of one proverb is glued to half of another, and you have to pull them apart and match them again.",
+    steps: ["Read a wonderfully wrong proverb",
+            "Drag the halves to their real partners",
+            "Unlock where each one comes from"],
+    fun: "Deciding that the wrong version was wiser.",
+    stranger: { idea: "Invented proverbs from invented villages, and you must guess which one is secretly real.",
+                step3: "Unlock the village and its one terrible festival",
+                fun: "The real one is always the strangest." } },
+  { into: "culture", feel: "game", time: "week", who: ["culture","friends","designers"], name: "Festival in a Box",
+    idea: "Build a pocket festival on one street: hang the lights, choose the parade and keep the drummer awake.",
+    steps: ["Pick what the festival celebrates",
+            "Place stalls, lights and one unreasonable costume",
+            "Start the parade and keep the crowd smiling"],
+    fun: "The costume gets stuck at the corner every single time.",
+    stranger: { idea: "Build a festival for something nobody celebrates, such as the last day of a cold.",
+                step3: "Start the parade and invent the tradition everybody argues about",
+                fun: "The ceremonial throwing of the final tissue." } },
+  { into: "nature", feel: "useful", time: "evening", who: "all", name: "Which Window",
+    idea: "Tell it where your window faces and it shows how light will move across your room, and which plant would love it.",
+    steps: ["Point your window with a small compass",
+            "Drag the sun from morning to evening",
+            "Place a plant where it glows the longest"],
+    fun: "The patch of light crossing the floor like a slow cat.",
+    stranger: { idea: "Tell it where your window faces and it shows the room from the plant's point of view, complaints included.",
+                step3: "Place the plant and read its review of your curtains",
+                fun: "The fern describes your radiator as \"a bully\"." } },
+  { into: "nature", feel: "useful", time: "weekend", who: ["me","friends","strangers"], name: "Umbrella Odds",
+    idea: "A weather page that answers only one question, should you take the umbrella, by staging a tiny bet.",
+    steps: ["Tap the sky to say how it looks right now",
+            "Bet pebbles on dry or wet",
+            "Check back later and see how good your nose is"],
+    fun: "A pigeon bets against you and is usually right.",
+    stranger: { idea: "A weather page run entirely by pigeons, who take bets on rain and refuse to explain their methods.",
+                step3: "Check back later and settle up with the pigeon",
+                fun: "The pigeon leaves in a very small car." } },
+  { into: "nature", feel: "funny", time: "evening", who: "all", name: "Passive Aggressive Plants",
+    idea: "A windowsill of houseplants who send you short, wounded notes about how you have been treating them.",
+    steps: ["Choose a plant and give it a name",
+            "Water it, ignore it or play it a song",
+            "Open the note it left on the sill"],
+    fun: "\"I am fine. The light was lovely. In June.\"",
+    stranger: { idea: "A windowsill of plants who have started a union and presented you with a list of demands.",
+                step3: "Open the envelope and negotiate the terms",
+                fun: "The cactus demands less attention, in writing." } },
+  { into: "nature", feel: "funny", time: "weekend", who: ["friends","strangers","designers"], name: "Bird Gossip",
+    idea: "A field guide where each bird is identified by the rumor it spreads and not by its feathers.",
+    steps: ["Choose the bird that is sitting on the wire",
+            "Tap it to hear today's rumor",
+            "Follow the rumor along the wire until it changes"],
+    fun: "By the fifth bird, the rumor is about you.",
+    stranger: { idea: "A field guide to birds who are all pretending to be other birds, and one who is clearly a hat.",
+                step3: "Follow the rumor to the hat",
+                fun: "The hat denies everything." } },
+  { into: "nature", feel: "beautiful", time: "evening", who: "all", name: "Moth Lamp",
+    idea: "A single lamp in the dark that draws in paper moths, each one patterned by the way you move.",
+    steps: ["Switch on the lamp",
+            "Move slowly to call moths and quickly to scatter them",
+            "Pause them with their wings open and save the picture"],
+    fun: "One large moth lands exactly on your cursor.",
+    stranger: { idea: "A lamp that draws in small lost lights and not moths, and each one wants to be named.",
+                step3: "Name the last one and let it out of the window",
+                fun: "The brightest one was looking for you." } },
+  { into: "nature", feel: "beautiful", time: "week", who: ["me","designers","culture"], name: "Tide Loom",
+    idea: "A shoreline that weaves a new pattern in the sand with every wave, built from the wind you draw.",
+    steps: ["Draw the wind with one long line",
+            "Watch the tide pull it into ridges and shells",
+            "Walk the beach and keep one square of it"],
+    fun: "The wave erases your favorite and leaves something better.",
+    stranger: { idea: "A shoreline where the tide writes letters to the moon and you can read them before they wash away.",
+                step3: "Walk the beach and answer one before it goes",
+                fun: "The moon answers in seaweed." } },
+  { into: "nature", feel: "calming", time: "evening", who: "all", name: "Pocket Pond",
+    idea: "A small pond that lives on your desktop, where still water slowly attracts company.",
+    steps: ["Open the pond and leave it alone",
+            "Drop a pebble whenever you need a pause",
+            "Come back to see who has moved in"],
+    fun: "A frog arrives, and you did nothing to deserve it.",
+    stranger: { idea: "A small pond that is thinking about something, and lets one thought rise to the surface at a time.",
+                step3: "Come back and read what floated up",
+                fun: "The pond has been worried about you." } },
+  { into: "nature", feel: "calming", time: "weekend", who: ["me","strangers","friends"], name: "Moss Clock",
+    idea: "A clock with no numbers, where moss grows over a stone at the speed of your afternoon.",
+    steps: ["Set how long you want to be gone",
+            "Watch the first green dots appear on the stone",
+            "Return when the moss reaches the edge"],
+    fun: "Noticing that an hour has a texture.",
+    stranger: { idea: "A clock that grows backwards, clearing the moss until it uncovers something carved in the stone.",
+                step3: "Return when the carving is fully clear",
+                fun: "It is today's date, carved a very long time ago." } },
+  { into: "nature", feel: "game", time: "evening", who: "all", name: "Seed Slingshot",
+    idea: "Fling a seed across a windy hill and try to grow a tree exactly where a nervous squirrel wants it.",
+    steps: ["Pull back the seed and aim over the hill",
+            "Read the wind in the grass and let go",
+            "Watch it grow where it landed, right or wrong"],
+    fun: "The squirrel's polite face when you miss by a mile.",
+    stranger: { idea: "Fling a seed and grow whatever it feels like becoming, including doors, ladders and one small library.",
+                step3: "Watch what grows and find a use for it",
+                fun: "The squirrel applies for a library card." } },
+  { into: "nature", feel: "game", time: "week", who: ["friends","designers","strangers"], name: "Night Shift Forest",
+    idea: "You are the caretaker of a forest at night, matching each glowing pair of eyes to its owner.",
+    steps: ["Sweep a torch through the dark",
+            "Spot the eyes and listen for one sound",
+            "Name the animal before it slips away"],
+    fun: "Two pairs of eyes turn out to be one very wide owl.",
+    stranger: { idea: "You are caretaker of a forest where the trees swap places at night and hope you will not notice.",
+                step3: "Name the tree that moved before it freezes",
+                fun: "A birch, mid-step, pretending to be a birch." } },
+  { into: "feelings", feel: "useful", time: "evening", who: "all", name: "Say It Softer",
+    idea: "A drafting table for hard messages, where you turn a dial and see how the same sentence lands.",
+    steps: ["Write the blunt version nobody will see",
+            "Turn the dial from ice to warm bread",
+            "Copy the version you can stand behind"],
+    fun: "Finding the honest sentence hiding halfway round.",
+    stranger: { idea: "A drafting table for hard messages, tested first on a paper duck with a very expressive face.",
+                step3: "Copy the version that leaves the duck standing",
+                fun: "The duck sits down slowly." } },
+  { into: "feelings", feel: "useful", time: "weekend", who: ["me","friends","culture"], name: "Weather Report for Two",
+    idea: "Two people describe their mood as weather, and it suggests what kind of evening would suit both skies.",
+    steps: ["Each person paints a small patch of sky",
+            "Slide the two skies together",
+            "Get one gentle plan for the evening"],
+    fun: "A storm and a sunny spell make a surprisingly good rainbow.",
+    stranger: { idea: "Two people send their skies, and a tired weather presenter reports on the relationship live.",
+                step3: "Get the forecast and a warning about the dishes",
+                fun: "\"And back to you, if you two are still speaking.\"" } },
+  { into: "feelings", feel: "funny", time: "evening", who: "all", name: "Petty Complaints Bureau",
+    idea: "An official bureau with stamps, forms and long corridors for grievances too small to tell anyone.",
+    steps: ["File your tiny complaint on a very serious form",
+            "Take a number and wait in the corridor",
+            "Get an official ruling with a wax seal"],
+    fun: "The clerk gasps at how someone loaded the dishwasher.",
+    stranger: { idea: "A bureau where objects file complaints about you, and you have to answer at the counter.",
+                step3: "Sign the apology to your left shoe",
+                fun: "The shoe brought a lawyer." } },
+  { into: "feelings", feel: "funny", time: "weekend", who: ["friends","designers","strangers"], name: "Tiny Therapist Crab",
+    idea: "A crab under a rock listens to your problem and offers advice based only on crab experience.",
+    steps: ["Tell the crab what is wrong",
+            "Lift the rock when it has finished thinking",
+            "Receive its wisdom and one pebble"],
+    fun: "Every answer is somehow about moving sideways.",
+    stranger: { idea: "The crab has problems of its own today, and you have to be the therapist.",
+                step3: "Give the crab your wisdom and one pebble",
+                fun: "It pays you in sand and feels much better." } },
+  { into: "feelings", feel: "beautiful", time: "evening", who: "all", name: "Color of Today",
+    idea: "Mix one color that matches today and see it hang beside every other day you have mixed.",
+    steps: ["Pour in drops of how the day felt",
+            "Swirl until it looks true",
+            "Hang it on a long quiet wall of days"],
+    fun: "Stepping back and seeing your month as a gradient.",
+    stranger: { idea: "Mix a color for a day that has not happened yet, and hang it as a gentle request.",
+                step3: "Hang it at the far end of the wall and wait",
+                fun: "The day arrives slightly pinker than you asked." } },
+  { into: "feelings", feel: "beautiful", time: "week", who: ["me","culture","designers"], name: "The Unsent Room",
+    idea: "A dim room of floating envelopes for things you never sent, which glow a little when you pass.",
+    steps: ["Write something you never sent",
+            "Fold and seal it with a slow drag",
+            "Let it float among the others and turn off the lamp"],
+    fun: "The room gets brighter with every letter added.",
+    stranger: { idea: "A dim room where unsent letters have started writing answers to each other.",
+                step3: "Turn off the lamp and listen to them shuffle",
+                fun: "Two of the letters have fallen in love." } },
+  { into: "feelings", feel: "calming", time: "evening", who: "all", name: "Worry Balloon",
+    idea: "Breathe a worry into a balloon and decide how high it is allowed to go before you let it off the string.",
+    steps: ["Type the worry and hold to inflate it",
+            "Let out string with each slow breath",
+            "Cut it when it is small enough"],
+    fun: "It becomes a dot, and then it is just sky.",
+    stranger: { idea: "Breathe a worry into a balloon and watch it have a rather nice day without you.",
+                step3: "Cut the string and get a postcard from it",
+                fun: "\"The sea is lovely. I hardly think of you.\"" } },
+  { into: "feelings", feel: "calming", time: "evening", who: ["me","friends","strangers"], name: "Three Good Stones",
+    idea: "Stack three stones by the sea, each one named after something that went fine today.",
+    steps: ["Name something that went fine",
+            "Balance its stone on the last one with care",
+            "Listen to the sea until the stack settles"],
+    fun: "The tiny wobble before the third stone holds.",
+    stranger: { idea: "Stack three stones that are opinionated about their order and will quietly rearrange themselves.",
+                step3: "Listen to the sea while they settle their dispute",
+                fun: "The smallest one insists on being at the bottom." } },
+  { into: "feelings", feel: "game", time: "evening", who: "all", name: "Poker Face Eggs",
+    idea: "Six eggs each hide a feeling, and you have to spot who is about to crack.",
+    steps: ["Look closely at six very calm eggs",
+            "Ask one of them a harmless question",
+            "Catch the egg that cracks before time is up"],
+    fun: "It was the confident one, and it always is.",
+    stranger: { idea: "Six eggs each hide your feelings, and they have agreed not to tell you.",
+                step3: "Catch the egg that cracks and take the hint",
+                fun: "The egg says \"you know what this is about\"." } },
+  { into: "feelings", feel: "game", time: "weekend", who: ["friends","culture","strangers"], name: "Emotional Baggage Claim",
+    idea: "Suitcases circle a carousel, each holding a feeling, and you must return them to the right passengers.",
+    steps: ["Watch the bags circle and shake",
+            "Match the rattle to the person waiting",
+            "Clear the hall before the next flight lands"],
+    fun: "One bag purrs, and three people claim it.",
+    stranger: { idea: "Suitcases circle a carousel and choose their own owners, whether those people like it or not.",
+                step3: "Clear the hall and see which bag followed you home",
+                fun: "It is small, polite and full of last summer." } },
+  { into: "everyday", feel: "useful", time: "evening", who: "all", name: "Two Minute Wardrobe",
+    idea: "Turn a dial for the weather and your mood and it dresses a paper figure from clothes you really own.",
+    steps: ["Draw your real clothes as simple shapes",
+            "Turn the dial for weather and mood",
+            "Get one outfit and walk out of the door"],
+    fun: "The paper figure does a small, proud spin.",
+    stranger: { idea: "A paper figure picks your outfit based only on what your clothes think of each other.",
+                step3: "Get one outfit and an apology from the scarf",
+                fun: "The blazer refuses to be seen with those socks." } },
+  { into: "everyday", feel: "useful", time: "weekend", who: ["friends","me","strangers"], name: "Where Did I Park",
+    idea: "A tiny map for remembering ordinary places, drawn with a finger in under ten seconds.",
+    steps: ["Doodle the street and drop a pin",
+            "Add one silly landmark you will remember",
+            "Open it later and follow your own drawing"],
+    fun: "Trusting a landmark labeled \"angry dog, nice hat\".",
+    stranger: { idea: "A tiny map that remembers how you felt at each place and routes you around the bad ones.",
+                step3: "Open it later and take the kindest way home",
+                fun: "It adds six minutes to avoid one conversation." } },
+  { into: "everyday", feel: "funny", time: "evening", who: "all", name: "Excuse Vending Machine",
+    idea: "Put in a coin, choose your crime and receive one believable excuse and one magnificent one.",
+    steps: ["Pick what you are late for",
+            "Insert a coin and press a button",
+            "Take your two excuses from the tray"],
+    fun: "The magnificent one always involves a goose.",
+    stranger: { idea: "A vending machine that gives excuses to other people, and you have to decide whether to believe them.",
+                step3: "Take the excuse from the tray and give your ruling",
+                fun: "The goose turns up in person to confirm it." } },
+  { into: "everyday", feel: "funny", time: "weekend", who: ["friends","designers","strangers"], name: "Epic Laundry",
+    idea: "A film trailer generator that turns your dullest chore into the event of the summer.",
+    steps: ["Type the chore and who it is about",
+            "Pick a mood: war, romance or haunted house",
+            "Watch the trailer with captions and thunder"],
+    fun: "\"This Sunday. One man. Every single sock.\"",
+    stranger: { idea: "A film trailer for the chore's point of view, in which you are the monster.",
+                step3: "Watch the trailer and read the furious reviews",
+                fun: "The basket whispers \"they are coming back\"." } },
+  { into: "everyday", feel: "beautiful", time: "evening", who: "all", name: "Commute Collage",
+    idea: "Turn the way you travel each day into a layered paper landscape that changes with the hour.",
+    steps: ["List five things you pass every day",
+            "Slide each one forward or back in the scene",
+            "Drag the sun and watch the paper light change"],
+    fun: "The boring bus stop looks heroic at sunset.",
+    stranger: { idea: "Turn your commute into a landscape where one thing moves each night, just enough to bother you.",
+                step3: "Drag the sun and find what has moved",
+                fun: "The bus stop is now facing you." } },
+  { into: "everyday", feel: "beautiful", time: "week", who: ["culture","me","designers"], name: "Balcony Orchestra",
+    idea: "A street of balconies where laundry, kettles and radios become a slow visual symphony.",
+    steps: ["Place everyday things on the balconies",
+            "Tap each one to give it a rhythm",
+            "Let the whole building play from dusk to dark"],
+    fun: "A bedsheet lifts in the wind and conducts everyone.",
+    stranger: { idea: "A street of balconies where the building is the instrument and the neighbors are only the notes.",
+                step3: "Let the building play and find out what it wants",
+                fun: "It is asking for the top floor to come home." } },
+  { into: "everyday", feel: "calming", time: "evening", who: "all", name: "Bubble Wrap Forecast",
+    idea: "An endless sheet of bubble wrap where each pop reveals one word of a small, reassuring sentence.",
+    steps: ["Press any bubble you like",
+            "Keep popping while words appear underneath",
+            "Read the finished sentence and get a fresh sheet"],
+    fun: "The last bubble is always the biggest one.",
+    stranger: { idea: "An endless sheet of bubble wrap that pops you back, very gently, when you seem tense.",
+                step3: "Read the sentence it was working on about you",
+                fun: "It leaves one bubble unpopped, for later." } },
+  { into: "everyday", feel: "calming", time: "weekend", who: ["me","friends","strangers"], name: "The Last Tram",
+    idea: "Ride an empty tram through a sleepy city, with warm windows and no stop you have to get off at.",
+    steps: ["Choose the weather outside the glass",
+            "Tap the bell to dim the lights a little more",
+            "Ride until the city runs out"],
+    fun: "The driver hums and does not turn around.",
+    stranger: { idea: "Ride an empty tram that visits places you have lived, in the wrong order, without comment.",
+                step3: "Ride until it reaches a street you forgot",
+                fun: "Your old kitchen light is still on." } },
+  { into: "everyday", feel: "game", time: "evening", who: "all", name: "Awkward Hallway",
+    idea: "Two people meet in a hallway and step the same way forever, unless you can break the pattern.",
+    steps: ["Walk toward a stranger in a narrow hall",
+            "Step left or right at the same moment as them",
+            "Get past before the politeness meter fills up"],
+    fun: "On the tenth try you both bow and give up.",
+    stranger: { idea: "Two people meet in a hallway that keeps getting longer because neither wants to be rude.",
+                step3: "Get past, or settle down and start a small town",
+                fun: "There is now a mayor of the hallway." } },
+  { into: "everyday", feel: "game", time: "weekend", who: ["friends","designers","strangers"], name: "Eggs on Top",
+    idea: "You have one shopping bag, twelve badly shaped groceries and a queue that has started to sigh.",
+    steps: ["Grab items as they slide down the belt",
+            "Turn and pack them so the eggs survive",
+            "Lift the bag and hope for the best"],
+    fun: "The person behind you says \"take your time\" and means it as a threat.",
+    stranger: { idea: "You are the groceries, and you must arrange yourselves before the human gets involved.",
+                step3: "Hold on while the bag is lifted",
+                fun: "The eggs give a short speech before the end." } },
 ];
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -538,36 +629,39 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 /* idea card */
 #card { --thing: clamp(116px, min(25vh, 44vw), 224px); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: calc(58px + var(--thing) * .22) 20px 18px; }
 .card {
-  --edge: #F4A9B8; position: relative; width: min(100%, 420px); height: min(100%, 640px);
+  --edge: #F4A9B8; position: relative; width: min(100%, 420px); height: min(100%, 730px);
   border: 1.5px solid var(--edge); border-radius: 26px; background: #FAF9FB;
   box-shadow: 0 30px 70px -30px rgba(70, 50, 70, .28), 0 4px 14px -6px rgba(70, 50, 70, .1);
   padding: 0 clamp(22px, 6.5vw, 36px) 14px; display: flex; flex-direction: column; text-align: center;
 }
 #thing { width: var(--thing); height: var(--thing); margin: calc(var(--thing) * -.33) auto 0; display: block; flex: none; }
-.words { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; transition: opacity 240ms; }
-.card.busy #idea { display: none; }
+.words { --k: 1; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; transition: opacity 240ms; }
+.words > div { margin: auto 0; }
+.words.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
+.words.end { -webkit-mask-image: none; mask-image: none; }
 .words.swap { opacity: 0; }
-.words h2 { font-size: clamp(27px, 4.7vh, 38px); text-wrap: balance; }
-#idea { margin-top: clamp(8px, 1.7vh, 16px); font-size: clamp(16px, 2.35vh, 18.5px); line-height: 1.45; text-wrap: pretty; }
-.first { margin-top: clamp(10px, 2.3vh, 22px); padding-top: clamp(10px, 2.1vh, 20px); border-top: 1px solid var(--line); }
-.first h3 { font-size: clamp(17px, 2.5vh, 20px); margin-bottom: 4px; }
-.first p { font-size: clamp(15px, 2.1vh, 17px); line-height: 1.42; text-wrap: pretty; }
+.words h2 { font-size: calc(36px * var(--k)); text-wrap: balance; }
+#idea { margin-top: calc(10px * var(--k)); font-size: calc(18px * var(--k)); line-height: 1.42; text-wrap: pretty; }
+.words section { margin-top: calc(14px * var(--k)); padding-top: calc(12px * var(--k)); border-top: 1px solid var(--line); text-align: left; }
+.words h3 { font-size: calc(20px * var(--k)); margin-bottom: calc(5px * var(--k)); }
+.words section p, #steps span { text-wrap: pretty; }
+.words section p, #steps { font-size: calc(16.5px * var(--k)); line-height: 1.38; }
+#steps { list-style: none; padding: 0; counter-reset: s; }
+#steps li { counter-increment: s; display: flex; gap: 10px; padding: calc(1.5px * var(--k)) 0; }
+#steps li::before { content: counter(s); font: italic 400 1em/1.38 var(--serif); font-variant-numeric: lining-nums; color: var(--plum); width: .7em; flex: none; }
+#source { font-size: 12.5px; line-height: 1.3; margin-top: 8px; }
 .main { display: flex; gap: 10px; margin-top: 12px; }
-.btn { flex: 1; min-height: 48px; padding: 0 8px; border-radius: 99px; border: 1px solid var(--plum); color: var(--plum); font-size: 16px; font-weight: 400; white-space: nowrap; transition: background 200ms, box-shadow 200ms; }
+.btn { flex: 1; min-height: 48px; padding: 0 8px; border-radius: 99px; border: 1px solid var(--plum); color: var(--plum); font-size: 16px; font-weight: 400; white-space: nowrap; font-size: 15.5px; transition: background 200ms, box-shadow 200ms; }
+#copy { flex: 1.35; }
 .btn.fill { background: var(--plum); color: #fff; box-shadow: 0 10px 22px -12px rgba(90, 42, 74, .7); }
 @media (hover: hover) { .btn:hover { background: rgba(90, 42, 74, .07); } .btn.fill:hover { background: #6b3459; } }
 .minor { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
 .minor button { min-width: 88px; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 13px; line-height: 1.3; }
 .minor [aria-pressed=true] { color: var(--plum); font-weight: 400; }
 .minor [aria-pressed=true] svg .f { fill: currentColor; }
-#clock { font: italic 400 clamp(38px, 7vh, 54px)/1.1 var(--serif); font-variant-numeric: tabular-nums lining-nums; margin-top: 10px; }
-#clockNote { font-size: 14px; }
-
-@media (max-height: 680px) and (max-width: 559px) {
-  #card { --thing: 104px; padding: 76px 12px 10px; } .card { padding: 0 18px 6px; }
-  .words h2 { font-size: 24px; } #idea { font-size: 15.5px; line-height: 1.36; margin-top: 6px; }
-  .first { margin-top: 8px; padding-top: 7px; } .first h3 { margin-bottom: 1px; } .first p { font-size: 15px; line-height: 1.34; }
-  .main { margin-top: 6px; } .minor { margin-top: 2px; }
+@media (max-height: 740px) and (max-width: 559px) {
+  #card { --thing: 88px; padding: 72px 12px 8px; } .card { padding: 0 18px 6px; }
+  .main { margin-top: 6px; } .minor { margin-top: 0; } #source { margin-top: 4px; }
 }
 
 /* saved */
@@ -582,22 +676,20 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 #list span { font-size: 15px; }
 #list .none { padding: 22px 0; }
 
-@media (max-height: 520px) and (min-width: 560px) {
+@media (max-height: 700px) and (min-width: 700px), (max-height: 520px) and (min-width: 560px) {
+  .card { width: min(100%, 860px) !important; }
   .ask > div { max-width: 760px; }
   .ask { padding-top: 52px; padding-bottom: 14px; }
   .ask h2 { font-size: 34px; margin-bottom: 14px; }
   .ask ul { columns: 2; column-gap: 40px; }
   .ask li { break-inside: avoid; }
   #card { padding: 54px 20px 10px; }
-  .card { width: min(100%, 760px); display: grid; grid-template: 1fr auto / 200px 1fr; column-gap: 24px; padding: 8px 26px 8px 20px; text-align: left; }
-  #thing { width: 190px; height: 190px; margin: 0; align-self: center; }
-  .words h2 { font-size: 25px; }
-  #idea { font-size: 15.5px; margin-top: 6px; }
-  .first { margin-top: 8px; padding-top: 8px; }
-  .first p { font-size: 15px; }
+  .card { width: min(100%, 760px); display: grid; grid-template: minmax(0, 1fr) auto / 170px minmax(0, 1fr); column-gap: 24px; padding: 8px 26px 8px 20px; text-align: left; }
+  #thing { width: 150px; height: 150px; margin: 0; align-self: center; }
   .foot { grid-column: 1 / 3; display: flex; align-items: center; gap: 14px; }
   .main { flex: 1; margin: 0; } .minor { margin: 0; gap: 0; } .minor button { min-width: 74px; }
-  #clock { margin: 0; font-size: 34px; } #timer { display: flex; align-items: center; gap: 12px; }
+  #source { text-align: left; }
+  .words > div { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 30px; } .words h2, #idea { grid-column: 1 / 3; } .words h2 { font-size: calc(30px * var(--k)); }
   .word { font-size: 21px; } .hint { bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -618,7 +710,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
   <rect x="72" y="356" width="56" height="52" rx="10" fill="#8d8088"/>
 </svg>
 
-<div id="progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i></div>
+<div id="progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i></i></div>
 <header id="bar">
   <button class="icon off" id="back" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
   <span class="gap"></span>
@@ -629,29 +721,33 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 <main>
   <section class="screen" id="start"><h1 class="word" tabindex="-1">Unstuck</h1>
     <button id="begin"><span class="hint">Tap to begin</span></button></section>
-  <section class="screen ask" id="make"></section>
-  <section class="screen ask" id="stuck"></section>
-  <section class="screen ask" id="brave"></section>
+  <section class="screen ask" id="who"></section>
+  <section class="screen ask" id="feel"></section>
+  <section class="screen ask" id="into"></section>
+  <section class="screen ask" id="time"></section>
   <section class="screen" id="machine">
     <h2 class="word" tabindex="-1">Unstuck</h2>
     <button id="handle" aria-label="Turn the handle"></button>
-    <p class="hint" id="turnHint">Turn the handle, or tap it</p></section>
+    <p class="hint" id="turnHint" role="status">Turn the handle, or tap it</p></section>
   <section class="screen" id="roll"><h2 class="sr" tabindex="-1">A capsule is rolling out</h2></section>
   <section class="screen" id="card">
     <article class="card">
       <canvas id="thing" aria-hidden="true"></canvas>
       <div class="words" id="words">
-        <h2 id="title" tabindex="-1"></h2>
-        <p id="idea"></p>
-        <div class="first"><h3>Start here</h3><p id="first"></p></div>
+        <div>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="idea"></p>
+          <section><h3>How it works</h3><ol id="steps"></ol></section>
+          <section><h3>The fun part</h3><p id="fun"></p></section>
+        </div>
       </div>
       <div class="foot">
-        <div id="timer" hidden><p id="clock" role="timer">10:00</p><p id="clockNote" aria-live="polite"></p></div>
-        <div class="main"><button class="btn fill" id="go10">Start 10 minutes</button><button class="btn" id="again">Try another</button></div>
+        <p id="source"></p>
+        <div class="main"><button class="btn fill" id="copy">Copy build prompt</button><button class="btn" id="again">Try another</button></div>
         <div class="minor">
           <button id="stranger" aria-pressed="false" aria-label="Make it stranger"><svg class="i" viewBox="0 0 24 24"><path d="M12 12c0-1.200 1.800-1.200 1.800.3 0 2.200-4.300 2.200-4.300-.6 0-3.800 7-3.800 7 .8 0 5.200-9.700 5.200-9.700-.9 0-6.700 12.500-6.600 12.500 1"/></svg>Stranger</button>
-          <button id="keep" aria-pressed="false" aria-label="Keep this idea"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M7 4h10v16l-5-4-5 4z"/></svg><span>Keep</span></button>
-          <button id="shot" aria-label="Save as image"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 19.500h15"/></svg>Image</button>
+          <button id="keep" aria-pressed="false" aria-label="Save this idea"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M7 4h10v16l-5-4-5 4z"/></svg><span>Save</span></button>
+          <button id="shot" aria-label="Download as image"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 19.500h15"/></svg>Image</button>
         </div>
       </div>
     </article></section>
@@ -842,11 +938,8 @@ function startGL() {
     tongue: up(block(.70, .07, .36, .09, .03, 8)),
     slip: up(block(.62, .02, .8, .05, .008)), quad: up({ v: [-1,0,-1,0,1,0, 1,0,-1,0,1,0, 1,0,1,0,1,0, -1,0,1,0,1,0], ix: [0,1,2,0,2,3] }),
     // parts for the little objects on the card
-    phone: up(block(1.12, .17, 2.2, .24, .06, 10)), screen: up(block(1.0, .02, 2.08, .19, .008, 10)), pill: up(block(1, .05, .16, .08, .02)), tile: up(block(.4, .05, .4, .1, .02)),
-    hero: up(block(.84, .05, .7, .1, .02)), win: up(block(2.5, .12, 1.8, .16, .045)), winIn: up(block(2.4, .02, 1.4, .1, .008)), pane: up(block(1.05, .05, .8, .08, .02)),
-    sheet: up(block(1.5, .03, 2.05, .02, .01)), rail: up(disc(.05, 1.66, .02)), coin: up(disc(.5, .04, .015)), ring: up(torus(.52, .15)),
-    slab: up(block(2.0, .3, 2.0, .46, .1, 12)), carton: up(block(1.4, 1.7, 1.0, .06, .03)), cartLid: up(block(1.5, .42, 1.1, .08, .04)), label: up(block(.86, .02, .7, .06, .008)), band: up(block(1.43, .2, 1.03, .06, .02)),
-    cover: up(block(1.2, .07, 1.66, .06, .03)), page: up(block(1.1, .06, 1.54, .04, .02)),
+    sheet: up(block(1.5, .05, 1.5, .05, .02)), rail: up(disc(.05, 1.66, .02)), coin: up(disc(.5, .04, .015)), ring: up(torus(.52, .15)), pill: up(block(1, .05, .16, .08, .02)),
+    cup: up(disc(.62, 1.3, .08)), hoop: up(torus(1, .045)), rim: up(torus(1, .06)),
   };
   shadowTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
   gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 1024, 1024);
@@ -1024,42 +1117,43 @@ function machineParts() {
 }
 
 function objectParts(kind, ci, t) {
-  const A = COL[ci], B = COL[(ci + 1) % 6], C = COL[(ci + 3) % 6], s = [];
-  const spin = at(M.rx(.1 + Math.sin(t * .7) * .04), M.ry(-.42 + Math.sin(t * .55) * .3));
+  const A = COL[ci], B = COL[(ci + 1) % 6], C = COL[(ci + 3) % 6], LEAF = hex("#86C4A4"), s = [];
+  const spin = at(M.rx(.16 + Math.sin(t * .7) * .04), M.ry(-.42 + Math.sin(t * .55) * .3));
   const add = (mesh, m, c, o) => s.push(part(mesh, at(spin, m), c, { shine: .3, ...o }));
-  const flat = (mesh, x, y, z, c, w = 1, h = 1, o) => add(mesh, at(M.move(x, y, z), face, M.size(w, 1, h)), c, o);
-  if (kind === "app") {
-    flat("phone", 0, 0, 0, GREY, 1, 1, { type: 3 }); flat("screen", 0, 0, .085, A, 1, 1, { shine: .12 });
-    flat("hero", 0, .42, .1, WHITE); add("ball", at(M.move(0, .44, .14), M.size(.2, .2, .1)), B, { shine: .1 });
-    flat("pill", -.12, -.1, .1, WHITE, .6, .8); flat("pill", -.22, -.29, .1, WHITE, .4, .8);
-    flat("tile", -.22, -.66, .1, C); flat("tile", .22, -.66, .1, B); flat("pill", 0, .93, .09, PLUM, .26, .45);
-  } else if (kind === "website") {
-    flat("win", 0, 0, 0, A); flat("winIn", 0, -.13, .06, WHITE, 1, 1, { shine: .5 });
-    [0, 1, 2].forEach(i => add("ball", at(M.move(-1.05 + i * .15, .73, .06), M.size(.045, .045, .03)), i ? WHITE : PLUM));
-    flat("pane", .5, -.13, .08, B); add("ball", at(M.move(.5, -.13, .12), M.size(.24, .24, .12)), WHITE, { shine: .1 });
-    flat("pill", -.62, .18, .08, PLUM, .75, .9); flat("pill", -.68, -.05, .08, GREY, .62, .6); flat("pill", -.74, -.22, .08, GREY, .5, .6); flat("pill", -.8, -.48, .08, C, .38, 1.1);
-  } else if (kind === "poster") {
-    flat("sheet", 0, 0, 0, A); for (const y of [1.04, -1.04]) add("rail", at(M.move(0, y, .01), M.rz(Math.PI / 2)), GREY, { type: 3 });
-    flat("coin", .12, .3, .04, B, 1, 1); flat("coin", -.3, -.02, .06, WHITE, .6, .6); flat("coin", .42, -.12, .08, PLUM, .3, .3);
-    flat("pill", -.2, -.6, .03, PLUM, .8, .9); flat("pill", -.34, -.8, .03, WHITE, .52, .6);
-  } else if (kind === "logo") {
-    flat("slab", 0, 0, 0, A, 1, 1, { shine: .15 }); add("ring", at(M.move(-.14, .08, .2), face), WHITE, { shine: .12 });
-    add("ball", at(M.move(.42, -.42, .24), M.size(.27, .27, .27)), PLUM, { shine: .08 });
-  } else if (kind === "packaging") {
-    const turnBox = M.ry(-.25), a2 = (m, x, c, o) => add(m, at(turnBox, x), c, o);
-    a2("carton", M.move(0, -.2, 0), A, { shine: .5 }); a2("cartLid", M.move(0, .72, 0), WHITE, { shine: .45 }); a2("band", M.move(0, -.82, 0), B, { shine: .5 });
-    a2("label", at(M.move(0, -.08, .505), face), WHITE); a2("coin", at(M.move(0, .02, .52), face, M.size(.34, 1, .34)), PLUM); a2("pill", at(M.move(0, -.29, .5), face, M.size(.46, 1, .5)), GREY);
-  } else {
-    for (const d of [-1, 1]) { const w = at(M.ry(-d * .42), M.move(d * .6, 0, 0)), a2 = (m, x, y, z, c, sx = 1, sz = 1) => add(m, at(w, M.move(x, y, z), face, M.size(sx, 1, sz)), c);
-      a2("cover", 0, 0, -.05, A); a2("page", -d * .03, 0, .01, WHITE);
-      if (d < 0) { a2("pane", 0, .26, .035, B, .8, .9); a2("pill", -.14, -.3, .03, PLUM, .5, .7); a2("pill", -.06, -.47, .03, GREY, .66, .5); }
-      else { a2("tile", -.22, .4, .035, C); a2("tile", .24, .4, .035, B); a2("pane", .01, -.25, .035, A, .82, .82); } }
+  const orb = (x, y, z, r, c, o) => add("ball", at(M.move(x, y, z), M.size(r, r, r)), c, { shine: .1, ...o });
+  if (kind === "food") { // a bowl with something good in it
+    const y = .12; add("bottom", at(M.move(0, y, 0), M.size(1, .92, 1)), A, { shine: .1 }); add("rim", M.move(0, y, 0), A, { shine: .1 }); add("coin", at(M.move(0, -.8, 0), M.size(.9, 3, .9)), A);
+    add("ball", at(M.move(0, y - .02, 0), M.size(.95, .32, .95)), WHITE, { shine: .6 });
+    orb(-.38, .42, .3, .26, B); orb(.12, .48, .42, .22, C); orb(.02, .5, -.12, .28, PLUM); orb(-.5, .4, -.25, .2, LEAF);
+    for (const d of [0, .17]) add("rail", at(M.move(.62 + d, .72, -.05), M.rz(-.62), M.size(.9, 1, .9)), GREY, { type: 3 });
+  } else if (kind === "music") { // a record leaving its sleeve
+    add("sheet", at(M.move(-.3, 0, -.06), face, M.size(1.12, 1, 1.12)), A, { shine: .45 });
+    const x = .42; add("coin", at(M.move(x, 0, .02), face, M.size(1.56, 1.4, 1.56)), PLUM, { shine: .12 });
+    for (const r of [.7, .58, .46]) add("hoop", at(M.move(x, 0, .045), face, M.size(r, .12, r)), PLUM, { shine: .08 });
+    add("coin", at(M.move(x, 0, .05), face, M.size(.6, 1.2, .6)), B); orb(x, 0, .08, .05, WHITE);
+    add("pill", at(M.move(-.78, -.62, -.02), face, M.size(.45, 1, .6)), WHITE);
+  } else if (kind === "culture") { // a paper lantern
+    add("ball", at(M.move(0, .1, 0), M.size(.86, .74, .86)), A, { shine: .5, extra: .12 });
+    for (const y of [-.5, -.25, 0, .25, .5]) { const r = .865 * Math.sqrt(1 - (y / .74) ** 2); add("hoop", at(M.move(0, .1 + y, 0), M.size(r, .4, r)), B, { shine: .4 }); }
+    for (const y of [.84, -.64]) add("coin", at(M.move(0, y, 0), M.size(.72, 2.6, .72)), PLUM);
+    add("ring", at(M.move(0, 1.03, 0), face, M.size(.26, .26, .26)), GREY, { type: 3 }); add("rail", at(M.move(0, -.86, 0), M.size(.6, .28, .6)), PLUM); orb(0, -.98, 0, .1, C); add("rail", at(M.move(0, -1.12, 0), M.size(1.1, .16, 1.1)), B);
+  } else if (kind === "nature") { // a plant in its pot
+    add("cup", at(M.move(0, -.62, 0), M.size(.88, .62, .88)), A, { shine: .35 }); add("cup", at(M.move(0, -.26, 0), M.size(1, .17, 1)), A, { shine: .35 }); add("coin", at(M.move(0, -.14, 0), M.size(1.06, 1, 1.06)), PLUM, { shine: .9 });
+    for (const [turnY, lean, len] of [[.3, .62, .66], [2.2, .7, .6], [4.1, .6, .64], [1.2, .28, .8], [3.4, .22, .72], [5.3, .8, .52]]) add("ball", at(M.move(0, -.16, 0), M.ry(turnY), M.rz(lean), M.move(0, len * .95, 0), M.size(.2, len, .08)), LEAF, { shine: .28 });
+    orb(.02, 1.06, .02, .15, B);
+  } else if (kind === "feelings") { // a soft heart
+    for (const d of [-1, 1]) add("ball", at(M.move(d * .3, -.02, 0), M.rz(d * -.66), M.move(0, .1, 0), M.size(.54, .92, .42)), A, { shine: .09 });
+    orb(.86, .72, .2, .17, B); orb(-.92, -.5, .15, .12, C); orb(.7, -.72, .1, .09, PLUM);
+  } else { // a mug, for everyday life
+    add("ring", at(M.move(.7, -.05, 0), face, M.size(.72, .72, .8)), A, { shine: .14 }); add("cup", at(M.move(0, -.05, 0), M.size(1.12, 1.12, 1.12)), A, { shine: .14 });
+    add("hoop", at(M.move(0, .67, 0), M.size(.64, .9, .64)), WHITE, { shine: .14 }); add("coin", at(M.move(0, .675, 0), M.size(1.2, .8, 1.2)), PLUM, { shine: .08 });
+    add("hoop", at(M.move(0, -.5, 0), M.size(.695, 1.3, .695)), B, { shine: .3 }); orb(-.06, -.02, .66, .13, WHITE);
   }
   return s;
 }
 function drawObject(target, kind, ci, t, px) {
   const g = target.getContext("2d"), n = Math.min(px, stage.width, stage.height); if (target.width !== px) target.width = target.height = px; g.clearRect(0, 0, px, px);
-  if (!gl) { g.fillStyle = PASTEL[ci]; g.beginPath(); const w = { app: .4, website: .8, poster: .5, logo: .6, packaging: .55, portfolio: .8 }[kind] * px, h = { app: .8, website: .56, poster: .72, logo: .6, packaging: .7, portfolio: .5 }[kind] * px; g.roundRect((px - w) / 2, (px - h) / 2, w, h, px * .05); g.fill(); g.fillStyle = "#5A2A4A"; g.beginPath(); g.arc(px / 2, px / 2, px * .08, 0, TAU); g.fill(); return; }
+  if (!gl) { g.fillStyle = PASTEL[ci]; g.beginPath(); g.arc(px / 2, px / 2, px * .33, 0, TAU); g.fill(); g.fillStyle = "#5A2A4A"; g.beginPath(); g.arc(px / 2, px / 2, px * .08, 0, TAU); g.fill(); return; }
   render(objectParts(kind, ci, t), camera([0, 0, 0], 8, 0, .06, .36, 1), [0, 0, n, n], [0, 0, 0], 2.2);
   g.drawImage(stage, 0, stage.height - n, n, n, 0, 0, px, px);
 }
@@ -1073,7 +1167,7 @@ function aim() {
   return camera(view.t, view.d, view.yaw, view.pitch, FOV, as);
 }
 function resize() {
-  W = innerWidth; Hh = innerHeight; const d = Math.min(devicePixelRatio || 1, 2); stage.width = Math.round(W * d); stage.height = Math.round(Hh * d); dirty = true; placeHandle();
+  W = innerWidth; Hh = innerHeight; const d = Math.min(devicePixelRatio || 1, 2); stage.width = Math.round(W * d); stage.height = Math.round(Hh * d); dirty = true; placeHandle(); if (now === "card") fit();
 }
 function placeHandle() {
   const h = $("handle"); let x = W / 2, y, r;
@@ -1083,18 +1177,23 @@ function placeHandle() {
   h.style.left = x + "px"; h.style.top = y + "px"; h.style.width = h.style.height = Math.max(56, r * 2) + "px";
 }
 
-/* ---------- what is remembered on this device ---------- */
-const Store = { get(k, d) { try { return JSON.parse(localStorage.getItem("unstuck." + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("unstuck." + k, JSON.stringify(v)); } catch (e) {} } };
-let kept = Store.get("kept", []).filter(k => IDEAS.some(i => i.title === k.title)), seen = Store.get("seen", {});
-Sound.off = Store.get("mute", false);
-
 /* ---------- questions ---------- */
 const ASK = {
-  make: ["What are you making?", { app: "App", website: "Website", poster: "Poster", logo: "Logo", packaging: "Packaging", portfolio: "Portfolio" }],
-  stuck: ["Where are you stuck?", { blank: "Blank page", boring: "It looks boring", many: "Too many ideas", same: "It looks like everyone else's", hurt: "The feedback hurt" }],
-  brave: ["How brave are you?", { safe: "Play it safe", weird: "A little weird", scare: "Scare my manager" }],
+  who: ["Who is it for?", { me: "Just me", friends: "Friends and family", designers: "Other designers", culture: "My culture or community", strangers: "Total strangers" }],
+  feel: ["How should it feel?", { useful: "Useful", funny: "Funny", beautiful: "Beautiful", calming: "Calming", game: "Like a game" }],
+  into: ["What are you into?", { food: "Food", music: "Music", culture: "Culture", nature: "Nature", feelings: "Feelings", everyday: "Everyday life" }],
+  time: ["How long do you have?", { evening: "One evening", weekend: "A weekend", week: "A week" }],
 };
-const ORDER = ["start", "make", "stuck", "brave", "machine", "roll", "card"], picked = {};
+
+/* ---------- what is remembered on this device ---------- */
+const Store = { get(k, d) { try { return JSON.parse(localStorage.getItem("unstuck." + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("unstuck." + k, JSON.stringify(v)); } catch (e) {} } };
+const words = (s, max) => typeof s === "string" && s.trim() !== "" && s.length <= max, three = (a, max) => Array.isArray(a) && a.length === 3 && a.every(s => words(s, max));
+const isIdea = o => o && typeof o === "object" && words(o.name, 60) && words(o.idea, 300) && three(o.steps, 150) && words(o.fun, 200);
+let saved = Store.get("saved", []), past = Store.get("past", []), seen = Store.get("jar", []);
+saved = Array.isArray(saved) ? saved.filter(k => isIdea(k) && ["who", "feel", "into", "time"].every(q => Object.hasOwn(ASK[q][1], k[q]))) : []; past = Array.isArray(past) ? past : []; seen = Array.isArray(seen) ? seen : [];
+Sound.off = Store.get("mute", false);
+
+const ORDER = ["start", "who", "feel", "into", "time", "machine", "roll", "card"], picked = {};
 let fadeEnd = 0, started = false, now = "", busy = false, current = null, dirty = true, later = [];
 const wait = (ms, f) => later.push(setTimeout(f, ms));
 
@@ -1108,21 +1207,22 @@ const mark = id => $(id).querySelectorAll("button").forEach(b => b.setAttribute(
 
 function show(name) {
   document.body.classList.remove("mouse");
-  later.forEach(clearTimeout); later = []; busy = false; stopTimer();
+  later.forEach(clearTimeout); later = []; busy = false;
+  if (name !== "roll") want = null;
   now = name; const n = ORDER.indexOf(name), hasMachine = ["start", "machine", "roll"].includes(name);
   document.querySelectorAll("main .screen").forEach(s => { const on = s.id === name; s.classList.toggle("on", on); s.inert = !on; });
   stage.classList.toggle("on", hasMachine); $("plain").classList.toggle("on", hasMachine && !gl);
-  $("progress").firstElementChild.style.transform = `scaleX(${n / 6})`; $("progress").setAttribute("aria-valuenow", n);
+  $("progress").firstElementChild.style.transform = `scaleX(${n / 7})`; $("progress").setAttribute("aria-valuenow", n);
   $("bar").classList.toggle("home", name === "start"); if (name === "card") fadeEnd = performance.now() + 700;
   $("back").classList.toggle("off", name === "start" || name === "roll"); $("savedLink").classList.toggle("off", name !== "start" && name !== "card");
   if (ASK[name]) mark(name);
-  if (name === "start" || name === "machine") { low = 0; if (out) { refill(); out = null; } turnGoal = turn = 0; from = 0; lastClick = 0; spun = false; auto = false; $("turnHint").style.opacity = 1; $("turnHint").textContent = "Turn the handle, or tap it"; placeHandle(); }
+  if (name === "start" || name === "machine") { low = 0; if (out) { refill(); out = null; } turnGoal = turn = 0; from = 0; lastClick = 0; spun = false; auto = false; ready = null; thinking = 0; $("turnHint").style.opacity = 1; $("turnHint").textContent = "Turn the handle, or tap it"; placeHandle(); }
   const f = name === "start" ? $("begin") : name === "machine" ? $("handle") : $(name).querySelector("[tabindex='-1']");
   if (started) f.focus({ preventScroll: true }); started = true; dirty = true;
 }
-$("begin").onclick = () => { Sound.wake(); Sound.tap(); show("make"); };
+$("begin").onclick = () => { Sound.wake(); Sound.tap(); show("who"); };
 $("back").onclick = goBack;
-function goBack() { const n = ORDER.indexOf(now); if (busy || now === "roll" || n < 1) return; Sound.tap(); if (now === "card" && current.fromSaved) return show("start"); show(now === "card" ? "brave" : ORDER[n - 1]); }
+function goBack() { const n = ORDER.indexOf(now); if (busy || now === "roll" || n < 1 || now === "machine" && spun) return; Sound.tap(); if (now === "card" && current.fromSaved) return show("start"); show(now === "card" ? "time" : ORDER[n - 1]); }
 
 /* ---------- the handle ---------- */
 let grab = null, auto = false, spun = false, from = 0, lastClick = 0, moved = 0;
@@ -1132,10 +1232,19 @@ $("handle").onpointermove = e => { if (grab === null || spun || auto) return; co
 let dragged = false;
 $("handle").onpointerup = $("handle").onpointercancel = () => { dragged = moved > .15; grab = null; if (!spun && !auto && Math.abs(turnGoal) > .3) $("turnHint").textContent = "Keep turning"; };
 $("handle").onclick = () => { if (dragged) { dragged = false; return; } if (spun || auto || now !== "machine") return; Sound.wake(); auto = true; if (calm.matches) { Sound.click(); turnGoal = turn = TAU; checkTurn(); } };
-function checkTurn() { if (Math.abs(turnGoal) >= TAU - .02 && !spun) { spun = true; auto = false; grab = null; turnGoal = Math.sign(turnGoal) * TAU; $("turnHint").style.opacity = 0; $("back").classList.add("off"); if (calm.matches) letGo(); } }
+function checkTurn() { if (Math.abs(turnGoal) >= TAU - .02 && !spun) { spun = true; auto = false; grab = null; turnGoal = Math.sign(turnGoal) * TAU; $("turnHint").style.opacity = 0; $("back").classList.add("off"); think(); } }
+
+/* ---------- thinking: the capsules tumble until an idea is ready ---------- */
+let ready = null, thinking = 0, asked = 0, want = null; // want = the card to make stranger, if any
+async function think() {
+  const id = thinking = ++asked, twist = want; want = null;
+  wait(700, () => { $("turnHint").textContent = "Thinking"; $("turnHint").style.opacity = 1; });
+  const found = await askAI(picked, !!twist, twist) || (twist && twist.jar ? stranger(twist) : fromJar(!!twist));
+  if (thinking === id) ready = found;
+}
 
 function letGo() { // a full turn is done: one capsule drops through the floor of the tank
-  if (out) return; Sound.clunk();
+  if (out) return; thinking = 0; later.forEach(clearTimeout); later = []; $("turnHint").style.opacity = 0; Sound.clunk();
   const c = caps.reduce((a, b) => b.p[1] * 2 - b.p[2] * .5 < a.p[1] * 2 - a.p[2] * .5 ? b : a); caps.splice(caps.indexOf(c), 1); quiet = 0;
   out = { c, fall: 0, start: [...c.p], t: -1, open: 0, past: 0, hit: 0 };
   if (calm.matches) { stage.classList.remove("on"); wait(260, () => { out.fall = 1; out.t = PATH.time; out.open = 1; low = 1; show("roll"); Sound.pop(); wait(1500, reveal); }); }
@@ -1143,68 +1252,146 @@ function letGo() { // a full turn is done: one capsule drops through the floor o
 }
 function refill() { caps.push(cap(0, TANK.y1 - R0 - .02, 0, out.c.c)); quiet = 0; if (calm.matches) { Sound.hold = true; for (let i = 0; i < 500; i++) step(1 / 200); Sound.hold = false; } }
 
-/* ---------- picking an idea: nothing repeats until every match has been seen ---------- */
-function nextIdea() {
-  const key = picked.stuck + "-" + picked.brave, all = IDEAS.filter(i => i.stuck === picked.stuck && i.brave === picked.brave);
-  let done = (seen[key] || []).filter(t => all.some(i => i.title === t)), left = all.filter(i => !done.includes(i.title));
-  if (!left.length) { const last = done[done.length - 1]; done = []; left = all.filter(i => i.title !== last); }
-  const pick = left[Math.floor(Math.random() * left.length)]; seen[key] = [...done, pick.title]; Store.set("seen", seen); return pick;
+/* ---------- where ideas come from: the AI first, then the jar ---------- */
+let aiOff = location.protocol === "file:"; // no function to call when the file is simply opened
+const NAME = /^[\p{L}\p{N} '&!?.,:-]{1,60}$/u;
+async function askAI(answers, strange, on) {
+  if (aiOff) return null;
+  const names = past.filter(p => typeof p === "string" && NAME.test(p) && (!on || p !== on.name)).slice(on ? -9 : -10); if (on && NAME.test(on.name)) names.push(on.name);
+  const { who, feel, into, time } = answers, stop = new AbortController(), limit = setTimeout(() => stop.abort(), 14000);
+  try {
+    const r = await fetch("api/idea", { method: "POST", headers: { "Content-Type": "application/json" }, signal: stop.signal, body: JSON.stringify({ who, feel, into, time, stranger: strange, past: names }) });
+    if ([404, 405, 501, 503].includes(r.status)) aiOff = true; // not set up here: stop asking until the next visit
+    if (!r.ok) return null;
+    const o = await r.json(); if (!isIdea(o) || !three(o.screens, 300) || !words(o.look, 400) || !words(o.interaction, 400)) return null;
+    return { name: o.name, idea: o.idea, steps: o.steps, fun: o.fun, screens: o.screens, look: o.look, interaction: o.interaction, who, feel, into, time, strange, ai: true, base: on };
+  } catch (e) { return null; } finally { clearTimeout(limit); }
 }
-const fill = (s, make) => s.replace(/\{it\}/g, make).replace(/\{one\}/g, make === "packaging" ? "package" : make);
-function reveal() { current = { idea: nextIdea(), make: picked.make, color: out ? out.c.c : 0, strange: false }; paint(); show("card"); }
-function paint() {
-  const { idea, make, color, strange } = current; $("title").textContent = idea.title;
-  $("idea").textContent = fill(strange ? idea.stranger : idea.idea, make); $("first").textContent = fill(strange ? idea.strangerStart : idea.start, make);
-  document.querySelector(".card").style.setProperty("--edge", PASTEL[color]);
-  $("stranger").setAttribute("aria-pressed", strange); syncKeep(); objT = 0; dirty = true;
-}
-const same = k => k.title === current.idea.title && k.make === current.make && k.strange === current.strange;
-function syncKeep() { const on = kept.some(same); $("keep").setAttribute("aria-pressed", on); $("keep").lastElementChild.textContent = on ? "Kept" : "Keep"; $("savedLink").textContent = kept.length ? `Saved (${kept.length})` : "Saved"; }
-$("again").onclick = () => { Sound.tap(); if (current.fromSaved) { picked.make = current.make; picked.stuck = current.idea.stuck; picked.brave = current.idea.brave; } show("machine"); };
-$("stranger").onclick = () => { Sound.wake(); Sound.tap(); current.strange = !current.strange; $("stranger").setAttribute("aria-pressed", current.strange); $("words").classList.add("swap"); setTimeout(() => { paint(); $("words").classList.remove("swap"); $("say").textContent = $("idea").textContent + " Start here: " + $("first").textContent; }, 240); };
-$("keep").onclick = () => { Sound.wake(); Sound.tap(); if (kept.some(same)) kept = kept.filter(k => !same(k)); else kept.unshift({ title: current.idea.title, make: current.make, strange: current.strange, color: current.color }); Store.set("kept", kept); syncKeep(); };
 
-/* ---------- ten minutes ---------- */
-let timer = null, ends = 0, left = 0;
-const TEN = 600;
-const clockText = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-function tick() { const s = Math.max(0, Math.ceil((ends - Date.now()) / 1000)); left = s; $("clock").textContent = clockText(s); document.title = clockText(s) + " Unstuck";
-  if (s === 0) { clearInterval(timer); timer = null; Sound.chime(); $("clockNote").textContent = "Time. Look what you made."; $("go10").textContent = "Another 10"; document.title = "Unstuck"; } }
-function stopTimer() { clearInterval(timer); timer = null; left = 0; $("timer").hidden = true; document.querySelector(".card").classList.remove("busy"); $("clockNote").textContent = ""; $("go10").textContent = "Start 10 minutes"; document.title = "Unstuck"; }
-$("go10").onclick = () => { Sound.wake(); Sound.tap();
-  if (timer) { clearInterval(timer); timer = null; $("go10").textContent = "Continue"; $("clockNote").textContent = "Paused"; return; }
-  if (!left) left = TEN; ends = Date.now() + left * 1000; $("timer").hidden = false; document.querySelector(".card").classList.add("busy"); $("clockNote").textContent = "Only the first step. Go."; $("go10").textContent = "Pause"; tick(); timer = setInterval(tick, 250); };
+// Nothing from the jar repeats until every match has been seen. Closest feeling first, then the biggest idea that fits the time.
+const SIZE = { evening: 0, weekend: 1, week: 2 };
+function fromJar(strange) {
+  const { who, feel, into, time } = picked, fits = IDEAS.filter(i => i.into === into && SIZE[i.time] <= SIZE[time] && (i.who === "all" || i.who.includes(who)));
+  let fresh = fits.filter(i => !seen.includes(i.name));
+  if (!fresh.length) { const last = seen[seen.length - 1]; seen = seen.filter(n => !fits.some(i => i.name === n)); fresh = fits.filter(i => i.name !== last); }
+  const score = i => (i.feel === feel ? 10 : 0) + SIZE[i.time] + Math.random() * .5, i = fresh.map(x => [score(x), x]).sort((a, b) => b[0] - a[0])[0][1];
+  seen.push(i.name); Store.set("jar", seen);
+  const card = { name: i.name, idea: i.idea, steps: i.steps, fun: i.fun, jar: i.name, who, feel, into, time, strange: false, ai: false };
+  return strange ? stranger(card) : card;
+}
+function stranger(card) { const s = IDEAS.find(i => i.name === card.jar)?.stranger; return s ? { ...card, idea: s.idea, steps: [card.steps[0], card.steps[1], s.step3], fun: s.fun, strange: true, base: card } : fromJar(true); }
+
+/* ---------- the card ---------- */
+const source = it => it.ai ? "Made by AI" : "From the jar";
+function reveal() { current = { ...ready, color: out ? out.c.c : 0 }; past = [...past.filter(p => p !== current.name), current.name].slice(-10); Store.set("past", past); paint(); show("card"); }
+function paint() {
+  $("title").textContent = current.name; $("idea").textContent = current.idea; $("fun").textContent = current.fun; $("source").textContent = source(current);
+  $("steps").replaceChildren(...current.steps.map(s => { const li = document.createElement("li"), t = document.createElement("span"); t.textContent = s; li.append(t); return li; }));
+  document.querySelector(".card").style.setProperty("--edge", PASTEL[current.color]);
+  $("stranger").setAttribute("aria-pressed", !!current.strange); $("copy").textContent = "Copy build prompt"; syncSave(); fit(); objT = 0; dirty = true;
+}
+// Text shrinks a little to fit. On the smallest phones a long idea scrolls inside the card instead of getting tiny.
+function fit() { const w = $("words"), over = () => w.scrollHeight > w.clientHeight + 1; let k = 1; w.scrollTop = 0; w.style.setProperty("--k", k); while (over() && k > .84) w.style.setProperty("--k", k -= .02); w.classList.toggle("more", over()); w.classList.remove("end"); }
+$("words").onscroll = () => { const w = $("words"); w.classList.toggle("end", w.scrollTop + w.clientHeight > w.scrollHeight - 4); };
+const same = k => k.name === current.name && k.idea === current.idea;
+function syncSave() { const on = !!current && saved.some(same); $("keep").setAttribute("aria-pressed", on); $("keep").lastElementChild.textContent = on ? "Saved" : "Save"; $("savedLink").textContent = saved.length ? `Saved (${saved.length})` : "Saved"; }
+const recall = () => { for (const q in ASK) picked[q] = current[q]; };
+$("again").onclick = () => { Sound.wake(); Sound.tap(); recall(); want = null; show("machine"); };
+$("stranger").onclick = () => {
+  if (busy) return; Sound.wake(); Sound.tap(); const keep = { color: current.color, fromSaved: current.fromSaved };
+  const swap = next => { busy = true; $("words").classList.add("swap"); wait(240, () => { busy = false; current = { ...next, ...keep }; paint(); $("words").classList.remove("swap"); $("say").textContent = [current.name, current.idea, ...current.steps, current.fun].join(". "); }); };
+  if (current.strange && current.base) return swap(current.base);
+  if (aiOff && current.jar && !current.strange) return swap(stranger(current));
+  recall(); const from = current; show("machine"); want = from; wait(calm.matches ? 60 : 650, () => { if (now === "machine" && !spun) $("handle").click(); });
+};
+$("keep").onclick = () => { Sound.wake(); Sound.tap(); if (saved.some(same)) saved = saved.filter(k => !same(k)); else { const { base, fromSaved, ...it } = current; saved.unshift(it); } Store.set("saved", saved); syncSave(); };
+
+/* ---------- the build prompt, ready for Claude Code ---------- */
+const LOOK = {
+  useful: "Clear and tidy: one clean sans serif, generous spacing, a pale background and a single strong accent color.",
+  funny: "Deadpan and a little too serious: formal type, simple flat shapes, and timing that lets the joke land.",
+  beautiful: "Like a printed art book: an elegant serif, a small palette of four related colors, fine grain and slow transitions.",
+  calming: "Quiet and soft: muted colors, rounded shapes, lots of empty space, and nothing that moves quickly.",
+  game: "Bold and readable: chunky shapes, three bright colors on a dark or cream background, and instant feedback for every action.",
+};
+const FLAVOR = {
+  food: "Take colors and textures from the kitchen: steam, crumbs, glaze and worn wood.", music: "Let sound drive the visuals, with sound made in the browser and a mute button.",
+  culture: "Let people add their own words, names and places, and avoid stock symbols or stereotypes.", nature: "Take colors from one real hour of the day outdoors, and let small things sway or grow.",
+  feelings: "Let color and pace carry the mood, and keep every word gentle.", everyday: "Draw ordinary objects with great care, as if they were important.",
+};
+const SCOPE = { evening: "one evening: one main interaction, polished, and nothing extra", weekend: "a weekend: the main interaction done well, plus one or two surprises", week: "a week: the main interaction first, then variety, sound and small details" };
+function buildPrompt(it) {
+  const low = (q, k) => ASK[q][1][k].toLowerCase(), who = { me: "just me", friends: "my friends and family", designers: "other designers", culture: "my culture or community", strangers: "total strangers" }[it.who];
+  const screens = it.screens || [`Opening. Shows the name and one clear thing to do: ${it.steps[0]}.`, `Main. This is where most of the time is spent: ${it.steps[1]}.`, `Ending. ${it.steps[2]}, with a way to go again.`];
+  const act = it.interaction || `${it.steps[1]}. It should respond instantly, feel physical, and lead naturally to the next step.`, look = it.look || LOOK[it.feel] + " " + FLAVOR[it.into];
+  return `Build a small web project called "${it.name}".
+
+THE IDEA
+${it.idea}
+It is for ${who}. It should feel ${low("feel", it.feel)}. The theme is ${low("into", it.into)}.
+
+HOW IT WORKS
+${it.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}
+
+SCREENS
+${screens.map((s, i) => `${i + 1}. ${s}`).join("\n")}
+
+MAIN INTERACTION
+${act}
+
+THE MOMENT PEOPLE WILL REMEMBER
+${it.fun}
+Spend the most care here.
+
+LOOK
+${look}
+
+RULES
+- One index.html file, with plain HTML, CSS and JavaScript inside it. No build step, accounts or API keys.
+- Scope it for ${SCOPE[it.time]}.
+- Write real content, not placeholder text.
+- It must work on phones and computers, with touch, mouse and keyboard, and respect reduced motion.
+- When it is done, open it in a browser, go through every screen, and fix what feels off.
+`;
+}
+$("copy").onclick = async () => {
+  Sound.wake(); Sound.tap(); const text = buildPrompt(current); let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch (e) { const t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove(); $("copy").focus(); }
+  $("copy").textContent = ok ? "Copied" : "Copy failed"; $("say").textContent = ok ? "Build prompt copied" : "Copy failed"; clearTimeout(copied); copied = setTimeout(() => { $("copy").textContent = "Copy build prompt"; }, 2200);
+};
+let copied = 0;
 
 /* ---------- saved ideas ---------- */
 let returnTo = null;
 function openSaved() { returnTo = document.activeElement; listSaved(); const s = $("saved"); s.classList.add("on"); s.inert = false; document.querySelector("main").inert = $("bar").inert = true; $("savedT").focus(); }
-function closeSaved(focus = true) { $("saved").classList.remove("on"); $("saved").inert = true; document.querySelector("main").inert = $("bar").inert = false; if (focus && returnTo) returnTo.focus(); if (now === "card") syncKeep(); }
+function closeSaved(focus = true) { $("saved").classList.remove("on"); $("saved").inert = true; document.querySelector("main").inert = $("bar").inert = false; if (focus && returnTo) returnTo.focus(); syncSave(); }
 function listSaved() {
   const l = $("list"); l.textContent = "";
-  if (!kept.length) { const p = document.createElement("p"); p.className = "none"; p.textContent = "Nothing here yet. Keep an idea and it will wait for you on this device."; l.append(p); }
-  kept.forEach((k, i) => { const li = document.createElement("li"), a = document.createElement("button"), b = document.createElement("b"), s = document.createElement("span"), x = document.createElement("button");
-    b.textContent = k.title; s.textContent = ASK.make[1][k.make] + (k.strange ? ", stranger" : ""); a.className = "open"; a.append(b, s); x.className = "icon"; x.setAttribute("aria-label", "Remove " + k.title); x.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
-    a.onclick = () => { current = { idea: IDEAS.find(n => n.title === k.title), make: k.make, color: k.color || 0, strange: !!k.strange, fromSaved: true }; closeSaved(false); paint(); show("card"); };
-    x.onclick = () => { kept.splice(i, 1); Store.set("kept", kept); if (current) syncKeep(); else savedCount(); listSaved(); $("savedT").focus(); };
+  if (!saved.length) { const p = document.createElement("p"); p.className = "none"; p.textContent = "Nothing here yet. Save an idea and it will wait for you on this device."; l.append(p); }
+  saved.forEach((k, i) => { const li = document.createElement("li"), a = document.createElement("button"), b = document.createElement("b"), s = document.createElement("span"), x = document.createElement("button");
+    b.textContent = k.name; s.textContent = `${ASK.into[1][k.into]}, ${ASK.time[1][k.time].toLowerCase()}`; a.className = "open"; a.append(b, s); x.className = "icon"; x.setAttribute("aria-label", "Remove " + k.name); x.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+    a.onclick = () => { current = { ...k, fromSaved: true }; closeSaved(false); paint(); show("card"); };
+    x.onclick = () => { saved.splice(i, 1); Store.set("saved", saved); syncSave(); listSaved(); $("savedT").focus(); };
     li.append(a, x); l.append(li); });
 }
-const savedCount = () => $("savedLink").textContent = kept.length ? `Saved (${kept.length})` : "Saved";
 $("savedLink").onclick = openSaved; $("closeSaved").onclick = () => closeSaved();
 
-/* ---------- save as image ---------- */
+/* ---------- download as image ---------- */
 $("shot").onclick = async () => {
-  Sound.tap(); const { idea, make, color } = current, c = document.createElement("canvas"), g = c.getContext("2d"), w = c.width = 1080, h = c.height = 1500, obj = document.createElement("canvas");
+  Sound.tap(); const it = current, c = document.createElement("canvas"), g = c.getContext("2d"), w = c.width = 1080, h = c.height = 1720, obj = document.createElement("canvas");
   try { await Promise.all([document.fonts.load('italic 400 80px "Bodoni Moda"'), document.fonts.load('300 40px "Jost"')]); } catch (e) {}
-  const serif = '"Bodoni Moda", Didot, serif', sans = '"Jost", Futura, sans-serif';
-  g.fillStyle = "#ECEBEF"; g.fillRect(0, 0, w, h); g.save(); g.shadowColor = "rgba(70,50,70,.22)"; g.shadowBlur = 80; g.shadowOffsetY = 34; g.fillStyle = "#FAF9FB"; g.beginPath(); g.roundRect(90, 100, 900, 1300, 60); g.fill(); g.restore(); g.strokeStyle = PASTEL[color]; g.lineWidth = 4; g.stroke();
-  drawObject(obj, make, color, 0, 900); g.drawImage(obj, w / 2 - 220, 62, 440, 440); dirty = true;
-  g.textAlign = "center"; g.fillStyle = "#2B2B2B";
-  const lines = (t, font, max) => { g.font = font; const r = []; let l = ""; for (const x of t.split(" ")) { if (g.measureText(l + " " + x).width > max && l) { r.push(l); l = x; } else l = l ? l + " " + x : x; } r.push(l); return r; };
-  const set = [[idea.title, `italic 400 76px ${serif}`, 84, 26], [$("idea").textContent, `300 39px ${sans}`, 57, 46], null, ["Start here", `italic 400 42px ${serif}`, 54, 12], [$("first").textContent, `300 35px ${sans}`, 51, 0]].map(b => b && { ...{ l: lines(b[0], b[1], 730) }, f: b[1], h: b[2], gap: b[3] });
-  const total = set.reduce((a, b) => a + (b ? b.l.length * b.h + b.gap : 46), 0); let y = 500 + Math.max(0, (1310 - 500 - total) / 2);
-  for (const b of set) { if (!b) { g.strokeStyle = "rgba(43,43,43,.18)"; g.lineWidth = 2; g.beginPath(); g.moveTo(175, y); g.lineTo(905, y); g.stroke(); y += 46; continue; } g.font = b.f; for (const l of b.l) { y += b.h; g.fillText(l, w / 2, y - b.h * .25); } y += b.gap; }
-  g.font = `italic 400 30px ${serif}`; g.fillText("Unstuck", w / 2, 1362);
-  c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "unstuck-" + idea.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); $("say").textContent = "Image saved"; }, "image/png");
+  const serif = '"Bodoni Moda", Didot, serif', sans = '"Jost", Futura, sans-serif', L = 170, R = 910;
+  g.fillStyle = "#ECEBEF"; g.fillRect(0, 0, w, h); g.save(); g.shadowColor = "rgba(70,50,70,.22)"; g.shadowBlur = 80; g.shadowOffsetY = 34; g.fillStyle = "#FAF9FB"; g.beginPath(); g.roundRect(90, 150, 900, 1480, 60); g.fill(); g.restore(); g.strokeStyle = PASTEL[it.color]; g.lineWidth = 4; g.stroke();
+  drawObject(obj, it.into, it.color, 0, 900); g.drawImage(obj, w / 2 - 210, 40, 420, 420); dirty = true;
+  const wrap = (t, font, max) => { g.font = font; const r = []; let l = ""; for (const x of t.split(" ")) { if (g.measureText(l + " " + x).width > max && l) { r.push(l); l = x; } else l = l ? l + " " + x : x; } r.push(l); return r; };
+  const rows = [], put = (t, font, lh, o = {}) => wrap(t, font, R - L - (o.in || 0)).forEach((l, i) => rows.push({ l, font, lh, ...o, mark: i ? "" : o.mark })), gap = n => rows.push({ lh: n }), line = () => rows.push({ lh: 40, rule: true });
+  put(it.name, `italic 400 76px ${serif}`, 84, { mid: true }); gap(18); put(it.idea, `300 38px ${sans}`, 54, { mid: true }); gap(18); line();
+  put("How it works", `italic 400 42px ${serif}`, 60); it.steps.forEach((s, i) => put(s, `300 34px ${sans}`, 50, { in: 46, mark: String(i + 1) })); gap(18); line();
+  put("The fun part", `italic 400 42px ${serif}`, 60); put(it.fun, `300 34px ${sans}`, 50);
+  let y = 480 + Math.max(0, (1530 - 480 - rows.reduce((a, b) => a + b.lh, 0)) / 2);
+  for (const r of rows) { y += r.lh; g.fillStyle = "#2B2B2B"; if (r.rule) { g.fillStyle = "rgba(43,43,43,.18)"; g.fillRect(L, y - 30, R - L, 2); } else if (r.l) { g.font = r.font; g.textAlign = r.mid ? "center" : "left"; g.fillText(r.l, r.mid ? w / 2 : L + (r.in || 0), y - r.lh * .25); if (r.mark) { g.fillStyle = "#5A2A4A"; g.font = `italic 400 34px ${serif}`; g.fillText(r.mark, L, y - r.lh * .25); } } }
+  g.fillStyle = "#2B2B2B"; g.textAlign = "center"; g.font = `italic 400 30px ${serif}`; g.fillText("Unstuck", w / 2, 1572); g.font = `300 22px ${sans}`; g.fillText(source(it), w / 2, 1604);
+  c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "unstuck-" + (it.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "idea") + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); $("say").textContent = "Image downloaded"; }, "image/png");
 };
 
 /* ---------- sound switch and keyboard ---------- */
@@ -1227,8 +1414,8 @@ function frame(t) {
   if (auto) { const left = TAU - Math.abs(turnGoal), dir = turnGoal < -.01 ? -1 : 1; turnGoal += dir * Math.min(left, real * 3.5 * clamp(.35 + left * .7, .35, 1)); checkTurn(); }
   const before = turn; turn += (turnGoal - turn) * (1 - Math.exp(-real * 22)); if (Math.abs(turnGoal - turn) < .002) turn = turnGoal;
   const notch = Math.floor(turn / (TAU / 14) + .001); if (notch !== lastClick) { lastClick = notch; if (turn !== before) Sound.click(); }
-  if (spun && !out && turn === turnGoal) letGo();
-  if (!calm.matches) { const want = clamp((turn - before) / real, -5, 5) * 1.15; tableV += (want - tableV) * (1 - Math.exp(-dt * 9)); if (Math.abs(tableV) < .01) tableV = 0; }
+  if (spun && ready && !out && turn === turnGoal) letGo();
+  if (!calm.matches) { const speed = thinking ? 3 + Math.sin(t / 640) * 1.1 : clamp((turn - before) / real, -5, 5) * 1.15; tableV += (speed - tableV) * (1 - Math.exp(-dt * 9)); if (Math.abs(tableV) < .01) tableV = 0; }
   const moving = tableV !== 0 || quiet < .6;
   if (moving && !calm.matches) { acc = Math.min(acc + dt, .05); while (acc >= 1 / 200) { step(1 / 200); acc -= 1 / 200; } dirty = true; }
   if (turn !== before) dirty = true;
@@ -1243,7 +1430,7 @@ function frame(t) {
     }
   }
   for (const i of [0, 1]) { const d = leanTo[i] - lean[i]; if (Math.abs(d) > .0004 && onStage) { lean[i] += d * (1 - Math.exp(-dt * 4)); dirty = true; } }
-  if (now === "card") { const c = $("thing"), px = Math.round(c.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (!calm.matches || dirty) { drawObject(c, current.make, current.color, calm.matches ? 0 : objT, px); objT += dt; dirty = false; if (performance.now() < fadeEnd) draw(); } /* the machine is still fading out behind the card */ }
+  if (now === "card") { const c = $("thing"), px = Math.round(c.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (!calm.matches || dirty) { drawObject(c, current.into, current.color, calm.matches ? 0 : objT, px); objT += dt; dirty = false; if (performance.now() < fadeEnd) draw(); } /* the machine is still fading out behind the card */ }
   else if (dirty && onStage) { dirty = false; if (now === "machine" && !grab) placeHandle(); draw(); }
 }
 function draw() {
@@ -1255,7 +1442,7 @@ stage.addEventListener("webglcontextrestored", () => { startGL(); dirty = true; 
 addEventListener("resize", resize); calm.addEventListener("change", () => { dirty = true; });
 
 $("plain").toggleAttribute("hidden", startGL()); $("saved").inert = true;
-fillTank(); syncMute(); savedCount(); show("start"); resize(); requestAnimationFrame(frame);
+fillTank(); syncMute(); syncSave(); show("start"); resize(); requestAnimationFrame(frame);
 </script>
 </body>
 </html>

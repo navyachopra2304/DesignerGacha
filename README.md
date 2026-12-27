@@ -1,5 +1,15 @@
 # DesignerGacha
 
-**Unstuck**: a capsule machine for designers who are out of ideas.
+**Unstuck**: a capsule machine that tells designers what to build next, as a fun side project with AI.
 
-Open `index.html` in a browser. No build step, no dependencies. The 90 ideas are one list at the top of that file.
+- `index.html` is the whole page. The 60 ready-made ideas ("the jar") are one list at the top.
+- `api/idea.js` is a Vercel function that asks Claude for a fresh idea. If it isn't set up or fails, the page uses the jar.
+
+## Put it online with AI
+
+1. In Vercel, import this repository. Keep the default settings.
+2. In the project's Settings, Environment Variables, add `ANTHROPIC_API_KEY` with a key from the [Claude Console](https://platform.claude.com/). Never put the key in a file here.
+3. Redeploy, so the function can see the key.
+4. In the Claude Console, set a monthly spend limit. The limit of 10 ideas an hour per visitor is kept in memory, so it is approximate.
+
+Opening `index.html` directly also works, using the jar only.
