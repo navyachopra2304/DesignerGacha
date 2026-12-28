@@ -1605,6 +1605,7 @@ function readSketch(v) {
 const HOLDS = "phone window paper photo map plate blob circle speech bowl pan bench book coat boat".split(" "), TOUCHES = "hand cursor spark arrow spoon".split(" "), DISHES = "plate bowl pan".split(" "), FOOD = "egg fruit bread cake cookie blob".split(" ");
 function spread(sketch) {
   if (!sketch) return null;
+  if (!sketch.some(p => PARTS[p.part][2] === 0 && p.size === 3)) sketch = sketch.map(p => p.part === "table" ? { ...p, size: 3 } : p); // a lone table is wide enough to stand things on
   const w = p => PARTS[p.part][0] * SIZE[p.size], h = p => PARTS[p.part][1] * SIZE[p.size], area = p => w(p) * h(p), hold = (v, half, all) => clamp(v, half + 3, all - half - 3);
   const back = sketch.filter(p => PARTS[p.part][2] === 0 && p.size === 3).sort((p, q) => area(q) - area(p))[0], table = back && back.part === "table" ? back : null;
   let all = sketch.filter(p => p !== back).map(p => ({ ...p, X: p.x / 100 * FRAME[0], Y: p.y / 100 * FRAME[1] }));

@@ -73,11 +73,18 @@ const PARTS = ["phone", "window", "paper", "photo", "table", "button", "lines", 
 const PARTS_MOST = 7;
 // The AI sees a clearer name for the part the page calls "tape".
 const CALLED = { cassette: "tape" }, NAMES = PARTS.map(p => Object.keys(CALLED).find(n => CALLED[n] === p) || p);
-// Things an idea can be about that have a part of their own. If the AI drew a plain stand-in instead, the right part takes its place.
+// Things an idea can be about that have a part of their own. If the sketch lacks the main one, it is added.
 const THINGS = { cassette: "tape", mixtape: "tape", piano: "piano", radio: "radio", "record player": "record", vinyl: "record", camera: "camera", clock: "clock", umbrella: "umbrella", lamp: "lamp", bus: "bus", boat: "boat", fridge: "fridge", envelope: "envelope", letter: "envelope", postcard: "envelope", microphone: "mic", house: "house", bird: "bird", cat: "cat", cake: "cake", cookie: "cookie", egg: "egg" };
-// A thing that only says where the idea happens, as in "at a bus stop" or "on a rowing boat", is not what it is about.
-const PLACE = "(?<!\\b(?:at|in|on|by|near|under|inside|outside|behind|beside|beneath|above|over|aboard|across|through|around|past|from|to|into|onto)\\s(?:(?:a|an|the|your|their|his|her|its|our|every|each|some)\\s)?(?:[\\w'-]+\\s){0,2})", SPOT = "(?!\\s(?:stop|station|shelter|driver|ride|ticket|window|door|shop|shade|post|party|house))";
-const STAND_INS = ["box", "circle", "phone"];
+// The main object: one in the project's name, or else the first in the idea that doesn't just say where it happens, as in "at a bus stop".
+const SPOT = "(?!\\s(?:stop|station|shelter|driver|ride|ticket|window|door|shop|shade|post|party)s?\\b)", A = "(?:(?:a|an|the|your|their|his|her|its|our|every|each|some)\\s)?(?:[\\w'-]+\\s){0,2}";
+const WHERE = "at|in|by|near|under|inside|outside|behind|beside|beneath|above|over|aboard|across|through|around|past|from|to|into|onto", RIDES = ["bus", "boat", "house"]; // "on a boat" is a place, but "a key on a piano" is not
+const find = (text, w, before = "") => text.search(new RegExp(`${before}\\b${w}(?:e?s)?\\b${SPOT}`, "i"));
+function mainThing(name, idea) {
+  const first = at => Object.keys(THINGS).map(w => [w, at(w)]).filter(([, n]) => n >= 0).sort((v, w) => v[1] - w[1])[0];
+  const named = first(w => find(name, w)); if (named) return { part: THINGS[named[0]], sure: true };
+  const told = first(w => find(idea, w, `(?<!\\b(?:${WHERE}${RIDES.includes(w) ? "|on" : ""})\\s${A})`)); return told && { part: THINGS[told[0]], sure: told[1] < 60 };
+}
+const STAND_INS = ["box", "circle", "phone"], EXTRAS = ["spark", "lines", "wave", "circle"];
 
 const SYSTEM = `You are a sharp, kind creative director. A designer who builds with AI coding tools asks you what to make next, and you answer with ONE idea.
 
@@ -204,17 +211,22 @@ function checkIdea(raw, a) {
     out[k] = raw[k].slice(0, 3).map((v, i) => read(v, k, `${k} ${i + 1}`));
   }
   if (a.make === "surprise" || a.about === "other") { if (!Object.hasOwn(ABOUT, raw.about)) bad("\"about\" is not a listed subject"); out.about = raw.about; }
-  out.sketch = checkSketch(raw.sketch, `${out.name}. ${out.idea}`);
+  out.sketch = checkSketch(raw.sketch, out.name, out.idea);
   return out;
 }
 // Only listed parts and plain numbers get through. A bad sketch is left out, and never costs anyone their idea.
-function checkSketch(raw, words) {
+function checkSketch(raw, name, idea) {
   const good = (Array.isArray(raw) ? raw : []).map(p => p && Object.hasOwn(CALLED, p.part) ? { ...p, part: CALLED[p.part] } : p).filter(p => p && PARTS.includes(p.part) && [1, 2, 3].includes(p.size) && Number.isFinite(p.x) && Number.isFinite(p.y)).slice(0, PARTS_MOST)
     .map(p => ({ part: p.part, size: p.size, x: Math.min(100, Math.max(0, Math.round(p.x))), y: Math.min(100, Math.max(0, Math.round(p.y))), color: p.color === true }));
-  const says = w => words.search(new RegExp(`${THINGS[w] ? PLACE : ""}\\b${w}(?:e?s)?\\b${THINGS[w] ? SPOT : ""}`, "i")), main = Object.keys(THINGS).filter(w => says(w) >= 0).sort((v, w) => says(v) - says(w))[0];
-  if (main && !good.some(p => p.part === THINGS[main])) {
-    const plain = good.filter(p => STAND_INS.includes(p.part) && says(p.part) < 0), swap = plain.find(p => p.color) || plain[0];
-    if (swap) swap.part = THINGS[main];
+  const main = mainThing(name, idea);
+  if (main && !good.some(p => p.part === main.part)) {
+    const plain = good.filter(p => STAND_INS.includes(p.part) && find(`${name}. ${idea}`, p.part) < 0), swap = plain.find(p => p.color) || plain[0];
+    if (swap) swap.part = main.part; // it was drawn as a plain shape, so that shape becomes the real thing
+    else if (main.sure) {
+      const extra = good.findLastIndex(p => EXTRAS.includes(p.part)); if (good.length >= 5) good.splice(extra < 0 ? good.length - 1 : extra, 1);
+      good.push({ part: main.part, size: 2, x: 50, y: 55, color: false }); // the page moves the parts apart
+    }
+    if (swap || main.sure) for (const p of good) p.color = p.part === main.part;
   }
   if (good.length >= 2) return good;
   console.warn(`idea note: no sketch, because the reply had ${good.length} usable parts`);
