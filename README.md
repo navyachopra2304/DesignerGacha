@@ -4,6 +4,7 @@
 
 - `index.html` is the whole page. The 60 ready-made ideas ("the jar") are one list at the top.
 - `api/idea.js` is a Vercel function that asks Claude (Haiku 5.5) for a fresh idea. How each answer shapes the idea is written at the top of that file. If it isn't set up or fails, the page uses the jar.
+- The sketch on each card is put together from a library of doodles in `index.html`, under `DOODLES`. The AI only picks names from that list. To add a doodle, add its name to the list in `api/idea.js` too.
 
 ## Put it online with AI
 
