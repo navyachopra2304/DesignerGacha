@@ -115,6 +115,8 @@ function mainThing(name, idea, skip = []) {
   const told = first(n => find(idea, n, `(?<!\\b(?:${WHERE}${RIDES.includes(n) ? "|on" : ""})\\s${A})`)); return told && told[1] < 60 ? told[0] : undefined;
 }
 
+const SEWN = /\b(sew\w*|stitch\w*|thread|needle|coats?|jackets?|shirts?|cardigans?|blazers?|cuffs?|sleeves?|clothes|clothing|button (tin|jar|box)|buttonholes?)\b/i;
+
 const shuffled = list => { const l = [...list]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 // The AI reaches for these far too often, so they are only offered when the designer typed them, or when twisting an idea about one.
 const OVERUSED = ["dumpling"];
@@ -297,18 +299,22 @@ function checkIdea(raw, a) {
 // Only names from the lists and short plain notes get through. A bad sketch never costs anyone their idea: the page then picks one itself.
 function checkSketch(raw, name, idea) {
   const o = raw && typeof raw === "object" ? raw : {}, few = v => Array.isArray(v) ? v.slice(0, 8) : [], known = n => typeof n === "string" && Object.hasOwn(WORDS, n);
-  let main = known(o.main) ? o.main : "";
+  // The button in the library is sewn on clothes. In most ideas, a button is something to press on the screen.
+  const skip = SEWN.test(`${name}. ${idea}`) ? [] : ["button"];
+  let main = known(o.main) && !skip.includes(o.main) ? o.main : "";
   // If the AI's choice is too general or isn't in its own idea, but something in particular from the library is, draw that.
-  if (!main || PLAIN.includes(main) || find(`${name}. ${idea}`, main) < 0) { const thing = mainThing(name, idea); if (thing) main = thing; }
+  if (!main || PLAIN.includes(main) || find(`${name}. ${idea}`, main) < 0) { const thing = mainThing(name, idea, skip); if (thing) main = thing; }
   if (mainThing(name, "") === "recipe") main = "recipe"; // the tin, bowl or pot belongs to the recipe
   // The AI wasn't offered these, so if the idea is about one all the same, draw it here.
-  const about = mainThing(name, idea);
+  const about = mainThing(name, idea, skip);
   if (OVERUSED.includes(about)) main = about;
   // A person in the middle of an idea that is named after a thing, or whose first note is about a thing (after its action word), makes way for it.
   if (PEOPLE.includes(main)) {
-    const note = few(o.notes).find(n => typeof n === "string") || "", thing = mainThing(name, "", PEOPLE) || mainThing(note.slice(0, 40).replace(/^\s*\S+\s*/, ""), "", PEOPLE);
+    const note = few(o.notes).find(n => typeof n === "string") || "", thing = mainThing(name, "", [...PEOPLE, ...skip]) || mainThing(note.slice(0, 40).replace(/^\s*\S+\s*/, ""), "", [...PEOPLE, ...skip]);
     if (thing) main = thing;
   }
+  // Only a screen button was chosen: take whatever else is in the name or the sentence, or the phone it's on.
+  if (!main && o.main === "button") main = [name, idea].flatMap(t => NAMES.filter(n => !skip.includes(n) && find(t, n) >= 0))[0] || "phone";
   if (!main) { console.warn("idea note: no sketch, because the reply named nothing from the library"); return null; }
   const notes = few(o.notes).map(n => typeof n === "string" ? plain(n.slice(0, 200)).replace(/[^\p{L}\p{M}\p{N} '&!?.,:%+-]/gu, " ").replace(/\s+/g, " ").trim() : "").filter(n => /[\p{L}\p{N}]/u.test(n) && n.length <= 18 && n.split(" ").length <= 3);
   // The first note's arrow points at the drawing, so if it names something else, it just says what to do.
