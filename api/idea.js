@@ -137,7 +137,7 @@ These fail, because nobody knows what to do or what they get:
 - "A coat puts your day in order."
 - "Letters float in soup and say what people won't."
 
-First write "options": 5 short ideas in really different directions, one line each, with a score from 0 to 5 for each test, in order. Then develop only the best one. It must fit every answer the designer gave.
+First write "options": 5 short ideas in really different directions, one line each, with a score from 0 to 5 for each test, in order. No two may share an object, a place or a joke. Then develop only one: the best, unless the request asks for the second-best. It must fit every answer the designer gave.
 
 Write like you're telling a friend. Say what you DO and what you GET, in plain words. No metaphors, emoji or em dashes.
 
@@ -205,6 +205,8 @@ function promptFor(a) {
     "Give it a new name that still sounds related.");
   else if (twist) lines.push("The last name in that list is on the card now. Make that one weirder: the same idea with ONE funny twist, still easy to build, and a new name.");
   else if (a.stranger) lines.push("Add ONE funny twist to the idea, still easy to build.");
+  // The same answers tend to get the same best idea, so half of the time the second-best is developed.
+  if (!twist && !a.card && Math.random() < .5) lines.push("Develop your second-best option this time, as long as it passes all 4 tests. If it doesn't, develop the best one.");
   return lines.join("\n");
 }
 
