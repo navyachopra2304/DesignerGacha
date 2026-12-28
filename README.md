@@ -3,7 +3,7 @@
 **Unstuck**: a capsule machine that tells designers what to build next, as a fun side project with AI.
 
 - `index.html` is the whole page. The 60 ready-made ideas ("the jar") are one list at the top.
-- `api/idea.js` is a Vercel function that asks Claude (Haiku 5.5) for a fresh idea. How each answer shapes the idea is written at the top of that file. If it isn't set up or fails, the page uses the jar.
+- `api/idea.js` is a Vercel function that asks Claude (Sonnet 5.6) for a fresh idea. What each answer means, and the 4 tests an idea must pass, are written at the top of that file. A second, quick request to Haiku 5.5 checks typed answers. If it isn't set up or fails, the page uses the jar.
 - The sketch on each card comes from a library in `index.html`: the names are under `DOODLES`, and how each one is drawn is under `OBJ`. The AI only picks a name, an action and two short notes. To add a drawing, add its name to the list in `api/idea.js` too.
 
 ## Put it online with AI
