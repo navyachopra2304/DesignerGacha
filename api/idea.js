@@ -57,7 +57,7 @@ A good idea:
 - does one job well, and one designer can design and build a working version in the time given
 - helps in a way you could see if you were standing next to the person
 
-First write "problems": 4 real, everyday situations that fit the answers, in at most 14 words each, with one score from 0 to 20 for how specific, real and solvable they are. No two may be about the same task or place. Then develop only one: the best, unless the request asks for the second-best.
+First write "problems": 4 real, everyday situations that fit the answers, in at most 14 words each, with one score from 0 to 20 for how specific, real and solvable they are. No two may be about the same task, place or time of day, and at least two must be ones most designers wouldn't think of first. Then develop only one: the request says which.
 
 Never:
 - jokes, metaphors, wordplay, or objects that talk or have feelings
@@ -118,8 +118,8 @@ function promptFor(a) {
     "Don't describe the problem again. Give it a new name that still sounds related.");
   else {
     if (given.length) lines.push(`Ideas other people got recently: ${JSON.stringify(given)}. Don't give any of them again, or one about the same situation. Your 4 problems must avoid them too.`);
-    // The same answers tend to get the same best idea, so half of the time the second-best is developed.
-    if (Math.random() < .5) lines.push("Develop your second-best problem this time, as long as it is specific and real. If it isn't, develop the best one.");
+    // The same answers tend to get the same best idea, so chance decides which of the 4 is developed. This works even when Vercel runs several copies of this file, which can't see each other's recent ideas.
+    lines.push(`Develop problem number ${1 + Math.floor(Math.random() * 4)} on your list, as long as you gave it at least 13. If not, develop the one with the best score.`);
   }
   return lines.join("\n");
 }
