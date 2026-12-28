@@ -1487,7 +1487,7 @@ async function askAI(answers, strange, on) {
     }
     const o = await r.json(), about = has(ASK.about[1], answers.about) ? answers.about : o.about;
     if (!isIdea(o) || !three(o.screens, 800) || !words(o.look, 1200) || !words(o.interaction, 1200) || !words(o.why, 400) || !has(ASK.about[1], about)) { console.warn("No AI idea this time: the answer was not complete"); return null; }
-    return { name: o.name, idea: o.idea, steps: o.steps, fun: o.fun, why: o.why, sketch: readSketch(o.sketch), screens: o.screens, look: o.look, interaction: o.interaction, annoyance: words(o.annoyance, 500) ? o.annoyance : "", answers, left: Array.isArray(o.left) ? o.left : [], focus: answers.focus, about, time: answers.time || "weekend", strange, ai: true, base: on };
+    return { name: o.name, idea: o.idea, steps: o.steps, fun: o.fun, why: o.why, sketch: spread(readSketch(o.sketch)), screens: o.screens, look: o.look, interaction: o.interaction, annoyance: words(o.annoyance, 500) ? o.annoyance : "", answers, left: Array.isArray(o.left) ? o.left : [], focus: answers.focus, about, time: answers.time || "weekend", strange, ai: true, base: on };
   } catch (e) { return null; } finally { clearTimeout(limit); }
 }
 
@@ -1598,6 +1598,40 @@ function readSketch(v) {
   if (good.length < 2) return null;
   const canFill = p => PARTS[p.part][3].includes("*"), pick = good.find(p => p.color && canFill(p)) || good.find(p => PARTS[p.part][2] === 1 && canFill(p)) || good.find(canFill);
   good.forEach(p => { p.color = p === pick; }); return good;
+}
+// The AI can't see its own sketch, so parts that hide each other are moved apart. What belongs together stays together:
+// things on a table, a pattern on a surface, and hands, spoons and sparks, which may touch anything.
+// The ready-made sketches were placed by hand and skip this.
+const HOLDS = "phone window paper photo map plate blob circle speech bowl pan bench book coat boat".split(" "), TOUCHES = "hand cursor spark arrow spoon".split(" ");
+function spread(sketch) {
+  if (!sketch) return null;
+  const w = p => PARTS[p.part][0] * SIZE[p.size], h = p => PARTS[p.part][1] * SIZE[p.size], area = p => w(p) * h(p), hold = (v, half, all) => clamp(v, half + 3, all - half - 3);
+  const back = sketch.filter(p => PARTS[p.part][2] === 0 && p.size === 3).sort((p, q) => area(q) - area(p))[0], table = back && back.part === "table" ? back : null;
+  let all = sketch.filter(p => p !== back).map(p => ({ ...p, X: p.x / 100 * FRAME[0], Y: p.y / 100 * FRAME[1] }));
+  const floor = FRAME[1] - 3 - (table ? h(table) : 0), stands = p => !!table && !p.air;
+  for (const p of all) p.air = PARTS[p.part][2] > 1 || ["cloud", "sun", "note", "speech", "star", "heart", "wave", "word", "lines"].includes(p.part);
+  const place = p => { p.X = hold(p.X, w(p) / 2, FRAME[0]); p.Y = stands(p) ? Math.max(h(p) / 2 + 3, floor - h(p) / 2 + 2) : hold(p.Y, h(p) / 2, FRAME[1]); };
+  // how much of the smaller part is covered beyond what looks fine, from 0 to 1
+  const front = (p, q) => (PARTS[p.part][2] - PARTS[q.part][2] || all.indexOf(p) - all.indexOf(q)) > 0;
+  const clash = (p, q) => {
+    const ox = Math.min(p.X + w(p) / 2, q.X + w(q) / 2) - Math.max(p.X - w(p) / 2, q.X - w(q) / 2), oy = Math.min(p.Y + h(p) / 2, q.Y + h(q) / 2) - Math.max(p.Y - h(p) / 2, q.Y - h(q) / 2); if (ox <= 0 || oy <= 0) return null;
+    const [little, big] = area(p) < area(q) ? [p, q] : [q, p], part = ox * oy / area(little);
+    if (HOLDS.includes(big.part) && front(little, big) && area(little) < area(big) * .5 && part > .7) return null;
+    const fine = TOUCHES.includes(p.part) || TOUCHES.includes(q.part) ? .5 : .03; return part > fine ? { ox, oy, part } : null;
+  };
+  const worst = () => { let r = null; all.forEach((p, i) => all.slice(i + 1).forEach(q => { const c = clash(p, q); if (c && (!r || c.part > r.c.part)) r = { p, q, c }; })); return r; };
+  for (let round = 0; round < 12; round++) {
+    all.forEach(place);
+    for (let n = 0; n < 80 && worst(); n++) all.forEach((p, i) => all.slice(i + 1).forEach(q => {
+      const c = clash(p, q); if (!c) return; const side = stands(p) && stands(q) || c.ox <= c.oy * 1.3, share = area(q) / (area(p) + area(q)), key = side ? "X" : "Y", step = Math.min(3, (side ? c.ox : c.oy) * .5) + .3, dir = (p[key] - q[key] || (i % 2 ? 1 : -1)) < 0 ? -1 : 1;
+      p[key] += dir * step * share; q[key] -= dir * step * (1 - share); place(p); place(q);
+    }));
+    const bad = worst(); if (!bad) break; // still too crowded: make the bigger one smaller, and in the end leave the lesser one out
+    const big = area(bad.p) > area(bad.q) ? bad.p : bad.q, other = big === bad.p ? bad.q : bad.p, shrink = [big, other].find(p => p.size > (p.color ? 2 : 1));
+    if (shrink) shrink.size--; else all = all.filter(p => p !== (bad.q.color ? bad.p : bad.q));
+  }
+  const at = p => ({ part: p.part, size: p.size, x: Math.round(p.X / FRAME[0] * 100), y: Math.round(p.Y / FRAME[1] * 100), color: p.color });
+  return readSketch([...(back ? [table ? { ...back, x: 50, y: 100 } : back] : []), ...all.map(at)]);
 }
 const shortSketch = v => { const s = readSketch(v); return s ? s.map(p => `${p.part}${p.size}${p.color ? "*" : ""} ${p.x} ${p.y}`).join(",") : ""; };
 
