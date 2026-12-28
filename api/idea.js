@@ -69,12 +69,14 @@ const NAME = /^[\p{L}\p{M}\p{N} '&!?.,:-]{1,60}$/u;
 
 // The sketch on the card: the AI picks parts from this list and says where they go, and the page draws them.
 // The page has the same list, under PARTS.
-const PARTS = ["phone", "window", "paper", "photo", "table", "button", "lines", "word", "circle", "box", "blob", "star", "heart", "spark", "wave", "spiral", "arrow", "speech", "cursor", "hand", "face", "person", "bird", "cat", "coat", "sock", "shoe", "house", "bus", "boat", "bench", "cloud", "umbrella", "plant", "sun", "map", "cup", "bowl", "pan", "spoon", "plate", "egg", "fruit", "bread", "cake", "cookie", "lamp", "key", "clock", "note", "record", "radio", "tape", "mic", "envelope", "book", "camera", "fridge"];
+const PARTS = ["phone", "window", "paper", "photo", "table", "button", "lines", "word", "circle", "box", "blob", "star", "heart", "spark", "wave", "spiral", "arrow", "speech", "cursor", "hand", "face", "person", "bird", "cat", "coat", "sock", "shoe", "house", "bus", "boat", "bench", "cloud", "umbrella", "plant", "sun", "map", "cup", "bowl", "pan", "spoon", "plate", "egg", "fruit", "bread", "cake", "cookie", "lamp", "key", "clock", "note", "record", "piano", "radio", "tape", "mic", "envelope", "book", "camera", "fridge"];
 const PARTS_MOST = 7;
 // The AI sees a clearer name for the part the page calls "tape".
 const CALLED = { cassette: "tape" }, NAMES = PARTS.map(p => Object.keys(CALLED).find(n => CALLED[n] === p) || p);
 // Things an idea can be about that have a part of their own. If the AI drew a plain stand-in instead, the right part takes its place.
-const THINGS = { cassette: "tape", mixtape: "tape", radio: "radio", "record player": "record", vinyl: "record", camera: "camera", clock: "clock", umbrella: "umbrella", lamp: "lamp", bus: "bus", boat: "boat", fridge: "fridge", envelope: "envelope", letter: "envelope", postcard: "envelope", microphone: "mic", house: "house", bird: "bird", cat: "cat", cake: "cake", cookie: "cookie", egg: "egg" };
+const THINGS = { cassette: "tape", mixtape: "tape", piano: "piano", radio: "radio", "record player": "record", vinyl: "record", camera: "camera", clock: "clock", umbrella: "umbrella", lamp: "lamp", bus: "bus", boat: "boat", fridge: "fridge", envelope: "envelope", letter: "envelope", postcard: "envelope", microphone: "mic", house: "house", bird: "bird", cat: "cat", cake: "cake", cookie: "cookie", egg: "egg" };
+// A thing that only says where the idea happens, as in "at a bus stop" or "on a rowing boat", is not what it is about.
+const PLACE = "(?<!\\b(?:at|in|on|by|near|under|inside|outside|behind|beside|beneath|above|over|aboard|across|through|around|past|from|to|into|onto)\\s(?:(?:a|an|the|your|their|his|her|its|our|every|each|some)\\s)?(?:[\\w'-]+\\s){0,2})", SPOT = "(?!\\s(?:stop|station|shelter|driver|ride|ticket|window|door|shop|shade|post|party|house))";
 const STAND_INS = ["box", "circle", "phone"];
 
 const SYSTEM = `You are a sharp, kind creative director. A designer who builds with AI coding tools asks you what to make next, and you answer with ONE idea.
@@ -209,7 +211,7 @@ function checkIdea(raw, a) {
 function checkSketch(raw, words) {
   const good = (Array.isArray(raw) ? raw : []).map(p => p && Object.hasOwn(CALLED, p.part) ? { ...p, part: CALLED[p.part] } : p).filter(p => p && PARTS.includes(p.part) && [1, 2, 3].includes(p.size) && Number.isFinite(p.x) && Number.isFinite(p.y)).slice(0, PARTS_MOST)
     .map(p => ({ part: p.part, size: p.size, x: Math.min(100, Math.max(0, Math.round(p.x))), y: Math.min(100, Math.max(0, Math.round(p.y))), color: p.color === true }));
-  const says = w => words.search(new RegExp(`\\b${w}(e?s)?\\b`, "i")), main = Object.keys(THINGS).filter(w => says(w) >= 0).sort((v, w) => says(v) - says(w))[0];
+  const says = w => words.search(new RegExp(`${THINGS[w] ? PLACE : ""}\\b${w}(?:e?s)?\\b${THINGS[w] ? SPOT : ""}`, "i")), main = Object.keys(THINGS).filter(w => says(w) >= 0).sort((v, w) => says(v) - says(w))[0];
   if (main && !good.some(p => p.part === THINGS[main])) {
     const plain = good.filter(p => STAND_INS.includes(p.part) && says(p.part) < 0), swap = plain.find(p => p.color) || plain[0];
     if (swap) swap.part = THINGS[main];
