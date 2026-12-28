@@ -85,11 +85,16 @@ const DOODLES = {
   "things": { sock: "socks", shoe: "shoes,sneaker,boot,boots", coat: "coats,jacket,pocket,pockets,cloakroom", button: "buttons", key: "keys", lock: "locks,padlock", box: "parcel,shoebox,package,suitcase", pencil: "pencils,pen,crayon,drawing,draw", gift: "present,surprise,parcels", heart: "love,hearts", spark: "sparkle" }
 };
 const WORDS = Object.assign({}, ...Object.values(DOODLES)), NAMES = Object.keys(WORDS);
-const MOODS = ["happy", "excited", "sleepy", "surprised", "grumpy", "shy"];
+const MOODS = ["surprised", "shy", "grumpy", "sleepy", "excited", "happy"]; // the usual one is last, because the AI leans towards the first
 const ACTIONS = ["tap", "click", "press", "squeeze", "pull", "drag", "shake", "spin", "open", "pop", "drop", "draw", "listen"];
 const MEANS = { note: "music note", word: "a big letter", board: "noticeboard", window: "browser window", popup: "pop-up windows", disco: "mirror ball", tray: "lunch tray", recorder: "school flute", crisps: "bag of chips", rain: "rain cloud", paper: "a sheet with writing", speech: "speech bubble", person: "someone", friends: "two people" };
 // General names. If one is the main doodle but the idea is about something in particular, that is drawn instead.
 const PLAIN = "hand person friends phone window cursor paper word speech note".split(" ");
+// People only belong in the middle when the idea is about them, not about something they hold, cook or sit next to.
+const PEOPLE = ["person", "singer", "chef", "waiter", "granny", "friends"];
+// What the first note tells the visitor to do, so that the hand or arrow on the card does the same.
+const DOING = { tap: "tap|touch|poke|knock|ring|peck", click: "click", press: "press|push|hold", squeeze: "squeeze|squish|squash|pinch|hug", pull: "pull|tug|stretch|fold", drag: "drag|slide|move|swipe|wipe|nudge|carry|scroll", shake: "shake|tilt|rock|jiggle|wobble", spin: "spin|turn|wind|twist|crank|stir", open: "open|lift|unlock|peek", pop: "pop|burst", drop: "drop|toss|add|feed", draw: "draw|scribble|sketch|doodle|write|sign", listen: "listen|hear|hum|sing|whistle|blow" };
+const doing = note => ACTIONS.find(a => new RegExp(`^(?:please |now |just )?(?:${DOING[a]})\\b`, "i").test(note));
 // These also turn up in ideas about something else, so they never replace the AI's choice.
 const VAGUE = [...PLAIN, ..."spark heart house door table city board photo plate spoon key".split(" ")];
 // The main object: the last one in the project's name, as in "Bus Stop Piano", or else the first in the idea that doesn't just say where it happens, as in "at a bus stop".
@@ -97,8 +102,8 @@ const SPOT = "(?!\\s(?:stop|station|shelter|driver|ride|ticket|window|door|shop|
 const WHERE = "at|in|by|near|under|inside|outside|behind|beside|beneath|above|over|aboard|across|through|around|past|from|to|into|onto|with", RIDES = ["bus", "boat", "van"]; // "on a boat" is a place, but "a key on a piano" is not
 const said = n => `(?:${[n, ...WORDS[n].split(",")].join("|")})`;
 const find = (text, n, before = "") => text.search(new RegExp(`${before}\\b${said(n)}\\b${SPOT}`, "i"));
-function mainThing(name, idea) {
-  const things = NAMES.filter(n => !VAGUE.includes(n)), ends = n => Math.max(-1, ...[...name.matchAll(new RegExp(`\\b${said(n)}\\b${SPOT}`, "gi"))].map(m => m.index + m[0].length));
+function mainThing(name, idea, skip = []) {
+  const things = NAMES.filter(n => !VAGUE.includes(n) && !skip.includes(n)), ends = n => Math.max(-1, ...[...name.matchAll(new RegExp(`\\b${said(n)}\\b${SPOT}`, "gi"))].map(m => m.index + m[0].length));
   const named = things.map(n => [n, ends(n)]).sort((v, w) => w[1] - v[1])[0]; if (named[1] > 0) return named[0];
   const first = at => things.map(n => [n, at(n)]).filter(([, i]) => i >= 0).sort((v, w) => v[1] - w[1])[0];
   const told = first(n => find(idea, n, `(?<!\\b(?:${WHERE}${RIDES.includes(n) ? "|on" : ""})\\s${A})`)); return told && told[1] < 60 ? told[0] : undefined;
@@ -126,11 +131,11 @@ Write in plain, warm words. No emoji, no em dashes, no marketing language. Fill 
 - look: colors, type and texture, at most 120 characters
 - interaction: the main thing the visitor does and how it responds, at most 120 characters
 - sketch: a cute doodle of the idea, chosen from the library below and the lists in the schema.
-  - "main": the one doodle that shows what this idea is about, so that a friend could guess the idea from it. If the thing in your "idea" sentence is in the library, it must be that. If not, take the closest one from the same subject. Use phone, window, computer, cursor, hand or paper only when the idea is really about one.
+  - "main": the one doodle that shows what this idea is about, so that a friend could guess the idea from it. If the thing in your "idea" sentence is in the library, it must be that. If not, take the closest one from the same subject. Ask yourself what the visitor touches or looks at most, and draw that. Draw a person only when the idea is about that person: if someone cooks, holds or owns the thing, the thing is "main" and the person is "small". Use phone, window, computer, cursor, hand or paper only when the idea is really about one.
   - "small": 1 to 3 other things from the idea, each different from "main"
-  - "mood": the face on the main doodle
-  - "action": what the visitor does to it
-  - "notes": 2 tiny handwritten notes, each 1 to 3 short words and at most 14 characters: first what to do, then what it says or the sound it makes. They must fit this idea only
+  - "mood": the face on the main doodle. Think of it as a character in this idea and choose the feeling that makes the scene funnier or sweeter: "grumpy" for something fussy, bossy or fed up, "shy" for something small, secret or lonely, "surprised" for something poked, dropped or caught out, "sleepy" for something slow, old or late at night, "excited" for something loud or playful. "happy" is the dull choice, so use it only when none of the others fits
+  - "action": what the visitor does to the main doodle. It must be the same action as in your first note
+  - "notes": 2 tiny handwritten notes, each 1 to 3 short words and at most 14 characters. The first tells the visitor what to do and starts with the "action" word. The second is what the main doodle says, in its mood, or the sound it makes. They must fit this idea only
 
 The doodle library:
 ${Object.entries(DOODLES).map(([k, v]) => `${k}: ${Object.keys(v).map(n => MEANS[n] ? `${n} (${MEANS[n]})` : n).join(", ")}`).join("\n")}
@@ -246,9 +251,14 @@ function checkSketch(raw, name, idea) {
   let main = known(o.main) ? o.main : "", small = few(o.small).filter(known);
   // If the AI's choice is too general or isn't in its own idea, but something in particular from the library is, draw that.
   if (!main || PLAIN.includes(main) || find(`${name}. ${idea}`, main) < 0) { const thing = mainThing(name, idea); if (thing && thing !== main) { if (main) small = [main, ...small]; main = thing; } }
+  // A person in the middle of an idea that is named after a thing, or whose first note is about a thing (after its action word), makes way for it.
+  if (PEOPLE.includes(main)) {
+    const note = few(o.notes).find(n => typeof n === "string") || "", thing = mainThing(name, "", PEOPLE) || mainThing(note.slice(0, 40).replace(/^\s*\S+\s*/, ""), "", PEOPLE);
+    if (thing) { small = [main, ...small]; main = thing; }
+  }
   if (!main) { console.warn("idea note: no sketch, because the reply named nothing from the library"); return null; }
   const notes = few(o.notes).map(n => typeof n === "string" ? plain(n.slice(0, 200)).replace(/[^\p{L}\p{M}\p{N} '&!?.,:%+-]/gu, " ").replace(/\s+/g, " ").trim() : "").filter(n => /[\p{L}\p{N}]/u.test(n) && n.length <= 18 && n.split(" ").length <= 3);
-  return { main, small: [...new Set(small)].filter(n => n !== main).slice(0, 3), mood: MOODS.includes(o.mood) ? o.mood : "happy", action: ACTIONS.includes(o.action) ? o.action : "tap", notes: notes.slice(0, 2) };
+  return { main, small: [...new Set(small)].filter(n => n !== main).slice(0, 3), mood: MOODS.includes(o.mood) ? o.mood : "happy", action: doing(notes[0] || "") || (ACTIONS.includes(o.action) ? o.action : "tap"), notes: notes.slice(0, 2) };
 }
 class Misfit extends Error {} // the reply arrived but can't be used, so it is worth asking once more
 
