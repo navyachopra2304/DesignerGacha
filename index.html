@@ -802,6 +802,9 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 @media (hover: hover) { .btn:hover { background: rgba(90, 42, 74, .07); } .btn.fill:hover { background: #6b3459; } }
 .minor { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
 .minor button { flex: 0 1 84px; min-width: 0; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 13px; line-height: 1.3; }
+#stranger { flex: 0 0 auto; padding: 0 4px; white-space: nowrap; position: relative; }
+.tip { position: absolute; z-index: 2; top: calc(100% - 2px); left: 50%; transform: translate(-50%, -3px); padding: 3px 11px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 300; font-size: 13px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 160ms, transform 160ms, visibility 160ms; }
+@media (hover: hover) and (pointer: fine) { #stranger[aria-pressed=false]:hover .tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 200ms; } }
 .minor [aria-pressed=true] { color: var(--plum); font-weight: 400; }
 .minor [aria-pressed=true] svg .f { fill: currentColor; }
 @media (max-height: 740px) and (max-width: 559px) {
@@ -845,7 +848,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
   #sketch { grid-area: 1 / 1 / 2 / 2; height: 100%; padding: 0; }
   .card .words { grid-area: 1 / 2 / 2 / 3; }
   .card .foot { grid-area: 2 / 1 / 3 / 3; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; } #note { flex: 0 0 100%; margin: 0 0 4px; }
-  .main { flex: 1; margin: 0; } .minor { margin: 0; gap: 0; } .minor button { flex: 0 0 58px; }
+  .main { flex: 1; margin: 0; } .minor { margin: 0; gap: 0; } .minor button { flex: 0 0 52px; } .minor #stranger { flex: 0 0 auto; }
   .meta { flex-direction: column; align-items: flex-start; gap: 0; margin: 0; } #change { padding: 3px 0; }
   .words > div { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 30px; } .words h2, #idea { grid-column: 1 / 3; } .words section:first-of-type { grid-row: 3 / 5; } .words h2 { font-size: calc(30px * var(--k)); }
 }
@@ -906,7 +909,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
         <div class="meta"><p id="source"></p><button id="change">Change my answers</button></div>
         <div class="main"><button class="btn fill" id="copy">Copy build prompt</button><button class="btn" id="again">Try another</button></div>
         <div class="minor">
-          <button id="stranger" aria-pressed="false" aria-label="Make it stranger"><svg class="i" viewBox="0 0 24 24"><path d="M12 12c0-1.200 1.800-1.200 1.800.3 0 2.200-4.300 2.200-4.300-.6 0-3.800 7-3.800 7 .8 0 5.200-9.700 5.200-9.700-.9 0-6.700 12.500-6.600 12.500 1"/></svg>Stranger</button>
+          <button id="stranger" aria-pressed="false" aria-describedby="wilder"><svg class="i" viewBox="0 0 24 24"><path d="M12 12c0-1.200 1.800-1.200 1.800.3 0 2.200-4.300 2.200-4.300-.6 0-3.800 7-3.800 7 .8 0 5.200-9.700 5.200-9.700-.9 0-6.700 12.500-6.600 12.500 1"/></svg>Make it weirder<span class="tip" id="wilder" role="tooltip">Same idea, but wilder</span></button>
           <button id="keep" aria-pressed="false" aria-label="Save this idea"><svg class="i" viewBox="0 0 24 24"><path class="f" d="M7 4h10v16l-5-4-5 4z"/></svg><span>Save</span></button>
           <button id="shot" aria-label="Download as image"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 19.500h15"/></svg>Image</button>
           <button id="send" aria-label="Send this idea to someone"><svg class="i" viewBox="0 0 24 24"><path d="M20.500 3.500L3.500 10.500l6.500 3 3 7zM10 13.500l10.500-10"/></svg><span id="sendLabel">Send</span></button>
@@ -1385,7 +1388,7 @@ $("back").onclick = goBack;
 // One step back, always, even while the machine is thinking or a capsule is rolling.
 function goBack() {
   if (now === "start") return; Sound.tap(); if (closeLine) return closeLine(); const steps = route();
-  if (twisting) return show("card"); // "make it stranger" was called off: back to the card it came from
+  if (twisting) return show("card"); // "make it weirder" was called off: back to the card it came from
   if (now === "card") { if (current.fromSaved) return show("start"); if (!gift) recall(); return show("machine"); }
   show(now === "roll" ? "machine" : steps[steps.indexOf(now) - 1] || "start");
 }
