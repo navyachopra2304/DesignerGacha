@@ -1,10 +1,12 @@
 # DesignerGacha
 
-**Unstuck**: a capsule machine that tells designers what to build next, as a fun side project with AI.
+**Unstuck**: a capsule machine that gives designers a real product idea to design and build, like a strong portfolio project.
 
 - `index.html` is the whole page. The 60 ready-made ideas ("the jar") are one list at the top.
-- `api/idea.js` is a Vercel function that asks Claude (Sonnet 5.6) for a fresh idea. What each answer means, and the 4 tests an idea must pass, are written at the top of that file. A second, quick request to Haiku 5.5 checks typed answers. If it isn't set up or fails, the page uses the jar.
-- The sketch on each card comes from a library in `index.html`: the names are under `DOODLES`, and how each one is drawn is under `OBJ`. The AI only picks a name, an action and two short notes. To add a drawing, add its name to the list in `api/idea.js` too.
+- `api/idea.js` is a Vercel function that asks Claude (Sonnet 5.6) for a fresh idea. What each answer means, and the rules for a good idea, are written at the top of that file. Ideas with invented statistics are refused and asked for again. A second, quick request to Haiku 5.5 checks typed answers. If it isn't set up or fails, the page uses the jar.
+- "Copy project brief" is written by `briefFor` in `index.html`. The problem in every idea is an assumption to check with real people, and the brief says so.
+- The sketch on each card shows a person using the product. The people are under `WHO`, what the screen shows under `SCREEN`, and the object beside them under `OBJ`, all in `index.html`. The AI only picks names and two short notes. To add an object, add its name to `DOODLES` there and to `THINGS` in `api/idea.js`.
+- Ideas saved or sent before this change still open, with the parts they had.
 
 ## Put it online with AI
 
