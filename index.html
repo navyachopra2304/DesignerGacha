@@ -774,7 +774,12 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 .words > div { margin: auto 0; }
 .words.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
 .words.end { -webkit-mask-image: none; mask-image: none; }
-.words.swap { opacity: 0; }
+.words.dim { opacity: .13; } .words.swap { opacity: 0; }
+/* "Make it weirder" happens on the card itself: a wobble, a scribble over the sketch, then the new idea */
+.card.wobble { animation: wobble 460ms ease-in-out; }
+@keyframes wobble { 20% { transform: rotate(-.8deg) translateX(-3px); } 45% { transform: rotate(.7deg) translateX(3px); } 70% { transform: rotate(-.4deg) translateX(-1px); } }
+#hmm { position: absolute; left: 0; right: 0; text-align: center; font: 500 25px/1 "Caveat", "Comic Sans MS", cursive; color: var(--ink); opacity: 0; transition: opacity 220ms; pointer-events: none; } #hmm.on { opacity: 1; }
+.foot button { transition: opacity 240ms, background 200ms, box-shadow 200ms; } .foot button:disabled { opacity: .35; cursor: default; } .card[aria-busy=true] .tip { display: none; }
 .words h2 { font-size: calc(36px * var(--k)); text-wrap: balance; }
 .words p, .words h2, #steps span { overflow-wrap: anywhere; }
 #idea { margin-top: calc(10px * var(--k)); font-size: calc(18px * var(--k)); line-height: 1.42; text-wrap: pretty; }
@@ -887,7 +892,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
   <section class="screen" id="roll"><h2 class="sr" tabindex="-1">A capsule is rolling out</h2></section>
   <section class="screen" id="card">
     <article class="card">
-      <div id="sketch" role="img" hidden><canvas></canvas></div>
+      <div id="sketch" role="img" hidden><canvas></canvas><p id="hmm" aria-hidden="true"></p></div>
       <div class="words" id="words">
         <div>
           <h2 id="title" tabindex="-1"></h2>
@@ -1361,8 +1366,8 @@ const mark = id => $(id).querySelectorAll("button[data-v]").forEach(b => b.setAt
 
 function show(name) {
   document.body.classList.remove("mouse");
-  later.forEach(clearTimeout); later = []; busy = false; $("words").classList.remove("swap");
-  if (name !== "roll") { want = null; ready = null; thinking = 0; asked++; if (request) request.abort(); turnGoal = turn = 0; lastClick = 0; spun = auto = false; grab = null; }
+  later.forEach(clearTimeout); later = []; endWeird(); busy = false; $("words").classList.remove("swap");
+  if (name !== "roll") { ready = null; thinking = 0; asked++; if (request) request.abort(); turnGoal = turn = 0; lastClick = 0; spun = auto = false; grab = null; }
   if (name === "start") { gift = null; clearLink(); $("beginHint").textContent = "Tap to begin"; }
   $("gift").hidden = !gift; now = name; const steps = route(), n = name === "start" ? 0 : name === "card" ? steps.length : steps.indexOf(name === "roll" ? "machine" : name) + 1, hasMachine = ["start", "machine", "roll"].includes(name);
   if (name in ASK) ask(name);
@@ -1371,7 +1376,6 @@ function show(name) {
   $("progress").firstElementChild.style.transform = `scaleX(${n / steps.length})`; $("progress").setAttribute("aria-valuemax", steps.length); $("progress").setAttribute("aria-valuenow", n);
   $("bar").classList.toggle("home", name === "start"); if (name === "card") fadeEnd = performance.now() + 700;
   $("back").classList.toggle("off", name === "start"); $("savedLink").classList.toggle("off", name !== "start" && name !== "card");
-  if (name !== "roll" && name !== "machine") twisting = false;
   if (name === "start" || name === "machine") { low = 0; if (out) { refill(); out = null; } $("turnHint").style.opacity = 1; $("turnHint").textContent = "Turn the handle, or tap it"; placeHandle(); }
   const f = name === "start" ? $("begin") : name === "machine" ? $("handle") : $(name).querySelector("[tabindex='-1']");
   if (started) f.focus({ preventScroll: true }); started = true; dirty = true;
@@ -1381,7 +1385,7 @@ $("back").onclick = goBack;
 // One step back, always, even while the machine is thinking or a capsule is rolling.
 function goBack() {
   if (now === "start") return; Sound.tap(); if (closeLine) return closeLine(); const steps = route();
-  if (twisting) return show("card"); // "make it weirder" was called off: back to the card it came from
+  if (weird) return callOff(); // "make it weirder" was called off: the idea comes back, on the same card
   if (now === "card") { if (current.fromSaved) return show("start"); if (!gift) recall(); return show("machine"); }
   show(now === "roll" ? "machine" : steps[steps.indexOf(now) - 1] || "start");
 }
@@ -1397,13 +1401,13 @@ $("handle").onclick = () => { if (dragged) { dragged = false; return; } if (spun
 function checkTurn() { if (Math.abs(turnGoal) >= TAU - .02 && !spun) { spun = true; auto = false; grab = null; turnGoal = Math.sign(turnGoal) * TAU; $("turnHint").style.opacity = 0; think(); } }
 
 /* ---------- thinking: the capsules tumble until an idea is ready ---------- */
-let ready = null, thinking = 0, asked = 0, want = null, twisting = false, request = null; // want = the card to make stranger, if any
+let ready = null, thinking = 0, asked = 0, request = null;
 async function think() {
-  const id = thinking = ++asked, twist = want; want = null;
+  const id = thinking = ++asked;
   if (gift) { ready = gift; return; } // nothing to ask: the idea came with the link
   wait(700, () => { $("turnHint").textContent = "Thinking"; $("turnHint").style.opacity = 1; });
-  const found = await askAI(answers(), !!twist, twist);
-  if (thinking === id) ready = found || { ...(twist && twist.jar ? stranger(twist) : fromJar(!!twist)), resting }; // not if Back was pressed meanwhile
+  const found = await askAI(answers(), false);
+  if (thinking === id) ready = found || { ...fromJar(false), resting }; // not if Back was pressed meanwhile
 }
 
 function letGo() { // a full turn is done: one capsule drops through the floor of the tank
@@ -1508,12 +1512,34 @@ const recall = () => { for (const q in ASK) forget(q); const { own: mine, ...res
 $("again").onclick = () => { Sound.wake(); Sound.tap(); if (current.sent) { gift = null; clearLink(); for (const q in ASK) forget(q); return show("make"); } recall(); show("machine"); };
 $("change").onclick = () => { Sound.wake(); Sound.tap(); recall(); show("make"); };
 $("stranger").onclick = () => {
-  if (busy) return; Sound.wake(); Sound.tap(); const keep = { color: current.color, fromSaved: current.fromSaved };
-  const swap = next => { busy = true; $("words").classList.add("swap"); wait(240, () => { busy = false; current = { ...next, ...keep }; paint(); $("words").classList.remove("swap"); $("say").textContent = [current.name, current.idea, ...current.steps, current.fun].join(". "); }); };
-  if (current.strange && current.base) return swap(current.base);
-  if (aiOff && current.jar && !current.strange) return swap(stranger(current));
-  recall(); const from = current; show("machine"); want = from; twisting = true; wait(calm.matches ? 60 : 650, () => { if (now === "machine" && !spun) $("handle").click(); });
+  if (busy) return; Sound.wake(); Sound.tap();
+  if (current.strange && current.base) { busy = true; $("words").classList.add("swap"); return wait(240, () => turnInto(current.base)); }
+  makeWeirder();
 };
+// Puts another idea on the card that is already open. The card keeps its place, its size and its color.
+function turnInto(next) {
+  busy = false; current = { ...next, color: current.color, fromSaved: current.fromSaved }; paint(); $("words").classList.remove("swap");
+  $("say").textContent = [current.name, current.idea, ...current.steps, current.fun].join(". ");
+}
+let weird = null; // the idea on its way, while the pencil scribbles
+const HMM = ["Making it weirder...", "Too normal...", "Hmm, weirder...", "Still too sensible...", "Nearly odd enough..."];
+async function makeWeirder() {
+  const from = current, id = ++asked, me = weird = { timers: [] }, after = (ms, fn) => me.timers.push(setTimeout(fn, ms)), pause = ms => new Promise(r => after(ms, r));
+  busy = true; const card = document.querySelector(".card"), line = $("hmm"); card.setAttribute("aria-busy", true); $("say").textContent = "Making it weirder";
+  ["copy", "keep", "shot", "send"].forEach(b => { $(b).disabled = true; }); $("words").classList.add("dim"); if (!calm.matches) card.classList.add("wobble");
+  let n = 0; const next = () => { line.classList.remove("on"); after(n ? 240 : 0, () => { line.textContent = HMM[n++ % HMM.length]; line.classList.add("on"); after(2100, next); }); }; after(1050, next);
+  scribble(); recall();
+  const [found] = await Promise.all([askAI(answers(), true, from), pause(2300)]);
+  if (weird !== me || asked !== id) return; // Back was pressed, or the card was left
+  const it = found || { ...(from.jar ? stranger(from) : { ...fromJar(true), base: from }), resting };
+  me.leaving = performance.now(); line.classList.remove("on"); $("words").classList.add("swap"); await pause(260); if (weird !== me) return;
+  endWeird(); past = [...past.filter(p => p !== it.name), it.name].slice(-10); Store.set("past", past); turnInto(it);
+}
+function endWeird() {
+  if (!weird) return; weird.timers.forEach(clearTimeout); weird = null; busy = false; cancelAnimationFrame(penAt); drawn = "";
+  const card = document.querySelector(".card"); card.classList.remove("wobble"); card.removeAttribute("aria-busy"); $("words").classList.remove("dim"); $("hmm").classList.remove("on"); ["copy", "keep", "shot", "send"].forEach(b => { $(b).disabled = false; });
+}
+function callOff() { asked++; if (request) request.abort(); endWeird(); drawSketch(current); $("say").textContent = "Same idea as before"; }
 $("keep").onclick = () => { Sound.wake(); Sound.tap(); if (saved.some(same)) saved = saved.filter(k => !same(k)); else { const { base, fromSaved, resting, ...it } = current; saved.unshift(it); } Store.set("saved", saved); syncSave(); };
 
 /* ---------- the sketchbook drawing on the card ----------
@@ -2055,7 +2081,7 @@ function ink(g, r, from = 0, to = 1) {
 }
 let drawn = "", penAt = 0; // what the card shows now, so that turning a phone redraws it only when its shape changes
 function drawSketch(it, fresh) {
-  const box = $("sketch"), c = box.firstElementChild, g = c.getContext("2d"); box.hidden = false;
+  if (weird) return; const box = $("sketch"), c = box.firstElementChild, g = c.getContext("2d"); box.hidden = false;
   const w = box.clientWidth, h = box.clientHeight, key = [it.name, it.idea, w, h, devicePixelRatio].join(); if (!w || !h || !fresh && key === drawn) return; drawn = key; cancelAnimationFrame(penAt);
   const r = linesFor(it, w > h ? [Math.round(clamp(108 * w / h, 140, 180)), 108] : [112, Math.round(clamp(112 * h / w, 112, 170))]); box.hidden = !r; if (!r) return;
   box.setAttribute("aria-label", `A sketch of a ${called(r.s.main)}${r.s.notes.length ? `. Notes: ${r.s.notes.join("; ")}` : ""}`);
@@ -2064,6 +2090,32 @@ function drawSketch(it, fresh) {
   if (!fresh || calm.matches) return ink(g, r);
   // the pen takes about a second for everything, in the order it was drawn
   let from = 0, start = 0; const go = t => { start ||= t; const to = Math.min(1, (t - start) / 1000); ink(g, r, from, to); from = to; if (to < 1) penAt = requestAnimationFrame(go); }; penAt = requestAnimationFrame(go);
+}
+// Crosses out the sketch and keeps a pencil scribbling in its place until the next idea is ready.
+function scribble() {
+  const box = $("sketch"), c = box.firstElementChild, g = c.getContext("2d"), me = weird, old = document.createElement("canvas"); cancelAnimationFrame(penAt); box.hidden = false;
+  old.width = c.width || 1; old.height = c.height || 1; if (c.width && c.height) old.getContext("2d").drawImage(c, 0, 0);
+  const tip = (t, w, h) => { // seconds -> where the point of the pencil is: quick strokes across the sketch first, then slower loops
+    const fast = Math.min(t, .8), slow = Math.max(0, t - .8), turn = TAU * (9 * fast + 1.9 * slow), up = h * mix(.29, .17, Math.min(1, slow / .6)), x = t < .8 ? mix(-.27, .27, t / .8) : .27 * Math.cos(slow * 1.15);
+    return [w * x + up * .5 * Math.sin(turn) + h * .05 * Math.cos(turn), -up * Math.sin(turn) + h * .03 * Math.sin(slow * 2.3)];
+  };
+  let start = 0;
+  const go = now => {
+    if (weird !== me) return; start ||= now; const t = calm.matches ? .8 : (now - start) / 1000, d = Math.max(2, Math.min(3, devicePixelRatio || 1)), W = box.clientWidth, H = box.clientHeight;
+    if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); } // the phone was turned
+    const h = Math.min(H * .8, W * .9), w = Math.min(W, h * 1.35), mid = H / 2 - Math.min(H * .06, 16), out = me.leaving ? Math.max(0, 1 - (now - me.leaving) / 240) : 1; $("hmm").style.top = `${Math.round(Math.min(H - 27, mid + h * .42))}px`;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
+    g.globalAlpha = calm.matches ? .12 * out : clamp(1 - (t - .7) / .4, 0, 1); if (g.globalAlpha > 0) { const k = Math.min(c.width / old.width, c.height / old.height); g.drawImage(old, (c.width - old.width * k) / 2, (c.height - old.height * k) / 2, old.width * k, old.height * k); }
+    g.setTransform(d, 0, 0, d, W / 2 * d, mid * d); g.strokeStyle = g.fillStyle = "#2B2B2B"; g.lineCap = g.lineJoin = "round";
+    const big = clamp(h / 190, .8, 1.5), life = 2.1, step = 1 / 80; let a = null; // older strokes fade, like a page being rubbed clean
+    for (let s = Math.ceil(Math.max(0, t - life) / step) * step; s <= t; s += step) { const b = tip(s, w, h); if (a) { g.globalAlpha = .82 * out * (1 - (t - s) / life); g.lineWidth = (1.5 + .7 * Math.sin(s * 9)) * big; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); } a = b; }
+    if (calm.matches) { if (!me.leaving) setTimeout(() => { if (weird === me) go(performance.now()); }, 200); return; }
+    const p = tip(t, w, h), q = (...l) => { g.beginPath(); l.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); }; g.globalAlpha = out; g.lineWidth = 1.2; g.save(); g.translate(...p); g.scale(big, big); g.rotate(-.72 + .05 * Math.sin(t * 9)); // the pencil
+    q([0, 0], [11, -4.2], [50, -4.2], [50, 4.2], [11, 4.2]); g.closePath(); g.fillStyle = "#FAF9FB"; g.fill(); q([12, -4], [44, -4], [44, 4], [12, 4]); g.closePath(); g.fillStyle = MARKER.o; g.globalAlpha = .75 * out; g.fill(); g.globalAlpha = out;
+    q([0, 0], [11, -4.2], [50, -4.2], [50, 4.2], [11, 4.2], [0, 0]); g.stroke(); g.lineWidth = .8; q([11, -4.2], [13, -1.4], [11, 0], [13, 1.4], [11, 4.2]); g.stroke(); q([13, -1.4], [44, -1.4]); g.stroke(); q([44, -4.2], [44, 4.2]); g.stroke(); q([0, 0], [4, -1.5], [4, 1.5]); g.closePath(); g.fillStyle = "#2B2B2B"; g.fill(); g.restore();
+    penAt = requestAnimationFrame(go);
+  };
+  go(performance.now());
 }
 document.fonts && document.fonts.load('500 12px "Caveat"').then(f => { if (f.length && now === "card") drawn = "", drawSketch(current); }).catch(() => {});
 
