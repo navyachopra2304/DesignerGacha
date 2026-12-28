@@ -71,7 +71,7 @@ const NAME = /^[\p{L}\p{M}\p{N} '&!?.,:-]{1,60}$/u;
 // The page has the same names, under DOODLES. After each name are other words for the same thing.
 const DOODLES = {
   "food": { dumpling: "dumplings,gyoza,momo", pancakes: "pancake", soup: "bowl,broth,stew,porridge,ramen", noodles: "noodle,pasta,spaghetti", egg: "eggs,omelette,yolk", boiledegg: "boiled egg", toast: "bread,sandwich,loaf,toaster", cake: "cakes,birthday,cupcake", cookie: "cookies,biscuit,biscuits", lemon: "lemons", orange: "oranges,peel", apple: "fruit,orchard,pear", icecream: "ice cream,gelato", pizza: "pizza", jelly: "jello,gelatin,pudding,jiggly", crisps: "chips,snack,snacks" },
-  "kitchen": { mug: "cup,coffee,tea,cocoa", pan: "frying pan,frying", pot: "saucepan,cooking,cook", kettle: "kettles,boiling", teapot: "tea party", fridge: "freezer", plate: "dish,dinner,restaurant,lunch,meal,supper", spoon: "spoons,ladle", jar: "honey,jam,marmalade", tray: "canteen,school lunch", recipe: "recipes,recipe card,cookbook,ingredients", tin: "tins,tin can" },
+  "kitchen": { mug: "cup,coffee,tea,cocoa", pan: "frying pan,frying", pot: "saucepan,cooking,cook", kettle: "kettles,boiling", teapot: "tea party", fridge: "freezer", plate: "dish,dinner,restaurant,lunch,meal,supper", spoon: "spoons,ladle", jar: "honey,jam,marmalade", tray: "canteen,school lunch", recipe: "recipes,recipe card,cookbook,ingredients", tin: "tins,biscuit tin,cookie tin,button tin,tin can" },
   "instruments": { piano: "pianos,keyboard", guitar: "ukulele,violin,cello,busker", drum: "drums,drumming,drummer", musicbox: "music box,music boxes", cassette: "cassettes,mixtape,mix tape", radio: "radios,transistor", record: "vinyl,records,album,turntable", microphone: "mic,karaoke", recorder: "flute,whistle,whistling", trumpet: "horn,brass,trombone,orchestra", accordion: "accordions,concertina", bell: "bells,doorbell,church bells", triangle: "triangle player", note: "melody,tune,song,songs,jingle,lullaby" },
   "people": { person: "neighbour,neighbor,visitor,stranger", singer: "choir,singing,opera,singers,sing,humming,hum", chef: "cooks,baker,barista", waiter: "waiters,butler", granny: "grandma,grandmother,grandparent,nana,grandpa", friends: "friend,crowd,party,couple,neighbours", hand: "handshake,hands,clap,clapping" },
   "animals": { cat: "cats,kitten", dog: "dogs,puppy", bird: "birds,pigeon,pigeons,sparrow,gull,gulls,pelican,duck", fish: "fishes,goldfish,whale", snail: "snails,slug", butterfly: "moth,moths,butterflies,bee" },
@@ -81,12 +81,12 @@ const DOODLES = {
   "furniture": { chair: "chairs,seat,stool", table: "tables,tablecloth", sofa: "couch,armchair,bed", lamp: "lamps,lantern,light,lamplight", drawers: "drawer,cupboard,wardrobe,shelf", clock: "clocks,alarm,watch" },
   "letters": { envelope: "letter,mail,mailbox,post", postcard: "postcards,stamp,stamps", book: "books,story,diary,guestbook,notebook", paper: "napkin,list,menu,receipt,notice,poster", photo: "photos,photograph,picture,portrait,polaroid", speech: "complaint,sentence,talking,message,messages", word: "words,letters,type,alphabet", board: "noticeboard,corkboard" },
   "toys": { teddy: "bear,toy,toys", balloon: "balloons", boat: "boats,ship,sail,rowboat", robot: "robots,gadget", ball: "balls,football", kite: "kites", bubbles: "bubble,soap,bubble wrap", bus: "buses,coach", van: "ice cream van,truck,car,taxi" },
-  "computers": { computer: "computers,desktop,pc,web page", phone: "phones,mobile,call", browser: "browser window,web,website", popup: "pop-up,pop-ups,popups", cursor: "cursors,mouse,pointer", floppy: "floppy disk,save icon", camera: "cameras", hourglass: "sand timer,timer", disco: "disco ball,dance,dance floor", typewriter: "typewriters,typing" },
+  "computers": { computer: "computers,desktop,pc,web page", phone: "phones,mobile,call", browser: "browser window,web,website", popup: "pop-up,pop-ups,popups", cursor: "cursors,mouse,pointer", floppy: "floppy disk,save icon", camera: "cameras", hourglass: "sand timer,timer", disco: "disco ball,dance,dance floor", typewriter: "typewriters,typing", phonebox: "phone box,phone booth,telephone box,telephone booth,call box,payphone" },
   "things": { sock: "socks", shoe: "shoes,sneaker,boot,boots", coat: "coats,jacket,pocket,pockets,cloakroom", button: "buttons", key: "keys", lock: "locks,padlock", box: "parcel,shoebox,package,suitcase", pencil: "pencils,pen,crayon,drawing,draw", gift: "present,surprise,parcels", heart: "love,hearts", spark: "sparkle" }
 };
 const WORDS = Object.assign({}, ...Object.values(DOODLES)), NAMES = Object.keys(WORDS);
 const ACTIONS = ["tap", "click", "press", "squeeze", "pull", "drag", "shake", "spin", "open", "pop", "drop", "draw", "listen"];
-const MEANS = { note: "sheet music on a stand", word: "a stack of letter blocks", board: "noticeboard", browser: "web page", window: "in a house, never a browser", recipe: "recipe card", popup: "pop-up windows", disco: "mirror ball", tray: "lunch tray", recorder: "school flute", crisps: "bag of chips", rain: "raindrops on a window", sun: "sunset over the sea", moon: "a moon globe", museum: "a framed picture", button: "a sewing button", heart: "a heart locket", spark: "a sparkler", tin: "an open tin can", paper: "a sheet with writing", speech: "speech bubble", person: "someone", friends: "two people" };
+const MEANS = { note: "sheet music on a stand", word: "a stack of letter blocks", board: "noticeboard", browser: "web page", window: "in a house, never a browser", recipe: "recipe card", popup: "pop-up windows", disco: "mirror ball", tray: "lunch tray", recorder: "school flute", crisps: "bag of chips", rain: "raindrops on a window", sun: "sunset over the sea", moon: "a moon globe", museum: "a framed picture", button: "a sewing button", heart: "a heart locket", spark: "a sparkler", tin: "a biscuit tin with a lid", phonebox: "phone box in the street", box: "a cardboard box", paper: "a sheet with writing", speech: "speech bubble", person: "someone", friends: "two people" };
 // General names. If one is the main object but the idea is about something in particular, that is drawn instead.
 const PLAIN = "hand person friends phone browser cursor paper word speech note".split(" ");
 // People only belong in the middle when the idea is about them, not about something they hold, cook or sit next to.
@@ -100,9 +100,14 @@ const VAGUE = [...PLAIN, ..."spark heart house window door table city board phot
 const SPOT = "(?!\\s(?:stop|station|shelter|driver|ride|ticket|window|door|shop|shade|post|party)s?\\b)", A = "(?:(?:a|an|the|your|their|his|her|its|our|every|each|some)\\s)?(?:[\\w'-]+\\s){0,2}";
 const WHERE = "at|in|by|near|under|inside|outside|behind|beside|beneath|above|over|aboard|across|through|around|past|from|to|into|onto|with", RIDES = ["bus", "boat", "van"]; // "on a boat" is a place, but "a key on a piano" is not
 const said = n => `(?:${[n, ...WORDS[n].split(",")].join("|")})`;
-const find = (text, n, before = "") => text.search(new RegExp(`${before}\\b${said(n)}\\b${SPOT}`, "i"));
+// "Box" in "phone box" and "ball" in "disco ball" are part of a longer name for something else, so they are blanked out first.
+const LONGER = Object.fromEntries(NAMES.map(n => [n, NAMES.filter(m => m !== n).flatMap(m => WORDS[m].split(",")).filter(w => w.includes(" ") && new RegExp(`\\b${said(n)}\\b`, "i").test(w))]));
+// Things that are often a part of something else, like the door of a phone box.
+const PARTS = ["door", "button", "key", "window", "word", "note", "paper", "hand", "drawers", "plate", "lock"];
+const only = (text, n) => LONGER[n].reduce((t, w) => t.replace(new RegExp(`\\b${w}\\b`, "gi"), x => "_".repeat(x.length)), text);
+const find = (text, n, before = "") => only(text, n).search(new RegExp(`${before}\\b${said(n)}\\b${SPOT}`, "i"));
 function mainThing(name, idea, skip = []) {
-  const things = NAMES.filter(n => !VAGUE.includes(n) && !skip.includes(n)), ends = n => Math.max(-1, ...[...name.matchAll(new RegExp(`\\b${said(n)}\\b${SPOT}`, "gi"))].map(m => m.index + m[0].length));
+  const things = NAMES.filter(n => !VAGUE.includes(n) && !skip.includes(n)), ends = n => Math.max(-1, ...[...only(name, n).matchAll(new RegExp(`\\b${said(n)}\\b${SPOT}`, "gi"))].map(m => m.index + m[0].length));
   const named = things.map(n => [n, ends(n)]).sort((v, w) => w[1] - v[1])[0]; if (named[1] > 0) return named[0];
   const first = at => things.map(n => [n, at(n)]).filter(([, i]) => i >= 0).sort((v, w) => v[1] - w[1])[0];
   const told = first(n => find(idea, n, `(?<!\\b(?:${WHERE}${RIDES.includes(n) ? "|on" : ""})\\s${A})`)); return told && told[1] < 60 ? told[0] : undefined;
@@ -138,7 +143,7 @@ Write in plain, warm words. No emoji, no em dashes, no marketing language. Fill 
 - sketch: a page from a product designer's sketchbook: one object, drawn large, with a hand using it. Choose from the library below and the lists in the schema.
   - "main": the one object that shows what this idea is about, so that a friend could guess the idea from it. If the thing in your "idea" sentence is in the library, it must be that. If not, take the closest one from the same subject. Ask yourself what the visitor touches or looks at most, and draw that. Draw a person only when the idea is about that person: if someone cooks, holds or owns the thing, draw the thing. Use phone, browser, computer, cursor, hand or paper only when the idea is really about one.
   - "action": what the visitor does to that object. It must be the same action as in your first note
-  - "notes": 2 tiny handwritten notes, each 1 to 3 short words and at most 14 characters. The first tells the visitor what to do and starts with the "action" word. The second is the sound it makes, or a dry remark about it. They must fit this idea only
+  - "notes": 2 tiny handwritten notes, each 1 to 3 short words and at most 14 characters. Both have arrows pointing at "main", so they must be about that object and never name another one. The first tells the visitor what to do to it and starts with the "action" word. The second is the sound it makes, or a dry remark about it. They must fit this idea only
 
 The library:
 ${library(held)}
@@ -262,6 +267,7 @@ function checkSketch(raw, name, idea) {
   let main = known(o.main) ? o.main : "";
   // If the AI's choice is too general or isn't in its own idea, but something in particular from the library is, draw that.
   if (!main || PLAIN.includes(main) || find(`${name}. ${idea}`, main) < 0) { const thing = mainThing(name, idea); if (thing) main = thing; }
+  if (mainThing(name, "") === "recipe") main = "recipe"; // the tin, bowl or pot belongs to the recipe
   // The AI wasn't offered these, so if the idea is about one all the same, draw it here.
   const about = mainThing(name, idea);
   if (OVERUSED.includes(about)) main = about;
@@ -272,6 +278,8 @@ function checkSketch(raw, name, idea) {
   }
   if (!main) { console.warn("idea note: no sketch, because the reply named nothing from the library"); return null; }
   const notes = few(o.notes).map(n => typeof n === "string" ? plain(n.slice(0, 200)).replace(/[^\p{L}\p{M}\p{N} '&!?.,:%+-]/gu, " ").replace(/\s+/g, " ").trim() : "").filter(n => /[\p{L}\p{N}]/u.test(n) && n.length <= 18 && n.split(" ").length <= 3);
+  // The first note's arrow points at the drawing, so if it names something else, it just says what to do.
+  if (notes[0] && find(notes[0], main) < 0 && NAMES.some(n => n !== main && !VAGUE.includes(n) && !PARTS.includes(n) && !new RegExp(`\\b${said(n)}\\b`, "i").test(WORDS[main]) && find(notes[0], n) >= 0)) notes[0] = `${doing(notes[0]) ? notes[0].split(" ")[0] : ACTIONS.includes(o.action) ? o.action : "tap"} me`;
   return { main, action: doing(notes[0] || "") || (ACTIONS.includes(o.action) ? o.action : "tap"), notes: notes.slice(0, 2) };
 }
 class Misfit extends Error {} // the reply arrived but can't be used, so it is worth asking once more
